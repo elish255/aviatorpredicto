@@ -10,5 +10,5 @@
 
 ## Waiting for credentials
 - Add the external Supabase URL, publishable key and service-role key.
-- Add SplashPay Sandbox or Live API keys and webhook secret.
+- Add SplashPay Live API keys and webhook secret; use Sandbox only for testing.
 - Run `supabase/schema.sql`, create the first admin role and configure the SplashPay webhook URL.

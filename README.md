@@ -22,9 +22,9 @@ select id, 'admin' from public.profiles where phone = '255712345678';
 
 ## Kuweka SplashPay
 
-1. Merchant Portal → Developers → API Keys: tumia **Test keys** kwa Sandbox.
+1. Merchant Portal → Developers → API Keys: tumia **Live keys** kwa malipo halisi. Tumia Test keys tu ukiwa unajaribu Sandbox.
 2. Weka `SPLASHPAY_KEY`, `SPLASHPAY_SECRET`, `SPLASHPAY_WEBHOOK_SECRET`.
-3. `SPLASHPAY_BASE_URL` ya Sandbox ni `https://sandbox-api.splashpay.co.tz/api/v1`.
+3. `SPLASHPAY_BASE_URL` ya Live ni `https://api.splashpay.co.tz/api/v1`. Sandbox ni `https://sandbox-api.splashpay.co.tz/api/v1` kwa majaribio.
 4. Kwenye SplashPay webhook settings weka URL:
 
 ```text
@@ -32,7 +32,7 @@ https://DOMAIN-YAKO/api/public/splashpay-webhook
 ```
 
 5. Webhook huhakiki `X-SPLASHPAY-SIGNATURE` kwa HMAC SHA-256. Deposit na verification hubadilishwa tu baada ya `payment.success` halali.
-6. Live keys zinahitaji `SPLASHPAY_BASE_URL=https://api.splashpay.co.tz/api/v1`.
+6. Kabla ya Live, hakikisha webhook URL, Live keys na `SPLASHPAY_WEBHOOK_SECRET` zimewekwa kwenye Vercel.
 
 ## Vercel
 

@@ -90,7 +90,7 @@ export const initiatePayment = createServerFn({ method: "POST" })
     });
     if (insertError) return { ok: false, message: "Imeshindikana kuandaa malipo. Jaribu tena." };
 
-    const baseUrl = process.env["SPLASHPAY_BASE_URL"] ?? "https://sandbox-api.splashpay.co.tz/api/v1";
+    const baseUrl = process.env["SPLASHPAY_BASE_URL"] ?? "https://api.splashpay.co.tz/api/v1";
     try {
       const response = await fetch(`${baseUrl}/payments/mobile-money`, {
         method: "POST",
