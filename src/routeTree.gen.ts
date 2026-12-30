@@ -10,22 +10,16 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DepositRouteImport } from './routes/deposit'
+import { Route as EllyRouteImport } from './routes/elly'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
-import { Route as ApiPublicSplashpayWebhookRouteImport } from './routes/api/public/splashpay-webhook'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AdminRoute = AdminRouteImport.update({
-  id: '/admin',
-  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -36,6 +30,11 @@ const DashboardRoute = DashboardRouteImport.update({
 const DepositRoute = DepositRouteImport.update({
   id: '/deposit',
   path: '/deposit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EllyRoute = EllyRouteImport.update({
+  id: '/elly',
+  path: '/elly',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -53,86 +52,73 @@ const WithdrawRoute = WithdrawRouteImport.update({
   path: '/withdraw',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ApiPublicSplashpayWebhookRoute =
-  ApiPublicSplashpayWebhookRouteImport.update({
-    id: '/api/public/splashpay-webhook',
-    path: '/api/public/splashpay-webhook',
-    getParentRoute: () => rootRouteImport,
-  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
   '/deposit': typeof DepositRoute
+  '/elly': typeof EllyRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
-  '/api/public/splashpay-webhook': typeof ApiPublicSplashpayWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
   '/deposit': typeof DepositRoute
+  '/elly': typeof EllyRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
-  '/api/public/splashpay-webhook': typeof ApiPublicSplashpayWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/admin': typeof AdminRoute
   '/dashboard': typeof DashboardRoute
   '/deposit': typeof DepositRoute
+  '/elly': typeof EllyRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
-  '/api/public/splashpay-webhook': typeof ApiPublicSplashpayWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
-    | '/admin'
     | '/dashboard'
     | '/deposit'
+    | '/elly'
     | '/login'
     | '/register'
     | '/withdraw'
-    | '/api/public/splashpay-webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/dashboard'
     | '/deposit'
+    | '/elly'
     | '/login'
     | '/register'
     | '/withdraw'
-    | '/api/public/splashpay-webhook'
   id:
     | '__root__'
     | '/'
-    | '/admin'
     | '/dashboard'
     | '/deposit'
+    | '/elly'
     | '/login'
     | '/register'
     | '/withdraw'
-    | '/api/public/splashpay-webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  AdminRoute: typeof AdminRoute
   DashboardRoute: typeof DashboardRoute
   DepositRoute: typeof DepositRoute
+  EllyRoute: typeof EllyRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   WithdrawRoute: typeof WithdrawRoute
-  ApiPublicSplashpayWebhookRoute: typeof ApiPublicSplashpayWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -142,13 +128,6 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/admin': {
-      id: '/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof AdminRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -163,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/deposit'
       fullPath: '/deposit'
       preLoaderRoute: typeof DepositRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/elly': {
+      id: '/elly'
+      path: '/elly'
+      fullPath: '/elly'
+      preLoaderRoute: typeof EllyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -186,25 +172,17 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WithdrawRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/api/public/splashpay-webhook': {
-      id: '/api/public/splashpay-webhook'
-      path: '/api/public/splashpay-webhook'
-      fullPath: '/api/public/splashpay-webhook'
-      preLoaderRoute: typeof ApiPublicSplashpayWebhookRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  AdminRoute: AdminRoute,
   DashboardRoute: DashboardRoute,
   DepositRoute: DepositRoute,
+  EllyRoute: EllyRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   WithdrawRoute: WithdrawRoute,
-  ApiPublicSplashpayWebhookRoute: ApiPublicSplashpayWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

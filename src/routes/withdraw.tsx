@@ -8,6 +8,7 @@ import { Notice } from "@/components/account/Notice";
 import { StatusBadge } from "@/components/account/StatusBadge";
 import { UserShell } from "@/components/account/UserShell";
 import { getDashboard, initiatePayment, requestWithdrawal } from "@/lib/account.functions";
+import { checkPendingPayments } from "@/lib/payment-status.functions";
 import { formatDate, formatMoney } from "@/lib/format";
 import { MIN_WITHDRAWAL, validateWithdrawalAmount } from "@/lib/payment-rules";
 
@@ -32,9 +33,10 @@ function WithdrawPage() {
 function WithdrawContent({ accessToken }: { accessToken: string }) {
   const queryClient = useQueryClient();
   const fetchDashboard = useServerFn(getDashboard);
+  const checkPayments = useServerFn(checkPendingPayments);
   const startPayment = useServerFn(initiatePayment);
   const submitWithdrawal = useServerFn(requestWithdrawal);
-  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: () => fetchDashboard({ data: { accessToken } }), refetchInterval: 5000 });
+  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: async () => { await checkPayments({ data: { accessToken } }); return fetchDashboard({ data: { accessToken } }); }, refetchInterval: 15000 });
   const [amount, setAmount] = useState(String(MIN_WITHDRAWAL));
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
@@ -82,6 +84,8 @@ function WithdrawContent({ accessToken }: { accessToken: string }) {
   return (
     <UserShell title="Toa pesa">
       <div className="mx-auto max-w-xl space-y-5">
+        {dashboard.error && <Notice message={dashboard.error instanceof Error ? dashboard.error.message : "Malipo hayajathibitishwa."} />}
+        <button onClick={() => void dashboard.refetch()} disabled={dashboard.isFetching} className="text-sm font-semibold text-muted-foreground">Kagua malipo sasa</button>
         <section className="panel p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground">Salio linalopatikana</p><p className="mt-1 font-display text-3xl font-extrabold text-success">{profile ? formatMoney(profile.balance) : "—"}</p></div><span className="flex size-11 items-center justify-center rounded-xl bg-primary/10 text-primary"><ArrowUpFromLine className="size-5" /></span></div>
           <p className="mt-3 text-xs text-muted-foreground">Minimum balance na withdrawal ni {formatMoney(MIN_WITHDRAWAL)}.</p>

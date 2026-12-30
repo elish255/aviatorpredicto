@@ -18,21 +18,17 @@ insert into public.user_roles (user_id, role)
 select id, 'admin' from public.profiles where phone = '255712345678';
 ```
 
-6. Admin panel iko `/admin`. Haionekani kwenye user navigation.
+6. Admin panel iko `/elly`. Haionekani kwenye user navigation.
 
 ## Kuweka SplashPay
 
 1. Merchant Portal → Developers → API Keys: tumia **Live keys** kwa malipo halisi. Tumia Test keys tu ukiwa unajaribu Sandbox.
-2. Weka `SPLASHPAY_KEY`, `SPLASHPAY_SECRET`, `SPLASHPAY_WEBHOOK_SECRET`.
+2. Weka `SPLASHPAY_KEY` na `SPLASHPAY_SECRET` kwenye Vercel (server tu).
 3. `SPLASHPAY_BASE_URL` ya Live ni `https://api.splashpay.co.tz/api/v1`. Sandbox ni `https://sandbox-api.splashpay.co.tz/api/v1` kwa majaribio.
-4. Kwenye SplashPay webhook settings weka URL:
-
-```text
-https://DOMAIN-YAKO/api/public/splashpay-webhook
-```
-
-5. Webhook huhakiki `X-SPLASHPAY-SIGNATURE` kwa HMAC SHA-256. Deposit na verification hubadilishwa tu baada ya `payment.success` halali.
-6. Kabla ya Live, hakikisha webhook URL, Live keys na `SPLASHPAY_WEBHOOK_SECRET` zimewekwa kwenye Vercel.
+4. Hakuna webhook inayotumika. Ondoa webhook URL ya zamani kwenye SplashPay kama uliiweka; webhook secret haihitajiki.
+5. Deposit, Dashboard, Withdrawal na admin hukagua malipo yanayosubiri kupitia `POST /payments/check-status` kila sekunde 15 ukurasa ukiwa wazi. Button ya kukagua pia ipo kwa user.
+6. Salio na verification hubadilika tu baada ya SplashPay kurudisha reference, kiasi na currency sahihi pamoja na status `success`. Ukifunga kurasa zote, ukaguzi unasubiri ufungue tena; hakuna kazi ya nyuma.
+7. `process_splashpay_payment` kwenye schema iliyopo hutumika kuzuia kuongeza salio mara mbili. Hakuna SQL mpya inayohitajika kama schema tayari imewekwa.
 
 ## Vercel
 

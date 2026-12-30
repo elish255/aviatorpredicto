@@ -7,6 +7,7 @@ import { AuthGate } from "@/components/account/AuthGate";
 import { Notice } from "@/components/account/Notice";
 import { UserShell } from "@/components/account/UserShell";
 import { getDashboard, initiatePayment } from "@/lib/account.functions";
+import { checkPendingPayments } from "@/lib/payment-status.functions";
 import { formatMoney } from "@/lib/format";
 import { MIN_DEPOSIT } from "@/lib/payment-rules";
 
@@ -31,8 +32,9 @@ function DepositPage() {
 function DepositContent({ accessToken }: { accessToken: string }) {
   const queryClient = useQueryClient();
   const fetchDashboard = useServerFn(getDashboard);
+  const checkPayments = useServerFn(checkPendingPayments);
   const startPayment = useServerFn(initiatePayment);
-  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: () => fetchDashboard({ data: { accessToken } }) });
+  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: async () => { await checkPayments({ data: { accessToken } }); return fetchDashboard({ data: { accessToken } }); }, refetchInterval: 15000 });
   const [amount, setAmount] = useState(String(MIN_DEPOSIT));
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
@@ -60,6 +62,8 @@ function DepositContent({ accessToken }: { accessToken: string }) {
   return (
     <UserShell title="Weka pesa">
       <div className="mx-auto max-w-xl space-y-5">
+        {dashboard.error && <Notice message={dashboard.error instanceof Error ? dashboard.error.message : "Malipo hayajathibitishwa."} />}
+        <button onClick={() => void dashboard.refetch()} disabled={dashboard.isFetching} className="text-sm font-semibold text-muted-foreground">Kagua malipo sasa</button>
         <section className="panel p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3"><div><p className="text-xs text-muted-foreground">Salio la sasa</p><p className="mt-1 font-display text-3xl font-extrabold text-success">{dashboard.data ? formatMoney(dashboard.data.profile.balance) : "—"}</p></div><span className="flex size-11 items-center justify-center rounded-xl bg-success/10 text-success"><ArrowDownToLine className="size-5" /></span></div>
         </section>
@@ -73,7 +77,7 @@ function DepositContent({ accessToken }: { accessToken: string }) {
             {success && <Notice message={success} tone="success" />}
             <button type="submit" disabled={mutation.isPending || !dashboard.data} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-success text-sm font-bold text-success-foreground disabled:opacity-60">{mutation.isPending && <LoaderCircle className="size-4 animate-spin" />} {mutation.isPending ? "Inatuma push..." : "Lipa sasa"}</button>
           </form>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Salio litaongezwa tu baada ya SplashPay kuthibitisha malipo yamekamilika. Usifunge ukurasa kabla ya kuthibitisha kwenye simu.</p>
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Salio litaongezwa tu baada ya SplashPay kuthibitisha malipo yamekamilika. Ukurasa ukiwa wazi, tunakagua malipo kila sekunde 15. Ukifunga, fungua Deposit au Dashboard tena ili kusasisha salio.</p>
         </section>
         <Link to="/dashboard" className="block text-center text-sm font-semibold text-muted-foreground">Rudi Dashboard</Link>
       </div>

@@ -49,3 +49,5 @@ Common findings:
 ## Architecture
 
 - Use the user's external Supabase project and Vercel; keep `supabase/schema.sql` as the setup source, not Lovable-managed migrations, and keep SplashPay secrets in server-only environment variables.
+
+- Reconcile SplashPay collections through its authenticated status API in server-only code; do not add webhook or scheduled processing, so payment confirmation follows the owner's chosen flow.

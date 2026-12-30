@@ -9,6 +9,7 @@ import { StatusBadge } from "@/components/account/StatusBadge";
 import { UserShell } from "@/components/account/UserShell";
 import { getDashboard } from "@/lib/account.functions";
 import type { DashboardData } from "@/lib/account.types";
+import { checkPendingPayments } from "@/lib/payment-status.functions";
 import { formatDate, formatMoney } from "@/lib/format";
 import { MIN_WITHDRAWAL } from "@/lib/payment-rules";
 
@@ -32,10 +33,11 @@ function DashboardPage() {
 
 function DashboardContent({ accessToken }: { accessToken: string }) {
   const fetchDashboard = useServerFn(getDashboard);
+  const checkPayments = useServerFn(checkPendingPayments);
   const query = useQuery({
     queryKey: ["dashboard", accessToken],
-    queryFn: () => fetchDashboard({ data: { accessToken } }),
-    refetchInterval: 5000,
+    queryFn: async () => { await checkPayments({ data: { accessToken } }); return fetchDashboard({ data: { accessToken } }); },
+    refetchInterval: 15000,
   });
   return (
     <UserShell title="Dashboard">

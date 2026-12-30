@@ -9,9 +9,10 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { PaymentsTable, UsersTable, WithdrawalsTable } from "@/components/admin/AdminTables";
 import { getAdminDashboard } from "@/lib/account.functions";
 import { markWithdrawalPaid, updateUserActivation, updateVerificationFee } from "@/lib/admin.functions";
+import { checkPendingPayments } from "@/lib/payment-status.functions";
 import { formatMoney } from "@/lib/format";
 
-export const Route = createFileRoute("/admin")({
+export const Route = createFileRoute("/elly")({
   validateSearch: (search) => ({ tab: typeof search["tab"] === "string" ? search["tab"] : "overview" }),
   head: () => ({
     meta: [
@@ -35,13 +36,14 @@ function AdminContent({ accessToken }: { accessToken: string }) {
   const { tab } = Route.useSearch();
   const queryClient = useQueryClient();
   const fetchAdmin = useServerFn(getAdminDashboard);
+  const checkPayments = useServerFn(checkPendingPayments);
   const updateActivation = useServerFn(updateUserActivation);
   const updateFee = useServerFn(updateVerificationFee);
   const markPaid = useServerFn(markWithdrawalPaid);
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState("");
   const [fee, setFee] = useState("");
-  const query = useQuery({ queryKey: ["admin", accessToken], queryFn: () => fetchAdmin({ data: { accessToken } }) });
+  const query = useQuery({ queryKey: ["admin", accessToken], queryFn: async () => { await checkPayments({ data: { accessToken, admin: true } }); return fetchAdmin({ data: { accessToken } }); }, refetchInterval: 15000 });
   const activationMutation = useMutation({ mutationFn: updateActivation });
   const feeMutation = useMutation({ mutationFn: updateFee });
   const paidMutation = useMutation({ mutationFn: markPaid });
