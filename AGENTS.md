@@ -45,3 +45,7 @@ Common findings:
   handler.
 - Component defined inside a component: move it to module level.
 - File over 600 lines: move a component, hook or helper into its own file.
+
+## Architecture
+
+- Use the user's external Supabase project and Vercel; keep `supabase/schema.sql` as the setup source, not Lovable-managed migrations, and keep SplashPay secrets in server-only environment variables.

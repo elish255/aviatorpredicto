@@ -157,6 +157,7 @@ export default {
   ignorePatterns: [
     // Build output and caches.
     "dist/**",
+    "public/legacy/**",
     ".output/**",
     ".vinxi/**",
     ".oj-cache/**",

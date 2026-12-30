@@ -1,29 +1,49 @@
-# Welcome to your Lovable project
+# AVIATOR CASH
 
-This project was built with [Lovable](https://lovable.dev).
+Tovuti hii ina mchezo uliokuwepo kwenye folda, pamoja na akaunti za Supabase, wallet, SplashPay mobile money na admin panel.
 
-## Build with Lovable
+## Kuweka Supabase
 
-Open your project in the [Lovable editor](https://lovable.dev) and keep building.
+1. Tengeneza project katika Supabase yako.
+2. Fungua **SQL Editor** na endesha `supabase/schema.sql` mara moja.
+3. Nakili `.env.example` kuwa `.env` (au weka variables kwenye Vercel) kisha jaza:
+   - `VITE_SUPABASE_URL` na `SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY` na `SUPABASE_PUBLISHABLE_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (server tu; usiweke kwenye browser)
+4. Registration inatumia namba ya simu na password bila email. Akaunti huundwa na server, hivyo email confirmation haihitajiki.
+5. Baada ya kujisajili admin wa kwanza, weka role kwa SQL (badilisha namba):
 
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in Lovable is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```sql
+insert into public.user_roles (user_id, role)
+select id, 'admin' from public.profiles where phone = '255712345678';
 ```
 
-## Built with
+6. Admin panel iko `/admin`. Haionekani kwenye user navigation.
 
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
+## Kuweka SplashPay
+
+1. Merchant Portal → Developers → API Keys: tumia **Test keys** kwa Sandbox.
+2. Weka `SPLASHPAY_KEY`, `SPLASHPAY_SECRET`, `SPLASHPAY_WEBHOOK_SECRET`.
+3. `SPLASHPAY_BASE_URL` ya Sandbox ni `https://sandbox-api.splashpay.co.tz/api/v1`.
+4. Kwenye SplashPay webhook settings weka URL:
+
+```text
+https://DOMAIN-YAKO/api/public/splashpay-webhook
+```
+
+5. Webhook huhakiki `X-SPLASHPAY-SIGNATURE` kwa HMAC SHA-256. Deposit na verification hubadilishwa tu baada ya `payment.success` halali.
+6. Live keys zinahitaji `SPLASHPAY_BASE_URL=https://api.splashpay.co.tz/api/v1`.
+
+## Vercel
+
+Project imeandaliwa kwa TanStack Start + Nitro na `nitro: { preset: "vercel" }`. Import repository kwenye Vercel, weka environment variables zote, kisha deploy. Vercel itagundua TanStack Start; usiwaeke service-role key kwenye variable inayojulikana kama `VITE_`.
+
+## Maendeleo
+
+```bash
+bun install
+bun run dev
+bun test
+```
+
+Deposit minimum: **TZS 15,000**. Withdrawal: salio na kiasi lazima viwe angalau **TZS 300,000**, akaunti iwe verified, kisha admin atatuma pesa manually na kugusa **Paid**.
