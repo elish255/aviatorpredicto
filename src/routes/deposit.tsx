@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { ArrowDownToLine, LoaderCircle, Smartphone } from "lucide-react";
@@ -6,8 +6,8 @@ import { useEffect, useState } from "react";
 import { AuthGate } from "@/components/account/AuthGate";
 import { Notice } from "@/components/account/Notice";
 import { UserShell } from "@/components/account/UserShell";
-import { getDashboard, initiatePayment } from "@/lib/account.functions";
-import { checkPendingPayments } from "@/lib/payment-status.functions";
+import { dashboardKey, useDashboard } from "@/hooks/use-dashboard";
+import { initiatePayment } from "@/lib/account.functions";
 import { formatMoney } from "@/lib/format";
 import { MIN_DEPOSIT } from "@/lib/payment-rules";
 
@@ -31,10 +31,8 @@ function DepositPage() {
 
 function DepositContent({ accessToken }: { accessToken: string }) {
   const queryClient = useQueryClient();
-  const fetchDashboard = useServerFn(getDashboard);
-  const checkPayments = useServerFn(checkPendingPayments);
   const startPayment = useServerFn(initiatePayment);
-  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: async () => { try { await checkPayments({ data: { accessToken } }); } catch { /* Provider failure must not hide confirmed account data. */ } return fetchDashboard({ data: { accessToken } }); }, refetchInterval: 15000 });
+  const dashboard = useDashboard(accessToken);
   const [amount, setAmount] = useState(String(MIN_DEPOSIT));
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
@@ -53,7 +51,7 @@ function DepositContent({ accessToken }: { accessToken: string }) {
       const result = await mutation.mutateAsync({ data: { accessToken, kind: "deposit", amount: Number(amount), phone } });
       if (!result.ok) { setMessage(result.message); return; }
       setSuccess(`${result.message}${result.reference ? ` Reference: ${result.reference}` : ""}`);
-      await queryClient.invalidateQueries({ queryKey: ["dashboard", accessToken] });
+      await queryClient.invalidateQueries({ queryKey: dashboardKey(accessToken) });
     } catch {
       setMessage("Malipo hayajaanzishwa. Angalia taarifa kisha jaribu tena.");
     }

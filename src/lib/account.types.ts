@@ -52,4 +52,5 @@ export type AdminData = {
 export type ActionResult = {
   ok: boolean;
   message: string;
+  code?: "verification_required";
 };

@@ -1,15 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { ArrowDownToLine, ArrowUpFromLine, CheckCircle2, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import { AuthGate } from "@/components/account/AuthGate";
 import { EmptyState } from "@/components/account/EmptyState";
 import { Notice } from "@/components/account/Notice";
 import { StatusBadge } from "@/components/account/StatusBadge";
 import { UserShell } from "@/components/account/UserShell";
-import { getDashboard } from "@/lib/account.functions";
+import { useDashboard } from "@/hooks/use-dashboard";
 import type { DashboardData } from "@/lib/account.types";
-import { checkPendingPayments } from "@/lib/payment-status.functions";
 import { formatDate, formatMoney } from "@/lib/format";
 import { MIN_WITHDRAWAL } from "@/lib/payment-rules";
 
@@ -32,13 +29,7 @@ function DashboardPage() {
 }
 
 function DashboardContent({ accessToken }: { accessToken: string }) {
-  const fetchDashboard = useServerFn(getDashboard);
-  const checkPayments = useServerFn(checkPendingPayments);
-  const query = useQuery({
-    queryKey: ["dashboard", accessToken],
-    queryFn: async () => { try { await checkPayments({ data: { accessToken } }); } catch { /* Provider failure must not hide confirmed account data. */ } return fetchDashboard({ data: { accessToken } }); },
-    refetchInterval: 15000,
-  });
+  const query = useDashboard(accessToken);
   return (
     <UserShell title="Dashboard">
       {query.isPending && <div className="flex justify-center py-16"><LoaderCircle className="size-8 animate-spin text-primary" /></div>}

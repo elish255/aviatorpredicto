@@ -34483,7 +34483,7 @@ const eo = "/register",
     yD = 3500;
 
 function sB(i, e) {
-    return i < zT || e
+    return !0
 }
 
 function ed(i, e) {
@@ -38367,7 +38367,7 @@ function $P() {
                     })]
                 })
             })]
-        }), (de.reachedMilestone !== "none" || e) && p.jsxs("div", {
+        }), !1 && p.jsxs("div", {
             className: "bg-[#1B1528] border border-[#A855F7]/45 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3",
             children: [p.jsxs("div", {
                 className: "space-y-0.5 min-w-0",
