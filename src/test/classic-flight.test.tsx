@@ -15,3 +15,18 @@ it("renders the supplied multiplier and crash status without generating outcomes
   expect(screen.getByText("FLEW AWAY!")).toBeInTheDocument();
   expect(screen.getByText("2.47x")).toBeInTheDocument();
 });
+it("does not display an estimated visual position as an authoritative multiplier", async () => {
+  const { act } = await import("@testing-library/react");
+  const { vi } = await import("vitest");
+  let frame: FrameRequestCallback | undefined;
+  vi.spyOn(performance, "now").mockReturnValue(0);
+  vi.stubGlobal("requestAnimationFrame", (fn: FrameRequestCallback) => { frame = fn; return 1; });
+  vi.stubGlobal("cancelAnimationFrame", () => {});
+  try {
+    render(<ClassicFlight round={{ id: 7, phase: "FLYING", multiplier: 2, countdown: 0 }} />);
+    const before = screen.getByTestId("flight-position").getAttribute("transform");
+    act(() => frame?.(1000));
+    expect(screen.getByTestId("flight-position").getAttribute("transform")).not.toBe(before);
+    expect(screen.getByText("2.00x")).toBeInTheDocument();
+  } finally { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); }
+});
