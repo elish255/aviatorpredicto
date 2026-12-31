@@ -39,6 +39,14 @@ describe("Admin Paid SQL rules", () => {
     expect(Number((await profile())?.balance)).toBe(15000);
     expect((await db.query("select status, confirmed_by, confirmation_reason from public.payments")).rows[0]).toEqual({ status: "success", confirmed_by: adminId, confirmation_reason: "Pesa zimepokelewa reference 123" });
   });
+  it("credits provider success once even if the admin confirms afterward", async () => {
+    await insertPayment();
+    await db.query("select public.process_splashpay_payment('AVC-TEST','success',null,'{}')");
+    await db.query("select public.process_splashpay_payment('AVC-TEST','success',null,'{}')");
+    await confirm();
+    expect(Number((await profile())?.balance)).toBe(15000);
+    expect((await db.query("select status from public.payments")).rows[0]).toEqual({ status: "success" });
+  });
   it("verifies a processing verification payment without crediting the fee as balance", async () => {
     await insertPayment("verification", "processing", 12000); await confirm();
     expect((await profile())?.verified_at).not.toBeNull();

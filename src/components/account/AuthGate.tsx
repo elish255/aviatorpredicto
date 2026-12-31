@@ -1,10 +1,10 @@
-import { Link } from "@tanstack/react-router";
+import { Link, Navigate } from "@tanstack/react-router";
 import { AlertCircle, LoaderCircle, LogIn, Settings2 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { AuthLayout } from "./AuthLayout";
 
-export function AuthGate({ children }: { children: (accessToken: string) => ReactNode }) {
+export function AuthGate({ children, redirectTo }: { children: (accessToken: string) => ReactNode; redirectTo?: "/register" | "/login" }) {
   const { session, loading, isConfigured } = useAuth();
   if (!isConfigured) {
     return (
@@ -19,6 +19,7 @@ export function AuthGate({ children }: { children: (accessToken: string) => Reac
     return <main className="flex min-h-screen items-center justify-center bg-background"><LoaderCircle className="size-8 animate-spin text-primary" /></main>;
   }
   if (!session) {
+    if (redirectTo) return <Navigate to={redirectTo} replace />;
     return (
       <AuthLayout title="Ingia kwenye akaunti" subtitle="Sehemu hii inahitaji akaunti ya AVIATOR CASH.">
         <div className="space-y-4">
