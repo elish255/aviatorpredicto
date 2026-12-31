@@ -49,3 +49,11 @@ Deposit minimum: **TZS 15,000**. Withdrawal: salio na kiasi lazima viwe angalau 
 `/elly` → Users: tafuta na activate/suspend accounts, angalia malipo. Payments: Paid kwa pending/processing tu, baada ya kuthibitisha pesa zimepokelewa. Settings: verification fee, WhatsApp Channel link, sauti ya kupaa na ku-crash. Links za sauti ziwe HTTPS zinazoweza kucheza; ukiziacha tupu, sauti zilizopo zitatumika. Settings za user na mchezo hukaguliwa kila sekunde 15 ukurasa ukiwa wazi. Matokeo ya mchezo hayabadilishwi na settings za sauti.
 
 SQL haiseti admin kwa jina: tumia namba halisi ya akaunti yako kwa SQL ya role. Doe John ni mfano wa jina tu.
+
+## Akaunti kabla ya kucheza
+
+- `/` inampeleka mgeni `/register`, ambapo anaweza pia kuchagua Login.
+- Baada ya registration, user anaelekezwa `/deposit`; minimum ni TZS 15,000.
+- Mchezo haufunguliwi hadi server ithibitishe akaunti active na deposit ya angalau TZS 15,000 yenye status `success`. SplashPay success na admin Paid hutumia status hii ileile. Pending/processing, verification fee na salio la browser havitoshi.
+- HTML ya mchezo hutolewa na `/api/game` pekee, baada ya kukagua session na deposit tena. Cookie ya HttpOnly ya sekunde 60 hupitisha session kwenye document bila token kwenye URL. `/legacy/index.html` inaelekeza kwenye ulinzi wa `/`.
+- **Muhimu:** mchezo wa legacy bado unatunza dau, ushindi na salio lake kwenye browser (`localStorage`), tofauti na wallet ya Supabase. Ulinzi huu hauugeuzi kuwa mchezo wa pesa halisi; salio la kuamini la deposits ni Dashboard. Kuunganisha dau/ushindi na wallet kunahitaji game ledger na settlement ya server; si ku-copy salio la browser kwenda database.

@@ -16,6 +16,7 @@ import { Route as EllyRouteImport } from './routes/elly'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
+import { Route as ApiGameRouteImport } from './routes/api/game'
 import { Route as ApiPublicSiteSettingsRouteImport } from './routes/api/public/site-settings'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const WithdrawRoute = WithdrawRouteImport.update({
   path: '/withdraw',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiGameRoute = ApiGameRouteImport.update({
+  id: '/api/game',
+  path: '/api/game',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicSiteSettingsRoute = ApiPublicSiteSettingsRouteImport.update({
   id: '/api/public/site-settings',
   path: '/api/public/site-settings',
@@ -67,6 +73,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
+  '/api/game': typeof ApiGameRoute
   '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
 }
 export interface FileRoutesByTo {
@@ -77,6 +84,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
+  '/api/game': typeof ApiGameRoute
   '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
 }
 export interface FileRoutesById {
@@ -88,6 +96,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
+  '/api/game': typeof ApiGameRoute
   '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/withdraw'
+    | '/api/game'
     | '/api/public/site-settings'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/withdraw'
+    | '/api/game'
     | '/api/public/site-settings'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/withdraw'
+    | '/api/game'
     | '/api/public/site-settings'
   fileRoutesById: FileRoutesById
 }
@@ -131,6 +143,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   WithdrawRoute: typeof WithdrawRoute
+  ApiGameRoute: typeof ApiGameRoute
   ApiPublicSiteSettingsRoute: typeof ApiPublicSiteSettingsRoute
 }
 
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WithdrawRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/game': {
+      id: '/api/game'
+      path: '/api/game'
+      fullPath: '/api/game'
+      preLoaderRoute: typeof ApiGameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/site-settings': {
       id: '/api/public/site-settings'
       path: '/api/public/site-settings'
@@ -203,6 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   WithdrawRoute: WithdrawRoute,
+  ApiGameRoute: ApiGameRoute,
   ApiPublicSiteSettingsRoute: ApiPublicSiteSettingsRoute,
 }
 export const routeTree = rootRouteImport
