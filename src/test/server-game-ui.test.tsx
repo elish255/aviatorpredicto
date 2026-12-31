@@ -26,6 +26,25 @@ function setup() {
 async function firstPanel() { return screen.findByRole("form", { name: "Dau 1" }); }
 
 describe("One-wallet game interface", () => {
+  it("restores classic controls without predicting future results or changing the wallet", async () => {
+    setup(); const panel = await firstPanel();
+    fireEvent.click(within(panel).getByRole("button", { name: "5,000" }));
+    expect(within(panel).getByLabelText("Kiasi (TZS) 1")).toHaveValue(5000);
+    fireEvent.click(within(panel).getByLabelText("Decrease bet 1"));
+    expect(within(panel).getByLabelText("Kiasi (TZS) 1")).toHaveValue(4500);
+    fireEvent.click(within(panel).getByRole("button", { name: "Auto" }));
+    expect(within(panel).getByLabelText("Auto Cash Out")).toHaveAttribute("max", "19.99");
+    fireEvent.click(screen.getByLabelText("Minimize second bet panel"));
+    expect(screen.getByText("Bet Panel 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Expand second bet panel"));
+    expect(screen.getByLabelText("Kiasi (TZS) 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "PREDICTION" }));
+    expect(screen.getByText(/Matokeo ya round ijayo hayaonyeshwi/)).toBeInTheDocument();
+    fireEvent.click(screen.getByLabelText("Round history"));
+    expect(screen.getByRole("heading", { name: "Round History" })).toBeInTheDocument();
+    expect(mocks.act).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Salio la wallet")).toHaveTextContent("15,000.00");
+  });
   it("uses the real 15,000 balance, then the server-confirmed 14,500 after a bet", async () => {
     mocks.act.mockImplementation(async ({ data }) => {
       backend = { ...backend, account: { ...backend.account!, balance: 14500 }, bets: [{ id: data.betId, round_id: 1, slot: 1, amount: 500, auto_cashout: 0, status: "placed", payout: 0, cashout_multiplier: null, created_at: "2026-12-31T12:00:00Z" }] };
