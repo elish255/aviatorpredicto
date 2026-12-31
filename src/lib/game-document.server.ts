@@ -14,11 +14,7 @@ function denied(status: number, href: string, message: string): Response {
 }
 
 function documentResponse(preview: boolean): Response {
-  return new Response(gameDocument
-    .replace('data-game-preview="true"', `data-game-preview="${preview}"`)
-    .replace("<!-- GAME_ACCESS_LINKS -->", preview
-      ? '<a href="/register" style="color:#fff">Jisajili</a> · <a href="/login" style="color:#fff">Ingia</a> · <a href="/play" style="color:#fff">Cheza</a><p>Unaangalia mchezo. Ingia au jisajili ili kuweka dau.</p>'
-      : '<a href="/dashboard" style="color:#fff">Dashboard</a> · <a href="/deposit" style="color:#fff">Deposit</a> · <a href="/withdraw" style="color:#fff">Withdraw</a>'), { headers });
+  return new Response(gameDocument.replace('data-game-preview="true"', `data-game-preview="${preview}"`), { headers });
 }
 
 export async function serveGameDocument(accessToken: string | undefined): Promise<Response> {
