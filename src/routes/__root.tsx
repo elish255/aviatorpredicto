@@ -9,6 +9,7 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { BottomNavigation } from "@/components/navigation/BottomNavigation";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -79,7 +80,7 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="sw" className="dark">
       <head><HeadContent /></head>
-      <body>{children}<Scripts /></body>
+      <body><div className="pb-[calc(3.5rem+env(safe-area-inset-bottom))]">{children}</div><BottomNavigation /><Scripts /></body>
     </html>
   );
 }

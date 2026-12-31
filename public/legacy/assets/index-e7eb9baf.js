@@ -36029,8 +36029,13 @@ function NP({
         unreadCount: l,
         markNotificationsRead: c
     } = an(), [d, m] = le.useState(!1), [g, C] = le.useState(!1), y = D => {
+        if (D === "home") { window.location.assign("/dashboard"); return; }
         t(D), m(!1), C(!1)
     };
+    le.useEffect(() => {
+        const view = new URLSearchParams(window.location.search).get("view");
+        if (view === "bets" || view === "support") t(view);
+    }, [t]);
     return p.jsxs("div", {
         className: "min-h-screen bg-[#0B0C10] text-[#F5F7FA] flex flex-col",
         children: [p.jsxs("div", {
@@ -36136,10 +36141,10 @@ function NP({
                 })
             })]
         }), p.jsx("main", {
-            className: "flex-1 w-full max-w-5xl mx-auto px-2.5 sm:px-5 pt-3 pb-20 sm:pb-8",
+            className: "flex-1 w-full max-w-5xl mx-auto px-2.5 sm:px-5 pt-3 game-content-with-navigation",
             children: i
         }), p.jsxs("nav", {
-            className: "fixed bottom-0 inset-x-0 z-30 h-14 bg-[#181920] border-t border-white/[0.08] grid grid-cols-5 sm:hidden",
+            className: "fixed bottom-0 inset-x-0 z-30 bg-[#181920] border-t border-white/[0.08] grid grid-cols-5 game-bottom-navigation",
             children: [
                 [{
                     id: "home",
