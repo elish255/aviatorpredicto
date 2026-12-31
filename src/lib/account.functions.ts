@@ -38,6 +38,8 @@ export const getDashboard = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<DashboardData> => {
     const user = await getCallerUser(data.accessToken);
     const client = getCallerClient(data.accessToken);
+    const { settleGameIfInstalled } = await import("./game-settlement.server");
+    await settleGameIfInstalled(client);
     const [profileResult, paymentsResult, withdrawalsResult, verificationFee] = await Promise.all([
       client.from("profiles").select("*").eq("id", user.id).single(),
       client.from("payments").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(20),
@@ -135,6 +137,8 @@ export const requestWithdrawal = createServerFn({ method: "POST" })
     const phone = normalizePhone(data.phone);
     if (!isValidTanzanianPhone(phone)) return { ok: false, message: "Andika namba sahihi ya simu." };
     const caller = getCallerClient(data.accessToken);
+    const { settleGameIfInstalled } = await import("./game-settlement.server");
+    await settleGameIfInstalled(caller);
     const { data: profileRow } = await caller.from("profiles").select("verified_at").eq("id", user.id).single();
     if (!profileRow?.verified_at) {
       return { ok: false, code: "verification_required", message: "Thibitisha akaunti yako kwa kulipa verification fee kabla ya kutoa pesa." };
@@ -152,6 +156,8 @@ export const getAdminDashboard = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<AdminData> => {
     await requireAdmin(data.accessToken);
     const admin = getAdminClient();
+    const { settleGameIfInstalled } = await import("./game-settlement.server");
+    await settleGameIfInstalled(admin);
     const { readSiteSettings } = await import("./site-settings.server");
     const siteSettings = await readSiteSettings();
     const [usersResult, paymentsResult, withdrawalsResult, settingsResult] = await Promise.all([
