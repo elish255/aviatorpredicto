@@ -1,8 +1,10 @@
+import { useFlightAnimation } from "@/hooks/use-flight-animation";
 import type { GameState } from "@/lib/server-game";
 
 // Rendering only: phase and multiplier always come from the server snapshot.
 export function ClassicFlight({ round }: { round: GameState["round"] }) {
-  const progress = Math.min(1, Math.max(0, Math.log(Math.max(1, round.multiplier)) / Math.log(10)));
+  const multiplier = useFlightAnimation(round);
+  const progress = Math.min(1, Math.max(0, Math.log(Math.max(1, multiplier)) / Math.log(10)));
   const x = 22 + 510 * (0.14 + progress * 0.84);
   const y = 240 - 195 * progress ** 0.8;
   const curve = `M22 240 Q${22 + (x - 22) * 0.54} ${240 - (240 - y) * 0.14} ${x} ${y}`;
@@ -22,7 +24,7 @@ export function ClassicFlight({ round }: { round: GameState["round"] }) {
     </svg>
     <span className="absolute right-3 top-2 text-[11px] text-slate-500">#{round.id}</span>
     <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-      {round.phase === "COUNTDOWN" ? <><p className="text-sm font-semibold">WAITING FOR NEXT ROUND</p><p className="mt-3 text-3xl font-bold text-[#ff1e42]">{round.countdown}s</p><div className="mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-[#23262f]"><div className="h-full bg-[#e11d48] transition-all" style={{ width: `${Math.min(100, round.countdown * 20)}%` }} /></div></> : <><p className="mb-1 text-base font-bold tracking-wide">{round.phase === "CRASHED" ? "FLEW AWAY!" : ""}</p><p className={`text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl ${round.phase === "CRASHED" ? "text-[#ff1e42]" : "text-white"}`}>{round.multiplier.toFixed(2)}x</p></>}
+      {round.phase === "COUNTDOWN" ? <><p className="text-sm font-semibold">WAITING FOR NEXT ROUND</p><p className="mt-3 text-3xl font-bold text-[#ff1e42]">{round.countdown}s</p><div className="mt-3 h-1.5 w-40 overflow-hidden rounded-full bg-[#23262f]"><div className="h-full bg-[#e11d48] transition-all" style={{ width: `${Math.min(100, round.countdown * 20)}%` }} /></div></> : <><p className="mb-1 text-base font-bold tracking-wide">{round.phase === "CRASHED" ? "FLEW AWAY!" : ""}</p><p className={`text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl ${round.phase === "CRASHED" ? "text-[#ff1e42]" : "text-white"}`}>{multiplier.toFixed(2)}x</p></>}
     </div>
   </section>;
 }
