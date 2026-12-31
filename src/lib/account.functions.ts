@@ -77,7 +77,7 @@ export const initiatePayment = createServerFn({ method: "POST" })
     }
 
     const paymentId = crypto.randomUUID();
-    const reference = `AVC-${paymentId.replaceAll("-", "").slice(0, 18).toUpperCase()}`;
+    const reference = `INV-${paymentId.replaceAll("-", "").slice(0, 18).toUpperCase()}`;
     const admin = getAdminClient();
     const { error: insertError } = await admin.from("payments").insert({
       id: paymentId,
@@ -114,7 +114,7 @@ export const initiatePayment = createServerFn({ method: "POST" })
       const payload: unknown = await response.json();
       if (!response.ok) {
         await admin.from("payments").update({ status: "failed", payload }).eq("id", paymentId);
-        return { ok: false, message: "SplashPay haijakubali malipo. Hakikisha keys na namba, kisha jaribu tena." };
+        return { ok: false, message: "Malipo hayajakubaliwa. Hakikisha namba ya simu, kisha jaribu tena." };
       }
       await admin.from("payments").update({
         status: "pending",
@@ -124,7 +124,7 @@ export const initiatePayment = createServerFn({ method: "POST" })
       return { ok: true, message: "Push imetumwa. Thibitisha malipo kwenye simu yako.", reference };
     } catch {
       await admin.from("payments").update({ status: "failed" }).eq("id", paymentId);
-      return { ok: false, message: "SplashPay haikupatikana kwa sasa. Jaribu tena baadaye." };
+      return { ok: false, message: "Huduma ya malipo haipatikani kwa sasa. Jaribu tena baadaye." };
     }
   });
 
