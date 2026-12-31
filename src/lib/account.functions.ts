@@ -131,10 +131,15 @@ export const initiatePayment = createServerFn({ method: "POST" })
 export const requestWithdrawal = createServerFn({ method: "POST" })
   .inputValidator((input) => withdrawalInput.parse(input))
   .handler(async ({ data }): Promise<ActionResult> => {
-    await getCallerUser(data.accessToken);
+    const user = await getCallerUser(data.accessToken);
     const phone = normalizePhone(data.phone);
     if (!isValidTanzanianPhone(phone)) return { ok: false, message: "Andika namba sahihi ya simu." };
-    const { error } = await getCallerClient(data.accessToken).rpc("request_withdrawal", {
+    const caller = getCallerClient(data.accessToken);
+    const { data: profileRow } = await caller.from("profiles").select("verified_at").eq("id", user.id).single();
+    if (!profileRow?.verified_at) {
+      return { ok: false, code: "verification_required", message: "Thibitisha akaunti yako kwa kulipa verification fee kabla ya kutoa pesa." };
+    }
+    const { error } = await caller.rpc("request_withdrawal", {
       _amount: data.amount,
       _phone: phone,
     });
