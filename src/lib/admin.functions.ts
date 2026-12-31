@@ -53,5 +53,5 @@ export const confirmPaymentPaid = createServerFn({ method: "POST" })
     const { error } = await getCallerClient(data.accessToken).rpc("admin_confirm_payment", {
       _payment_id: data.paymentId, _reason: data.reason,
     });
-    return error ? { ok: false, message: "Malipo hayajawekwa Paid. Huenda tayari yamethibitishwa; kagua taarifa upya." } : { ok: true, message: "Malipo yamewekwa Paid na salio/verification imesasishwa." };
+    return error ? { ok: false, message: "Malipo hayajawekwa Paid. Hakikisha schema.sql mpya imeendeshwa, hali ya muamala inaruhusiwa na una ruhusa ya admin." } : { ok: true, message: "Malipo yamewekwa Paid na salio/verification imesasishwa." };
   });

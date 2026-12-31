@@ -236,9 +236,9 @@ begin
   select * into _payment from public.payments where id = _payment_id for update;
   if not found then raise exception 'Payment not found'; end if;
   if _payment.status = 'success' then return; end if;
-  if _payment.status not in ('pending', 'processing') then raise exception 'Only pending payments can be confirmed'; end if;
+  if _payment.status not in ('pending', 'processing', 'cancelled') then raise exception 'Only pending, processing or cancelled payments can be confirmed'; end if;
   perform public.process_splashpay_payment(_payment.reference, 'success', _payment.provider_reference,
-    jsonb_build_object('source', 'admin_confirmation', 'previous_provider_payload', _payment.payload));
+    jsonb_build_object('source', 'admin_confirmation', 'previous_status', _payment.status, 'previous_provider_payload', _payment.payload));
   update public.payments set confirmed_by = auth.uid(), confirmed_at = now(), confirmation_reason = trim(_reason)
     where id = _payment_id;
 end;

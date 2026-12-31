@@ -27,6 +27,14 @@ async function confirm() { await db.query("select public.admin_confirm_payment($
 async function profile() { return (await db.query<{ balance: string; verified_at: string | null }>("select balance, verified_at from public.profiles where id=$1", [userId])).rows[0]; }
 
 describe("Admin Paid SQL rules", () => {
+  it("creates the limited public audio bucket repeatably without deleting objects", async () => {
+    await db.exec("create schema storage; create table storage.buckets(id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);");
+    const audioSQL = readFileSync("supabase/audio-storage.sql", "utf8");
+    await db.exec(audioSQL); await db.exec(audioSQL);
+    expect((await db.query("select id, public, file_size_limit::int, allowed_mime_types from storage.buckets")).rows).toEqual([
+      { id: "aviator-sounds", public: true, file_size_limit: 2097152, allowed_mime_types: ["audio/mpeg", "audio/wav", "audio/ogg"] },
+    ]);
+  });
   it("keeps existing users, balances and settings when the SQL is run again", async () => {
     await db.exec(`update public.profiles set balance=450000 where id='${userId}'; update public.app_settings set value=12000 where key='verification_fee';`);
     await db.exec(schema);
@@ -47,6 +55,25 @@ describe("Admin Paid SQL rules", () => {
     expect(Number((await profile())?.balance)).toBe(15000);
     expect((await db.query("select status from public.payments")).rows[0]).toEqual({ status: "success" });
   });
+  it("credits a cancelled deposit once and keeps the previous status in the audit payload", async () => {
+    await insertPayment("deposit", "cancelled"); await confirm(); await confirm();
+    await db.query("select public.process_splashpay_payment('AVC-TEST','success',null,'{}')");
+    await db.query("select public.process_splashpay_payment('AVC-TEST','cancelled',null,'{}')");
+    expect(Number((await profile())?.balance)).toBe(15000);
+    const row = (await db.query("select confirmed_by, confirmed_at is not null as audited, payload->>'previous_status' as previous_status from public.payments")).rows[0];
+    expect(row).toEqual({ confirmed_by: adminId, audited: true, previous_status: "cancelled" });
+  });
+  it("does not allow an ordinary user to confirm a cancelled payment", async () => {
+    await insertPayment("deposit", "cancelled");
+    await db.query("select set_config('test.user_id',$1,false)", [userId]);
+    await expect(confirm()).rejects.toThrow("Admin access required");
+    expect(Number((await profile())?.balance)).toBe(0);
+  });
+  it("verifies a cancelled verification payment without adding wallet funds", async () => {
+    await insertPayment("verification", "cancelled", 12000); await confirm();
+    expect((await profile())?.verified_at).not.toBeNull();
+    expect(Number((await profile())?.balance)).toBe(0);
+  });
   it("verifies a processing verification payment without crediting the fee as balance", async () => {
     await insertPayment("verification", "processing", 12000); await confirm();
     expect((await profile())?.verified_at).not.toBeNull();
@@ -59,7 +86,7 @@ describe("Admin Paid SQL rules", () => {
   });
   it("requires a reason and never confirms failed payments", async () => {
     await insertPayment("deposit", "failed");
-    await expect(confirm()).rejects.toThrow("Only pending payments");
+    await expect(confirm()).rejects.toThrow("Only pending, processing or cancelled payments");
     await expect(db.query("select public.admin_confirm_payment($1, '')", [paymentId])).rejects.toThrow("Confirmation reason required");
   });
   it("allows withdrawal after verification only at TZS 300,000 or above", async () => {
