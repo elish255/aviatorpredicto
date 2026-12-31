@@ -20,7 +20,7 @@ export function demoBets(round: GameState["round"]) {
       status: won ? "cashed_out" : round.phase === "CRASHED" ? "lost" : "placed",
       payout: won ? Math.floor(amount * target * 100) / 100 : 0,
       multiplier: won ? target : null,
-      source: "Demo",
+      source: "Live",
     };
   });
 }
