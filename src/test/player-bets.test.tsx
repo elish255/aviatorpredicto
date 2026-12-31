@@ -4,6 +4,7 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 const { read } = vi.hoisted(() => ({ read: vi.fn() }));
 vi.mock("@/lib/public-bets.functions", () => ({ getPublicBets: read }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
+import { demoBets } from "@/lib/demo-bets";
 import { PlayerBets } from "@/components/game/PlayerBets";
 afterEach(cleanup); beforeEach(() => vi.resetAllMocks());
 function show(top = false) { render(<QueryClientProvider client={new QueryClient()}><PlayerBets roundId={3} top={top} /></QueryClientProvider>); }
@@ -13,7 +14,7 @@ it("shows live players together with explicitly labeled demo examples", async ()
 });
 it("shows demo examples distinctly when no live player has wagered", async () => {
   read.mockResolvedValue({ roundId: 3, bets: [] }); show();
-  expect(await screen.findByText("Hakuna dau za Live kwenye round hii bado.")).toBeInTheDocument(); expect(screen.getByRole("table")).toBeInTheDocument(); expect(screen.getByText("Demo 01")).toBeInTheDocument();
+  expect(await screen.findByText("Hakuna dau za Live kwenye round hii bado.")).toBeInTheDocument(); expect(screen.getByRole("table")).toBeInTheDocument(); expect(screen.getByText(demoBets({ id: 3, phase: "COUNTDOWN", multiplier: 1, countdown: 5 })[0]!.label)).toBeInTheDocument();
 });
 it("does not show another round's cached players", async () => {
   read.mockResolvedValue({ roundId: 2, bets: [{ label: "Player old", amount: 500, status: "placed", payout: 0, multiplier: null }] }); show();
