@@ -15,9 +15,9 @@ export const Route = createFileRoute("/deposit")({
   head: () => ({
     meta: [
       { title: "Deposit | AVIATOR CASH" },
-      { name: "description", content: "Weka pesa kwenye wallet yako kwa SplashPay mobile money." },
+      { name: "description", content: "Weka pesa kwenye wallet yako kwa mobile money." },
       { property: "og:title", content: "Deposit | AVIATOR CASH" },
-      { property: "og:description", content: "Weka pesa kwenye wallet yako kwa SplashPay mobile money." },
+      { property: "og:description", content: "Weka pesa kwenye wallet yako kwa mobile money." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -69,7 +69,7 @@ function DepositContent({ accessToken }: { accessToken: string }) {
         </section>
         <section className="panel p-5 sm:p-6">
           <h2 className="text-lg font-bold">Lipa kwa mobile money</h2>
-          <p className="mt-1 text-sm text-muted-foreground">Weka namba ya simu. SplashPay itakutumia push ya kuthibitisha malipo.</p>
+          <p className="mt-1 text-sm text-muted-foreground">Weka namba ya simu. Utapokea push ya kuthibitisha malipo.</p>
           <form onSubmit={(event) => void submit(event)} className="mt-6 space-y-4">
             <div><label htmlFor="deposit-amount" className="mb-1.5 block text-xs font-semibold">Kiasi (TZS)</label><input id="deposit-amount" type="number" required min={MIN_DEPOSIT} max={50000000} step={500} value={amount} onChange={(event) => setAmount(event.target.value)} className="field field-focus" /><p className="mt-1.5 text-xs text-muted-foreground">Minimum ni {formatMoney(MIN_DEPOSIT)}.</p></div>
             <div><label htmlFor="deposit-phone" className="mb-1.5 block text-xs font-semibold">Namba ya simu</label><div className="relative"><Smartphone className="pointer-events-none absolute left-3 top-3.5 size-4 text-muted-foreground" /><input id="deposit-phone" type="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} className="field field-focus pl-10" placeholder="0712 345 678" /></div></div>
@@ -77,7 +77,6 @@ function DepositContent({ accessToken }: { accessToken: string }) {
             {success && <Notice message={success} tone="success" />}
             <button type="submit" disabled={mutation.isPending || !dashboard.data} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-success text-sm font-bold text-success-foreground disabled:opacity-60">{mutation.isPending && <LoaderCircle className="size-4 animate-spin" />} {mutation.isPending ? "Inatuma push..." : "Lipa sasa"}</button>
           </form>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Salio litaongezwa baada ya SplashPay kuthibitisha malipo, au admin kuthibitisha malipo yaliyopokelewa kwa Paid. Ukurasa ukiwa wazi, tunakagua malipo kila sekunde 15. Ukifunga, fungua Deposit au Dashboard tena ili kusasisha salio.</p>
         </section>
         <Link to="/dashboard" className="block text-center text-sm font-semibold text-muted-foreground">Rudi Dashboard</Link>
       </div>

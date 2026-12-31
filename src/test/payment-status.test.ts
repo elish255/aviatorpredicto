@@ -55,6 +55,27 @@ describe("Payment status confirmation without webhook", () => {
     expect(mocks.rpc).toHaveBeenCalledWith("process_splashpay_payment", expect.objectContaining({ _reference: "AVC-123", _status: "success" }));
   });
 
+  it("keeps reconciling both INV and existing AVC references unchanged", async () => {
+    const query = setup();
+    query.eq.mockResolvedValue({ data: [{ reference: "INV-123", amount: 15000 }, { reference: "AVC-123", amount: 15000 }], error: null });
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce({ ok: true, json: async () => payload("success", "INV-123") })
+      .mockResolvedValueOnce({ ok: true, json: async () => payload("success", "AVC-123") });
+    vi.stubGlobal("fetch", fetchMock);
+    await reconcilePendingPayments("user-123");
+    for (const reference of ["INV-123", "AVC-123"]) {
+      expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining("/payments/check-status"), expect.objectContaining({ body: JSON.stringify({ reference }) }));
+      expect(mocks.rpc).toHaveBeenCalledWith("process_splashpay_payment", expect.objectContaining({ _reference: reference, _status: "success" }));
+    }
+  });
+
+  it("does not expose the provider name when credentials are missing", async () => {
+    setup();
+    vi.stubEnv("SPLASHPAY_KEY", "");
+    await expect(reconcilePendingPayments("user-123")).rejects.toThrow("Huduma ya malipo bado haijaandaliwa.");
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
   it("never updates money when SplashPay is unavailable or returns a different payment", async () => {
     setup();
     const fetchMock = vi.fn().mockResolvedValue({ ok: false });

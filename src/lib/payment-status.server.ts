@@ -11,7 +11,7 @@ export async function reconcilePendingPayments(userId?: string): Promise<void> {
   if (!payments?.length) return;
   const key = process.env["SPLASHPAY_KEY"];
   const secret = process.env["SPLASHPAY_SECRET"];
-  if (!key || !secret) throw new Error("SplashPay Live keys bado hazijawekwa.");
+  if (!key || !secret) throw new Error("Huduma ya malipo bado haijaandaliwa. Wasiliana na huduma kwa wateja.");
   const baseUrl = process.env["SPLASHPAY_BASE_URL"] ?? "https://api.splashpay.co.tz/api/v1";
   await Promise.all(payments.map(async (payment) => {
     if (typeof payment.reference !== "string") return;
