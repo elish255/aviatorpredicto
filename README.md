@@ -5,7 +5,7 @@ Tovuti hii ina mchezo uliokuwepo kwenye folda, pamoja na akaunti za Supabase, wa
 ## Kuweka Supabase
 
 1. Tengeneza project katika Supabase yako.
-2. Fungua **SQL Editor** na endesha `supabase/schema.sql` mara moja.
+2. Fungua **SQL Editor** na endesha `supabase/schema.sql` kwa usakinishaji mpya au uliopo; SQL hii inaweza kurudiwa bila kufuta data.
 3. Nakili `.env.example` kuwa `.env` (au weka variables kwenye Vercel) kisha jaza:
    - `VITE_SUPABASE_URL` na `SUPABASE_URL`
    - `VITE_SUPABASE_PUBLISHABLE_KEY` na `SUPABASE_PUBLISHABLE_KEY`
@@ -27,8 +27,8 @@ select id, 'admin' from public.profiles where phone = '255712345678';
 3. `SPLASHPAY_BASE_URL` ya Live ni `https://api.splashpay.co.tz/api/v1`. Sandbox ni `https://sandbox-api.splashpay.co.tz/api/v1` kwa majaribio.
 4. Hakuna webhook inayotumika. Ondoa webhook URL ya zamani kwenye SplashPay kama uliiweka; webhook secret haihitajiki.
 5. Deposit, Dashboard, Withdrawal na admin hukagua malipo yanayosubiri kupitia `POST /payments/check-status` kila sekunde 15 ukurasa ukiwa wazi. Button ya kukagua pia ipo kwa user.
-6. Salio na verification hubadilika tu baada ya SplashPay kurudisha reference, kiasi na currency sahihi pamoja na status `success`. Ukifunga kurasa zote, ukaguzi unasubiri ufungue tena; hakuna kazi ya nyuma.
-7. `process_splashpay_payment` kwenye schema iliyopo hutumika kuzuia kuongeza salio mara mbili. Hakuna SQL mpya inayohitajika kama schema tayari imewekwa.
+6. Admin anaweza kuthibitisha deposit/verification iliyo pending kwa Paid baada ya kuthibitisha pesa zimepokelewa, akiandika sababu; SQL huhifadhi admin, muda na sababu na kuzuia kuongeza salio mara mbili. Ukaguzi wa kawaida hubadilisha salio/verification baada ya SplashPay kurudisha reference, kiasi na currency sahihi pamoja na status `success`. Ukifunga kurasa zote, ukaguzi unasubiri ufungue tena; hakuna kazi ya nyuma.
+7. `process_splashpay_payment` kwenye schema iliyopo hutumika kuzuia kuongeza salio mara mbili. Endesha schema iliyosasishwa kwa site_settings na admin_confirm_payment.
 
 ## Vercel
 
@@ -43,3 +43,9 @@ bun test
 ```
 
 Deposit minimum: **TZS 15,000**. Withdrawal: salio na kiasi lazima viwe angalau **TZS 300,000**, akaunti iwe verified, kisha admin atatuma pesa manually na kugusa **Paid**.
+
+## Masasisho ya admin
+
+`/elly` → Users: tafuta na activate/suspend accounts, angalia malipo. Payments: Paid kwa pending/processing tu, baada ya kuthibitisha pesa zimepokelewa. Settings: verification fee, WhatsApp Channel link, sauti ya kupaa na ku-crash. Links za sauti ziwe HTTPS zinazoweza kucheza; ukiziacha tupu, sauti zilizopo zitatumika. Settings za user na mchezo hukaguliwa kila sekunde 15 ukurasa ukiwa wazi. Matokeo ya mchezo hayabadilishwi na settings za sauti.
+
+SQL haiseti admin kwa jina: tumia namba halisi ya akaunti yako kwa SQL ya role. Doe John ni mfano wa jina tu.

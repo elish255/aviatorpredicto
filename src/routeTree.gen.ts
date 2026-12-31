@@ -16,6 +16,7 @@ import { Route as EllyRouteImport } from './routes/elly'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
+import { Route as ApiPublicSiteSettingsRouteImport } from './routes/api/public/site-settings'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const WithdrawRoute = WithdrawRouteImport.update({
   path: '/withdraw',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicSiteSettingsRoute = ApiPublicSiteSettingsRouteImport.update({
+  id: '/api/public/site-settings',
+  path: '/api/public/site-settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
+  '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
+  '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
+  '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/withdraw'
+    | '/api/public/site-settings'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/withdraw'
+    | '/api/public/site-settings'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/register'
     | '/withdraw'
+    | '/api/public/site-settings'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
   WithdrawRoute: typeof WithdrawRoute
+  ApiPublicSiteSettingsRoute: typeof ApiPublicSiteSettingsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WithdrawRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/site-settings': {
+      id: '/api/public/site-settings'
+      path: '/api/public/site-settings'
+      fullPath: '/api/public/site-settings'
+      preLoaderRoute: typeof ApiPublicSiteSettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
   WithdrawRoute: WithdrawRoute,
+  ApiPublicSiteSettingsRoute: ApiPublicSiteSettingsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

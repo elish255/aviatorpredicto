@@ -36,7 +36,7 @@ function WithdrawContent({ accessToken }: { accessToken: string }) {
   const checkPayments = useServerFn(checkPendingPayments);
   const startPayment = useServerFn(initiatePayment);
   const submitWithdrawal = useServerFn(requestWithdrawal);
-  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: async () => { await checkPayments({ data: { accessToken } }); return fetchDashboard({ data: { accessToken } }); }, refetchInterval: 15000 });
+  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: async () => { try { await checkPayments({ data: { accessToken } }); } catch { /* Provider failure must not hide confirmed account data. */ } return fetchDashboard({ data: { accessToken } }); }, refetchInterval: 15000 });
   const [amount, setAmount] = useState(String(MIN_WITHDRAWAL));
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");

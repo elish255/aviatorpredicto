@@ -1,20 +1,8 @@
-# Roadmap
-
-## Completed in this build
-- Remove user-facing Admin Prediction and Switch Portal controls.
-- Add phone/password registration, login, dashboard and wallet pages.
-- Add SplashPay deposit and verification payment flow using the authenticated Payment Status API.
-- Add TZS 15,000 deposit and TZS 300,000 withdrawal rules.
-- Add admin users, payments, activations, withdrawals and verification-fee controls.
-- Prepare external Supabase schema and Vercel deployment configuration.
-
-## Waiting for credentials
-- Add the external Supabase URL, publishable key and service-role key.
-- Add SplashPay Live API keys; use Sandbox only for testing.
-- Run `supabase/schema.sql`, create the first admin role.
-
-## Current request
-- Completed: replace webhook processing with authenticated payment-status checks.
-- Completed: move the admin panel from `/admin` to `/elly`; old paths return 404.
-- Completed: verify payment checks with mocked provider responses, routing in browser, lint and tests.
-- Waiting for external Supabase and SplashPay Live credentials: real payment and signed-in admin checks.
+# Current request
+- [ ] Replace registration example with Doe John.
+- [ ] Add audited manual Paid confirmation for pending deposit/verification.
+- [ ] Improve users and individual transaction management.
+- [ ] Add WhatsApp Channel and flight/crash sound settings shared with users.
+- [ ] Deliver repeatable Supabase SQL without deleting existing data.
+- [ ] Check rules, admin interface, game settings, lint and build.
+- External live payment/admin testing requires the owner’s configured Supabase and credentials here.

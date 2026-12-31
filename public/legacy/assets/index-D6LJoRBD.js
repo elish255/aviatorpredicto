@@ -34782,6 +34782,16 @@ class mP {
         s.type = "triangle", s.frequency.setValueAtTime(480, t), s.frequency.exponentialRampToValueAtTime(760, t + .065), a.gain.setValueAtTime(.09, t), a.gain.exponentialRampToValueAtTime(.001, t + .08), s.connect(a), a.connect(e.destination), s.start(t), s.stop(t + .085)
     }
     startFlight(e = 1) {
+        const settings = window.aviatorSiteSettings;
+        if (settings && !settings.flightSoundEnabled) { this.stopFlight(); return; }
+        if (settings && settings.flightSoundUrl && !this.muted) {
+            if (!this.customFlight) {
+                this.customFlight = new Audio(settings.flightSoundUrl);
+                this.customFlight.loop = true;
+                this.customFlight.play().catch(() => { this.customFlight = null; });
+            }
+            return;
+        }
         const t = this.ensureContext();
         if (!t || t.state !== "running") return;
         if (this.flightNodes) {
@@ -34832,6 +34842,9 @@ class mP {
         this.startFlight(e)
     }
     updateFlight(e) {
+        const settings = window.aviatorSiteSettings;
+        if (settings && !settings.flightSoundEnabled) { this.stopFlight(); return; }
+        if (settings && settings.flightSoundUrl && !this.muted) { this.startFlight(e); return; }
         if (this.muted) {
             this.stopFlight();
             return
@@ -34849,6 +34862,7 @@ class mP {
         this.flightNodes.engineOsc1.frequency.setTargetAtTime(c, s, .08), this.flightNodes.engineOsc2.frequency.setTargetAtTime(c * 2.01, s, .08), this.flightNodes.propLfo.frequency.setTargetAtTime(13 + l * 13, s, .1), this.flightNodes.engineFilter.frequency.setTargetAtTime(340 + l * 620, s, .09), this.flightNodes.airFilter.frequency.setTargetAtTime(360 + l * 920, s, .1), this.flightNodes.masterGain.gain.setTargetAtTime(.075 + l * .035, s, .12)
     }
     stopFlight() {
+        if (this.customFlight) { this.customFlight.pause(); this.customFlight = null; }
         const e = this.flightNodes;
         if (!e) return;
         this.flightNodes = null;
@@ -34874,6 +34888,13 @@ class mP {
     }
     playCrash() {
         this.stopFlight();
+        const settings = window.aviatorSiteSettings;
+        if (settings && !settings.crashSoundEnabled) return;
+        if (settings && settings.crashSoundUrl && !this.muted) {
+            const audio = new Audio(settings.crashSoundUrl);
+            audio.play().catch(() => {});
+            return;
+        }
         const e = this.ensureContext();
         if (!e || e.state !== "running") return;
         const t = e.currentTime,
@@ -34896,6 +34917,9 @@ class mP {
         y.gain.setValueAtTime(.14, t), y.gain.exponentialRampToValueAtTime(.001, t + .3), C.connect(y), y.connect(e.destination), C.start(t), C.stop(t + .32)
     }
 }
+window.addEventListener("aviator-settings", (event) => {
+    if (event.detail.previous.flightSoundUrl !== event.detail.settings.flightSoundUrl || !event.detail.settings.flightSoundEnabled) Cs.stopFlight();
+});
 const Cs = new mP,
     KT = "aviator_cash_wallet_v1",
     YT = "aviator_cash_bets_v1",
@@ -36224,11 +36248,16 @@ function NP({
         })]
     })
 }
-const SP = "https://whatsapp.com/channel/0029Vb9Qpik5PO0sZ9cwEH1s";
-
 function IP() {
+    const [settings, setSettings] = le.useState(window.aviatorSiteSettings);
+    le.useEffect(() => {
+        const update = () => setSettings(window.aviatorSiteSettings);
+        window.addEventListener("aviator-settings", update);
+        return () => window.removeEventListener("aviator-settings", update);
+    }, []);
+    if (!settings?.whatsappChannel) return null;
     return p.jsxs("a", {
-        href: SP,
+        href: settings.whatsappChannel,
         target: "_blank",
         rel: "noopener noreferrer",
         "aria-label": "Customer Care on WhatsApp",

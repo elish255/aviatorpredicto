@@ -34,7 +34,7 @@ function DepositContent({ accessToken }: { accessToken: string }) {
   const fetchDashboard = useServerFn(getDashboard);
   const checkPayments = useServerFn(checkPendingPayments);
   const startPayment = useServerFn(initiatePayment);
-  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: async () => { await checkPayments({ data: { accessToken } }); return fetchDashboard({ data: { accessToken } }); }, refetchInterval: 15000 });
+  const dashboard = useQuery({ queryKey: ["dashboard", accessToken], queryFn: async () => { try { await checkPayments({ data: { accessToken } }); } catch { /* Provider failure must not hide confirmed account data. */ } return fetchDashboard({ data: { accessToken } }); }, refetchInterval: 15000 });
   const [amount, setAmount] = useState(String(MIN_DEPOSIT));
   const [phone, setPhone] = useState("");
   const [message, setMessage] = useState("");
@@ -77,7 +77,7 @@ function DepositContent({ accessToken }: { accessToken: string }) {
             {success && <Notice message={success} tone="success" />}
             <button type="submit" disabled={mutation.isPending || !dashboard.data} className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-success text-sm font-bold text-success-foreground disabled:opacity-60">{mutation.isPending && <LoaderCircle className="size-4 animate-spin" />} {mutation.isPending ? "Inatuma push..." : "Lipa sasa"}</button>
           </form>
-          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Salio litaongezwa tu baada ya SplashPay kuthibitisha malipo yamekamilika. Ukurasa ukiwa wazi, tunakagua malipo kila sekunde 15. Ukifunga, fungua Deposit au Dashboard tena ili kusasisha salio.</p>
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">Salio litaongezwa baada ya SplashPay kuthibitisha malipo, au admin kuthibitisha malipo yaliyopokelewa kwa Paid. Ukurasa ukiwa wazi, tunakagua malipo kila sekunde 15. Ukifunga, fungua Deposit au Dashboard tena ili kusasisha salio.</p>
         </section>
         <Link to="/dashboard" className="block text-center text-sm font-semibold text-muted-foreground">Rudi Dashboard</Link>
       </div>

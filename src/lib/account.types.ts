@@ -1,3 +1,4 @@
+import type { SiteSettings } from "./site-settings";
 export type ActivationStatus = "active" | "suspended";
 export type PaymentKind = "deposit" | "verification";
 
@@ -42,7 +43,8 @@ export type DashboardData = {
 
 export type AdminData = {
   users: Profile[];
-  payments: Array<Payment & { userName: string; userPhone: string }>;
+  siteSettings: SiteSettings;
+  payments: Array<Payment & { userName: string; userPhone: string; userId: string }>;
   withdrawals: Withdrawal[];
   verificationFee: number;
 };

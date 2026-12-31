@@ -50,7 +50,7 @@ function RegisterPage() {
   return (
     <AuthLayout title="Fungua akaunti" subtitle="Jaza taarifa zako. Baada ya usajili utaelekezwa kwenye deposit.">
       <form onSubmit={(event) => void submit(event)} className="space-y-4">
-        <div><label htmlFor="full-name" className="mb-1.5 block text-xs font-semibold">Jina kamili</label><input id="full-name" required minLength={3} autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} className="field field-focus" placeholder="Mfano: Elisha Yohana" /></div>
+        <div><label htmlFor="full-name" className="mb-1.5 block text-xs font-semibold">Jina kamili</label><input id="full-name" required minLength={3} autoComplete="name" value={fullName} onChange={(event) => setFullName(event.target.value)} className="field field-focus" placeholder="Mfano: Doe John" /></div>
         <div><label htmlFor="register-phone" className="mb-1.5 block text-xs font-semibold">Namba ya simu</label><input id="register-phone" required type="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(event.target.value)} className="field field-focus" placeholder="0712 345 678" /></div>
         <div><label htmlFor="register-password" className="mb-1.5 block text-xs font-semibold">Password</label><input id="register-password" required minLength={6} type="password" autoComplete="new-password" value={password} onChange={(event) => setPassword(event.target.value)} className="field field-focus" placeholder="Angalau herufi 6" /></div>
         {message && <p role="alert" className="rounded-xl bg-destructive/10 p-3 text-sm text-destructive">{message}</p>}

@@ -147,6 +147,8 @@ export const getAdminDashboard = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<AdminData> => {
     await requireAdmin(data.accessToken);
     const admin = getAdminClient();
+    const { readSiteSettings } = await import("./site-settings.server");
+    const siteSettings = await readSiteSettings();
     const [usersResult, paymentsResult, withdrawalsResult, settingsResult] = await Promise.all([
       admin.from("profiles").select("*").order("created_at", { ascending: false }),
       admin.from("payments").select("*").order("created_at", { ascending: false }).limit(100),
@@ -157,9 +159,10 @@ export const getAdminDashboard = createServerFn({ method: "GET" })
     const names = new Map(users.map((profile) => [profile.id, profile]));
     return {
       users,
+      siteSettings,
       payments: (paymentsResult.data ?? []).map((row: Record<string, unknown>) => {
         const user = names.get(typeof row["user_id"] === "string" ? row["user_id"] : "");
-        return { ...mapPayment(row), userName: user?.fullName ?? "—", userPhone: user?.phone ?? "—" };
+        return { ...mapPayment(row), userId: typeof row["user_id"] === "string" ? row["user_id"] : "", userName: user?.fullName ?? "—", userPhone: user?.phone ?? "—" };
       }),
       withdrawals: (withdrawalsResult.data ?? []).map((row: Record<string, unknown>) => {
         const user = names.get(typeof row["user_id"] === "string" ? row["user_id"] : "");

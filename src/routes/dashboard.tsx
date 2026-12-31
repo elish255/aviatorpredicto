@@ -36,7 +36,7 @@ function DashboardContent({ accessToken }: { accessToken: string }) {
   const checkPayments = useServerFn(checkPendingPayments);
   const query = useQuery({
     queryKey: ["dashboard", accessToken],
-    queryFn: async () => { await checkPayments({ data: { accessToken } }); return fetchDashboard({ data: { accessToken } }); },
+    queryFn: async () => { try { await checkPayments({ data: { accessToken } }); } catch { /* Provider failure must not hide confirmed account data. */ } return fetchDashboard({ data: { accessToken } }); },
     refetchInterval: 15000,
   });
   return (

@@ -44,3 +44,14 @@ export const markWithdrawalPaid = createServerFn({ method: "POST" })
     if (error || !rows?.length) return { ok: false, message: "Withdrawal hii tayari imebadilishwa au haipo." };
     return { ok: true, message: "Withdrawal imewekwa Paid." };
   });
+
+export const confirmPaymentPaid = createServerFn({ method: "POST" })
+  .inputValidator((input) => tokenInput.extend({ paymentId: z.string().uuid(), reason: z.string().trim().min(5).max(500) }).parse(input))
+  .handler(async ({ data }): Promise<ActionResult> => {
+    await requireAdmin(data.accessToken);
+    const { getCallerClient } = await import("./supabase.server");
+    const { error } = await getCallerClient(data.accessToken).rpc("admin_confirm_payment", {
+      _payment_id: data.paymentId, _reason: data.reason,
+    });
+    return error ? { ok: false, message: "Malipo hayajawekwa Paid. Huenda tayari yamethibitishwa; kagua taarifa upya." } : { ok: true, message: "Malipo yamewekwa Paid na salio/verification imesasishwa." };
+  });
