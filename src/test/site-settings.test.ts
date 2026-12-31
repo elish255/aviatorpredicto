@@ -13,9 +13,10 @@ describe("Admin display settings", () => {
     expect(siteSettingsInput.safeParse({ ...DEFAULT_SITE_SETTINGS, crashSoundUrl: "http://example.com/audio.mp3" }).success).toBe(false);
     expect(siteSettingsInput.safeParse({ ...DEFAULT_SITE_SETTINGS, crashSoundUrl: "https://example.com/audio.mp3" }).success).toBe(true);
   });
-  it("offers manual Paid only on pending or processing payments", () => {
+  it("offers audited Paid on pending, processing and cancelled payments", () => {
     expect(canConfirmPayment("pending")).toBe(true);
     expect(canConfirmPayment("processing")).toBe(true);
+    expect(canConfirmPayment("cancelled")).toBe(true);
     expect(canConfirmPayment("success")).toBe(false);
     expect(canConfirmPayment("failed")).toBe(false);
   });

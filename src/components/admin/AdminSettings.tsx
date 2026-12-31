@@ -4,12 +4,15 @@ import { useState } from "react";
 import type { SiteSettings } from "@/lib/site-settings";
 import { updateSiteSettings } from "@/lib/site-settings.functions";
 import { updateVerificationFee } from "@/lib/admin.functions";
+import { AudioUpload } from "./AudioUpload";
 import { Notice } from "@/components/account/Notice";
 
 export function AdminSettings({ accessToken, settings, verificationFee }: { accessToken: string; settings: SiteSettings; verificationFee: number }) {
   const [values, setValues] = useState(settings);
   const [fee, setFee] = useState(String(verificationFee));
   const [message, setMessage] = useState("");
+  const [flightUploading, setFlightUploading] = useState(false);
+  const [crashUploading, setCrashUploading] = useState(false);
   const [ok, setOk] = useState(false);
   const queryClient = useQueryClient();
   const saveSettings = useServerFn(updateSiteSettings);
@@ -18,6 +21,7 @@ export function AdminSettings({ accessToken, settings, verificationFee }: { acce
   const feeMutation = useMutation({ mutationFn: saveFee });
   const submit = async (event: React.FormEvent, kind: "fee" | "settings") => {
     event.preventDefault();
+    if (kind === "settings" && (flightUploading || crashUploading)) return;
     try {
       const result = kind === "fee" ? await feeMutation.mutateAsync({ data: { accessToken, amount: Number(fee) } }) : await settingsMutation.mutateAsync({ data: { accessToken, ...values } });
       setMessage(result.message); setOk(result.ok);
@@ -31,10 +35,10 @@ export function AdminSettings({ accessToken, settings, verificationFee }: { acce
     <section className="panel p-5"><h2 className="text-lg font-bold">WhatsApp na sauti za Aviator</h2><form onSubmit={(event) => void submit(event, "settings")} className="mt-5 space-y-4">
       <label className="block text-sm" htmlFor="whatsapp-channel">WhatsApp Channel link</label><input id="whatsapp-channel" type="url" value={values.whatsappChannel} onChange={(event) => setValues({ ...values, whatsappChannel: event.target.value })} placeholder="https://whatsapp.com/channel/..." className="field field-focus" /><p className="text-xs text-muted-foreground">Acha tupu kuficha button ya WhatsApp.</p>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={values.flightSoundEnabled} onChange={(event) => setValues({ ...values, flightSoundEnabled: event.target.checked })} /> Sauti ya kupaa imewashwa</label>
-      <label htmlFor="flight-sound" className="block text-sm">Kiungo cha sauti ya kupaa (HTTPS)</label><input id="flight-sound" type="url" value={values.flightSoundUrl} onChange={(event) => setValues({ ...values, flightSoundUrl: event.target.value })} className="field field-focus" />
+      <AudioUpload accessToken={accessToken} kind="flight" onBusyChange={setFlightUploading} url={values.flightSoundUrl} disabled={settingsMutation.isPending} onChange={(url) => setValues((current) => ({ ...current, flightSoundUrl: url }))} />
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={values.crashSoundEnabled} onChange={(event) => setValues({ ...values, crashSoundEnabled: event.target.checked })} /> Sauti ya ku-crash imewashwa</label>
-      <label htmlFor="crash-sound" className="block text-sm">Kiungo cha sauti ya ku-crash (HTTPS)</label><input id="crash-sound" type="url" value={values.crashSoundUrl} onChange={(event) => setValues({ ...values, crashSoundUrl: event.target.value })} className="field field-focus" />
-      <p className="text-xs text-muted-foreground">Acha viungo vya sauti tupu kutumia sauti za sasa. Hizi ni sauti tu; hazibadilishi matokeo ya mchezo. Chaguo la user la kuzima sauti linaheshimiwa.</p><button disabled={settingsMutation.isPending} className="h-12 w-full rounded-xl bg-primary font-bold text-primary-foreground disabled:opacity-50">Hifadhi WhatsApp na sauti</button>
+      <AudioUpload accessToken={accessToken} kind="crash" onBusyChange={setCrashUploading} url={values.crashSoundUrl} disabled={settingsMutation.isPending} onChange={(url) => setValues((current) => ({ ...current, crashSoundUrl: url }))} />
+      <p className="text-xs text-muted-foreground">Baada ya kupakia sauti, bonyeza Hifadhi WhatsApp na sauti. Bila faili, sauti za awali zitatumika. Hizi ni sauti tu; hazibadilishi matokeo ya mchezo. Chaguo la user la kuzima sauti linaheshimiwa.</p><button disabled={settingsMutation.isPending || flightUploading || crashUploading} className="h-12 w-full rounded-xl bg-primary font-bold text-primary-foreground disabled:opacity-50">Hifadhi WhatsApp na sauti</button>
     </form></section>{message && <Notice message={message} tone={ok ? "success" : "error"} />}
   </div>;
 }

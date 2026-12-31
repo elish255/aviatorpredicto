@@ -17,4 +17,4 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   whatsappChannel: "", flightSoundEnabled: true, crashSoundEnabled: true, flightSoundUrl: "", crashSoundUrl: "",
 };
 export const pendingPaymentStatuses = ["pending", "processing"];
-export function canConfirmPayment(status: string): boolean { return pendingPaymentStatuses.includes(status); }
+export function canConfirmPayment(status: string): boolean { return pendingPaymentStatuses.includes(status) || status === "cancelled"; }
