@@ -50,14 +50,11 @@ Deposit minimum: **TZS 15,000**. Withdrawal: salio na kiasi lazima viwe angalau 
 
 SQL haiseti admin kwa jina: tumia namba halisi ya akaunti yako kwa SQL ya role. Doe John ni mfano wa jina tu.
 
-## Homepage na akaunti kabla ya kuweka dau
+## Mchezo na wallet moja
 
-- `/` inafungua ukurasa wa mchezo wa kutazama kupitia `/api/game` bila kuhitaji akaunti.
-- Kubonyeza dau ukiwa unatazama kunafungua `/play`, ambapo mgeni anaelekezwa `/register` na anaweza kuchagua Login.
-- Baada ya registration, user anaelekezwa `/deposit`; minimum ni TZS 15,000.
-- Kuweka dau hakuruhusiwi hadi server ithibitishe akaunti active na deposit ya angalau TZS 15,000 yenye status `success`. SplashPay success na admin Paid hutumia status hii ileile. Pending/processing, verification fee na salio la browser havitoshi.
-- HTML ya mchezo hutolewa na `/api/game`: bila cookie ni watch-only; ikiwa kuna cookie server hukagua session na deposit tena kabla ya kuruhusu dau. Cookie ya HttpOnly ya sekunde 60 hupitisha session kwenye document bila token kwenye URL. `/legacy/index.html` inaelekeza kwenye ulinzi wa `/`.
-- **Muhimu:** mchezo wa legacy bado unatunza dau, ushindi na salio lake kwenye browser (`localStorage`), tofauti na wallet ya Supabase. Ulinzi huu hauugeuzi kuwa mchezo wa pesa halisi; salio la kuamini la deposits ni Dashboard. Kuunganisha dau/ushindi na wallet kunahitaji game ledger na settlement ya server; si ku-copy salio la browser kwenda database.
+Homepage sasa hutumia engine ya server na `public.profiles.balance`, si wallet ya localStorage. `/api/game` na `/play` za zamani zinaelekeza homepage hiyo. Bets za demo hazihamishwi kwenye pesa halisi.
+
+**Lazima:** endesha `supabase/game-wallet.sql` baada ya schema.sql, kagua deployment na akaunti ya majaribio, kisha tumia `supabase/game-enable.sql` kuwasha dau kwa uamuzi wa owner. Dau mpya zimesimamishwa kwa default. Soma [GAME-WALLET.md](GAME-WALLET.md) kwa sheria mpya, limits, randomness, settlement, testing na pause/rollback.
 
 ### Paid kwa Cancelled
 Endesha tena `supabase/schema.sql` kabla ya kutumia Paid kwa Cancelled. Kwenye Payments au historia ya malipo ya user, kagua kiasi/reference na hakikisha pesa zimepokelewa, weka tiki ya uthibitisho, andika sababu na ukubali onyo. Failed haijawezeshwa. SQL huhifadhi admin, muda, sababu na previous_status; row lock na shared credit path huzuia double credit. Hakuna muamala uliopo unaobadilishwa na kuendesha SQL hii.

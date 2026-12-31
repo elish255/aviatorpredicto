@@ -22,25 +22,12 @@ beforeEach(() => {
 });
 
 describe("Game account and deposit gate", () => {
-  it("serves a watch-only game without the extra top banner", async () => {
-    const response = await serveGameDocument(undefined);
-    expect(response.status).toBe(200);
-    const html = await response.text();
-    expect(html).toContain('data-game-preview="true"');
-    expect(html).not.toContain("<aside");
-    expect(html).not.toContain("GAME_ACCESS_LINKS");
-    expect(html).not.toContain("Unaangalia mchezo.");
-    expect(html).not.toContain("Salio la mchezo wa zamani ni la browser");
-    expect(html).not.toContain('href="/register"');
-    expect(html).not.toContain('href="/login"');
-    expect(html).toContain("/legacy/game-access.js");
+  it("redirects legacy game documents without serving browser-wallet code", async () => {
+    const response = await serveGameDocument();
+    expect(response.status).toBe(303);
+    expect(response.headers.get("location")).toBe("/");
+    expect(await response.text()).not.toContain("/legacy/assets/");
     expect(getUser).not.toHaveBeenCalled();
-    expect(response.headers.get("cache-control")).toBe("private, no-store");
-  });
-  it("rejects an invalid session before reading a profile", async () => {
-    getUser.mockRejectedValue(new Error("Invalid session"));
-    expect((await serveGameDocument("test-token")).status).toBe(401);
-    expect(from).not.toHaveBeenCalled();
   });
   it("requires the authenticated user's own successful deposit of at least 15,000", async () => {
     expect(await checkGameAccess("test-token")).toBe("ready");
@@ -52,34 +39,16 @@ describe("Game account and deposit gate", () => {
   it("sends a new account or pending payer to deposit without serving the game", async () => {
     limit.mockResolvedValue({ data: [], error: null });
     expect(await checkGameAccess("test-token")).toBe("deposit-required");
-    const response = await serveGameDocument("test-token");
-    expect(response.status).toBe(403);
-    const html = await response.text();
-    expect(html).toContain('href="/deposit"');
-    expect(html).not.toContain("/legacy/assets/");
   });
   it("blocks suspended accounts even when a deposit exists", async () => {
     single.mockResolvedValue({ data: { activation_status: "suspended" }, error: null });
     expect(await checkGameAccess("test-token")).toBe("suspended");
-    expect((await serveGameDocument("test-token")).status).toBe(403);
     expect(limit).not.toHaveBeenCalled();
   });
   it("fails closed when profile or deposit lookup fails", async () => {
     single.mockResolvedValueOnce({ data: null, error: new Error("Unavailable") });
     await expect(checkGameAccess("test-token")).rejects.toThrow("Profile");
     limit.mockResolvedValue({ data: null, error: new Error("Unavailable") });
-    const response = await serveGameDocument("test-token");
-    expect(response.status).toBe(401);
-    expect(await response.text()).not.toContain("/legacy/assets/");
-  });
-  it("serves the existing game only after server verification", async () => {
-    const response = await serveGameDocument("test-token");
-    expect(response.status).toBe(200);
-    const html = await response.text();
-    expect(html).toContain('data-game-preview="false"');
-    expect(html).toContain("/legacy/assets/");
-    expect(html).not.toContain("<aside");
-    expect(html).not.toContain("Salio la mchezo wa zamani ni la browser");
-    expect(response.headers.get("x-frame-options")).toBe("SAMEORIGIN");
+    await expect(checkGameAccess("test-token")).rejects.toThrow();
   });
 });
