@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Minus, Plus } from "lucide-react";
 import type { GameAction, GameState } from "@/lib/server-game";
 import { formatMoney } from "@/lib/format";
 
@@ -6,26 +7,32 @@ type BetRequest = Omit<GameAction, "betId">;
 export function ServerBetPanel({ slot, state, disabled, onAction }: { slot: number; state: GameState; disabled: boolean; onAction: (action: BetRequest, betId?: string) => void }) {
   const [amount, setAmount] = useState("500");
   const [auto, setAuto] = useState("");
+  const [autoOpen, setAutoOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
   const bet = state.bets.find((item) => item.round_id === state.round.id && item.slot === slot && item.status !== "cancelled");
+  const locked = disabled || Boolean(bet);
   const label = bet?.status === "placed" ? state.round.phase === "COUNTDOWN" ? "Futa dau" : "CASH OUT" : "BET";
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (bet?.status === "placed") onAction({ action: state.round.phase === "COUNTDOWN" ? "cancel" : "cashout" }, bet.id);
     else onAction({ action: "bet", roundId: state.round.id, slot, amount: Number(amount), autoCashout: Number(auto) || 0 });
   };
-  return <form aria-label={`Dau ${slot}`} onSubmit={submit} className="panel p-4">
-    <div className="mb-3 flex justify-between text-xs text-muted-foreground"><span>Dau {slot}</span><span>Auto cashout ya server</span></div>
-    <div className="grid grid-cols-2 gap-3">
-      <div className="space-y-2">
-        <label htmlFor={`stake-${slot}`} className="text-xs">Kiasi (TZS)</label>
-        <input id={`stake-${slot}`} type="number" min={500} max={1000000} step="0.01" required value={amount} disabled={disabled || Boolean(bet)} onChange={(event) => setAmount(event.target.value)} className="field field-focus" />
-        <label htmlFor={`auto-${slot}`} className="block text-xs">Auto cashout (hiari)</label>
-        <input id={`auto-${slot}`} type="number" min={1.1} max={19.99} step="0.01" value={auto} disabled={disabled || Boolean(bet)} onChange={(event) => setAuto(event.target.value)} placeholder="Mfano 2.00" className="field field-focus" />
+  return <form aria-label={`Dau ${slot}`} onSubmit={submit} className="relative rounded-2xl border border-white/10 bg-[#1b1c22] p-3.5 sm:p-4">
+    {slot === 2 && <button type="button" aria-label={collapsed ? "Expand second bet panel" : "Minimize second bet panel"} onClick={() => setCollapsed(!collapsed)} className="absolute right-3 top-3 flex size-6 items-center justify-center rounded-full bg-[#2a2d36] text-slate-300">{collapsed ? <Plus className="size-3" /> : <Minus className="size-3" />}</button>}
+    {collapsed ? <p className="text-xs text-slate-400">Bet Panel 2</p> : <>
+      <div className="mb-3 flex justify-center"><div className="inline-flex rounded-full border border-white/5 bg-[#111216] p-0.5"><button type="button" disabled={locked} onClick={() => { setAutoOpen(false); setAuto(""); }} className={`rounded-full px-6 py-1 text-xs font-semibold ${!autoOpen ? "bg-[#2c2f39] text-white" : "text-slate-400"}`}>Bet</button><button type="button" disabled={locked} onClick={() => setAutoOpen(true)} className={`rounded-full px-6 py-1 text-xs font-semibold ${autoOpen ? "bg-[#2c2f39] text-white" : "text-slate-400"}`}>Auto</button></div></div>
+      <div className="grid grid-cols-[1fr_1.15fr] gap-3">
+        <div className="space-y-2">
+          <div className="flex items-center rounded-full border border-white/10 bg-[#0e0f13] px-2 py-1"><button type="button" disabled={locked} aria-label={`Decrease bet ${slot}`} onClick={() => setAmount(String(Math.max(500, Number(amount) - 500)))} className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#252832]"><Minus className="size-3" /></button><input aria-label={`Kiasi (TZS) ${slot}`} id={`stake-${slot}`} type="number" min={500} max={1000000} step="0.01" required value={amount} disabled={locked} onChange={(event) => setAmount(event.target.value)} className="w-full min-w-0 bg-transparent px-1 text-center text-sm font-bold outline-none" /><button type="button" disabled={locked} aria-label={`Increase bet ${slot}`} onClick={() => setAmount(String(Math.min(1000000, Number(amount) + 500)))} className="flex size-6 shrink-0 items-center justify-center rounded-full bg-[#252832]"><Plus className="size-3" /></button></div>
+          <div className="grid grid-cols-3 gap-1">{[5000,10000,20000].map((value) => <button key={value} type="button" disabled={locked} onClick={() => setAmount(String(value))} className="rounded-full border border-white/5 bg-[#121318] py-1 text-[10px] font-semibold text-slate-400">{value.toLocaleString("en-US")}</button>)}</div>
+          <div className="grid grid-cols-2 gap-1">{[500,1000].map((value) => <button key={value} type="button" disabled={locked} onClick={() => setAmount(String(value))} className={`rounded-full border py-1 text-[11px] font-semibold ${Number(amount) === value ? "border-white/25 bg-[#2c2f39] text-white" : "border-white/5 bg-[#121318] text-slate-400"}`}>{value.toFixed(2)}</button>)}</div>
+        </div>
+        <button disabled={disabled || Boolean(bet && bet.status !== "placed") || (Boolean(state.account) && state.round.phase !== "COUNTDOWN" && !bet) || (bet?.status === "placed" && state.round.phase === "CRASHED")} className={`rounded-2xl border px-3 py-3 text-center font-extrabold disabled:opacity-40 ${bet?.status === "placed" ? "border-amber-200/40 bg-gradient-to-b from-amber-500 to-amber-600 text-white" : "border-green-200/30 bg-gradient-to-b from-[#34c724] to-[#239916] text-white"}`}>
+          {label}<span className="mt-1 block text-xs font-bold">{formatMoney(bet?.amount ?? Number(amount))}</span>
+        </button>
       </div>
-      <button disabled={disabled || Boolean(bet && bet.status !== "placed") || (Boolean(state.account) && state.round.phase !== "COUNTDOWN" && !bet) || (bet?.status === "placed" && state.round.phase === "CRASHED")} className={`rounded-2xl p-3 text-center font-extrabold disabled:opacity-40 ${bet?.status === "placed" ? "bg-primary text-white" : "bg-success text-success-foreground"}`}>
-        {label}<span className="mt-2 block text-xs">{formatMoney(bet?.amount ?? Number(amount))}</span>
-      </button>
-    </div>
-    {bet && <p role="status" className="mt-3 text-xs">{bet.status === "cashed_out" ? `Umeshinda ${formatMoney(bet.payout)} (${bet.cashout_multiplier}x)` : bet.status === "lost" ? "Dau limepotea." : "Dau limehifadhiwa kwenye database."}</p>}
+      {autoOpen && <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3"><label htmlFor={`auto-${slot}`} className="text-xs text-slate-400">Auto Cash Out</label><input id={`auto-${slot}`} type="number" min={1.1} max={19.99} step="0.01" value={auto} disabled={locked} onChange={(event) => setAuto(event.target.value)} placeholder="2.00" className="w-24 rounded-full border border-white/15 bg-[#0e0f13] px-3 py-1 text-center text-xs" /></div>}
+      {bet && <p role="status" className="mt-3 text-xs text-slate-300">{bet.status === "cashed_out" ? `Umeshinda ${formatMoney(bet.payout)} (${bet.cashout_multiplier}x)` : bet.status === "lost" ? "Dau limepotea." : "Dau limehifadhiwa kwenye database."}</p>}
+    </>}
   </form>;
 }
