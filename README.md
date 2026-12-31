@@ -52,7 +52,7 @@ SQL haiseti admin kwa jina: tumia namba halisi ya akaunti yako kwa SQL ya role. 
 
 ## Homepage na akaunti kabla ya kuweka dau
 
-- `/` inafungua ukurasa wa mchezo wa kutazama kupitia `/api/game` bila kuhitaji akaunti. Jisajili na Ingia zinaonekana juu.
+- `/` inafungua ukurasa wa mchezo wa kutazama kupitia `/api/game` bila kuhitaji akaunti.
 - Kubonyeza dau ukiwa unatazama kunafungua `/play`, ambapo mgeni anaelekezwa `/register` na anaweza kuchagua Login.
 - Baada ya registration, user anaelekezwa `/deposit`; minimum ni TZS 15,000.
 - Kuweka dau hakuruhusiwi hadi server ithibitishe akaunti active na deposit ya angalau TZS 15,000 yenye status `success`. SplashPay success na admin Paid hutumia status hii ileile. Pending/processing, verification fee na salio la browser havitoshi.

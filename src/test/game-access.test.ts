@@ -22,13 +22,17 @@ beforeEach(() => {
 });
 
 describe("Game account and deposit gate", () => {
-  it("serves a watch-only game with sign-up and login links to a guest", async () => {
+  it("serves a watch-only game without the extra top banner", async () => {
     const response = await serveGameDocument(undefined);
     expect(response.status).toBe(200);
     const html = await response.text();
     expect(html).toContain('data-game-preview="true"');
-    expect(html).toContain('href="/register"');
-    expect(html).toContain('href="/login"');
+    expect(html).not.toContain("<aside");
+    expect(html).not.toContain("GAME_ACCESS_LINKS");
+    expect(html).not.toContain("Unaangalia mchezo.");
+    expect(html).not.toContain("Salio la mchezo wa zamani ni la browser");
+    expect(html).not.toContain('href="/register"');
+    expect(html).not.toContain('href="/login"');
     expect(html).toContain("/legacy/game-access.js");
     expect(getUser).not.toHaveBeenCalled();
     expect(response.headers.get("cache-control")).toBe("private, no-store");
@@ -74,7 +78,8 @@ describe("Game account and deposit gate", () => {
     const html = await response.text();
     expect(html).toContain('data-game-preview="false"');
     expect(html).toContain("/legacy/assets/");
-    expect(html).toContain('href="/dashboard"');
+    expect(html).not.toContain("<aside");
+    expect(html).not.toContain("Salio la mchezo wa zamani ni la browser");
     expect(response.headers.get("x-frame-options")).toBe("SAMEORIGIN");
   });
 });
