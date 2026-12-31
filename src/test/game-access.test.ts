@@ -22,11 +22,14 @@ beforeEach(() => {
 });
 
 describe("Game account and deposit gate", () => {
-  it("does not serve any game script to an anonymous request", async () => {
+  it("serves a watch-only game with sign-up and login links to a guest", async () => {
     const response = await serveGameDocument(undefined);
-    expect(response.status).toBe(303);
-    expect(response.headers.get("location")).toBe("/");
-    expect(await response.text()).not.toContain("/legacy/assets/");
+    expect(response.status).toBe(200);
+    const html = await response.text();
+    expect(html).toContain('data-game-preview="true"');
+    expect(html).toContain('href="/register"');
+    expect(html).toContain('href="/login"');
+    expect(html).toContain("/legacy/game-access.js");
     expect(getUser).not.toHaveBeenCalled();
     expect(response.headers.get("cache-control")).toBe("private, no-store");
   });
@@ -68,7 +71,10 @@ describe("Game account and deposit gate", () => {
   it("serves the existing game only after server verification", async () => {
     const response = await serveGameDocument("test-token");
     expect(response.status).toBe(200);
-    expect(await response.text()).toContain("/legacy/assets/index-D6LJoRBD.js");
+    const html = await response.text();
+    expect(html).toContain('data-game-preview="false"');
+    expect(html).toContain("/legacy/assets/");
+    expect(html).toContain('href="/dashboard"');
     expect(response.headers.get("x-frame-options")).toBe("SAMEORIGIN");
   });
 });

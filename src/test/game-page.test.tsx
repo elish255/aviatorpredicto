@@ -27,7 +27,7 @@ function signIn() {
   auth.mockReturnValue({ session: { access_token: "test-session-placeholder" }, loading: false, isConfigured: true });
 }
 
-describe("Game page", () => {
+describe("Play account gate", () => {
   it("redirects guests to registration without mounting the game", () => {
     renderGame();
     expect(screen.getByText("Redirect: /register")).toBeInTheDocument();

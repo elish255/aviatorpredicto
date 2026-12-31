@@ -14,6 +14,12 @@ describe("App routing", () => {
     expect(router.matchRoutes("/api/public/splashpay-webhook").at(-1)?.routeId).toBe(rootRouteId);
   });
 
+  it("keeps the public game entry and the separate play account gate", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/play").at(-1)?.routeId).toBe("/play");
+    expect(router.matchRoutes("/api/game").at(-1)?.routeId).toBe("/api/game");
+  });
+
   it("matches a page for / instead of falling back to not found", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
