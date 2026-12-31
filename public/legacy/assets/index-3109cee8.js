@@ -35291,6 +35291,7 @@ function bP({
         }
     }, [Et, kt]);
     const At = le.useCallback(async (be, Re, $) => {
+            if (window.aviatorRequestBet?.() !== true) return;
             const Oe = ae.current;
             if (!sB(Oe.balance, Oe.accountVerified)) {
                 v(!0), Ue("Salio limefika TSh 300,000+. Tafadhali fungua akaunti yako kwanza ili kuendelea kucheza.", "red");
@@ -38087,6 +38088,7 @@ function ID({
         cancelBet: C,
         cashOutBet: y
     } = an(), [D, N] = le.useState("bet"), [v, G] = le.useState(500), [k, K] = le.useState(!1), [te, fe] = le.useState(2), [de, we] = le.useState(!1), he = m[i], S = he ? Math.round(he.amount * c * 100) / 100 : 0, T = l === "COUNTDOWN" && !he && !s, A = l === "COUNTDOWN" && !!he, P = l === "FLYING" && !!(he && !he.cashedOut), L = () => {
+        if (window.aviatorRequestBet?.() !== true) return;
         if (s && !A && !P) {
             a(!0);
             return
@@ -38198,7 +38200,7 @@ function ID({
                 })]
             }), p.jsx("button", {
                 type: "button",
-                disabled: !A && !P && (!T || s),
+                disabled: !window.aviatorGamePreview && !A && !P && (!T || s),
                 onClick: L,
                 className: `rounded-2xl px-3 py-3 flex flex-col items-center justify-center text-center transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${s&&!he?"bg-[#2B2210] border border-[#F59E0B]/45 text-[#FCD34D]":P?"bg-gradient-to-b from-[#F59E0B] to-[#D97706] hover:from-[#FBBF24] hover:to-[#EA580C] text-white shadow-[0_0_20px_rgba(245,158,11,0.35)] border border-[#FCD34D]/40":A?"bg-gradient-to-b from-[#E11D48] to-[#BE123C] text-white border border-white/20":"bg-gradient-to-b from-[#34C724] to-[#239916] hover:from-[#3ED92D] hover:to-[#28AC1A] text-white border border-[#86EFAC]/30 shadow-[0_0_18px_rgba(52,199,36,0.22)]"}`,
                 children: s && !he ? p.jsxs(p.Fragment, {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="sw" class="dark" data-game-preview="true">
 
 <head>
     <base href="/" target="_top" />
@@ -95,7 +95,7 @@
                             "name": "Why is account verification required at TSh 300,000?",
                             "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "An active signed-in account and a confirmed deposit of at least TZS 15,000 are required to open the game. The legacy game balance is separate from the real-money Dashboard wallet."
+                                "text": "An active signed-in account and a confirmed deposit of at least TZS 15,000 are required to place a bet. Visitors may watch the game without an account. The legacy game balance is separate from the real-money Dashboard wallet."
                             }
                         }
                     ]
@@ -107,14 +107,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="/legacy/game-access.js"></script>
     <script src="/legacy/site-settings.js"></script>
-    <script type="module" crossorigin src="/legacy/assets/index-D6LJoRBD.js"></script>
+    <script type="module" crossorigin src="/legacy/assets/index-3109cee8.js"></script>
     <link rel="stylesheet" crossorigin href="/legacy/assets/index-CjhjGH1i.css">
 </head>
 
 <body>
     <aside style="background:#171921;color:#fff;padding:12px;font:14px sans-serif">
-      <a href="/dashboard" style="color:#fff">Dashboard</a> · <a href="/deposit" style="color:#fff">Deposit</a> · <a href="/withdraw" style="color:#fff">Withdraw</a>
+      <!-- GAME_ACCESS_LINKS -->
       <p>Salio la mchezo wa zamani ni la browser, si wallet ya pesa halisi. Angalia salio halisi kwenye Dashboard.</p>
     </aside>
     <div id="root"></div>

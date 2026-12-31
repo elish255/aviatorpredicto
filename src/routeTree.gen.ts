@@ -14,6 +14,7 @@ import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DepositRouteImport } from './routes/deposit'
 import { Route as EllyRouteImport } from './routes/elly'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as PlayRouteImport } from './routes/play'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
 import { Route as ApiGameRouteImport } from './routes/api/game'
@@ -44,6 +45,11 @@ const LoginRoute = LoginRouteImport.update({
   path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlayRoute = PlayRouteImport.update({
+  id: '/play',
+  path: '/play',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
@@ -71,6 +77,7 @@ export interface FileRoutesByFullPath {
   '/deposit': typeof DepositRoute
   '/elly': typeof EllyRoute
   '/login': typeof LoginRoute
+  '/play': typeof PlayRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
   '/api/game': typeof ApiGameRoute
@@ -82,6 +89,7 @@ export interface FileRoutesByTo {
   '/deposit': typeof DepositRoute
   '/elly': typeof EllyRoute
   '/login': typeof LoginRoute
+  '/play': typeof PlayRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
   '/api/game': typeof ApiGameRoute
@@ -94,6 +102,7 @@ export interface FileRoutesById {
   '/deposit': typeof DepositRoute
   '/elly': typeof EllyRoute
   '/login': typeof LoginRoute
+  '/play': typeof PlayRoute
   '/register': typeof RegisterRoute
   '/withdraw': typeof WithdrawRoute
   '/api/game': typeof ApiGameRoute
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/deposit'
     | '/elly'
     | '/login'
+    | '/play'
     | '/register'
     | '/withdraw'
     | '/api/game'
@@ -118,6 +128,7 @@ export interface FileRouteTypes {
     | '/deposit'
     | '/elly'
     | '/login'
+    | '/play'
     | '/register'
     | '/withdraw'
     | '/api/game'
@@ -129,6 +140,7 @@ export interface FileRouteTypes {
     | '/deposit'
     | '/elly'
     | '/login'
+    | '/play'
     | '/register'
     | '/withdraw'
     | '/api/game'
@@ -141,6 +153,7 @@ export interface RootRouteChildren {
   DepositRoute: typeof DepositRoute
   EllyRoute: typeof EllyRoute
   LoginRoute: typeof LoginRoute
+  PlayRoute: typeof PlayRoute
   RegisterRoute: typeof RegisterRoute
   WithdrawRoute: typeof WithdrawRoute
   ApiGameRoute: typeof ApiGameRoute
@@ -184,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/play': {
+      id: '/play'
+      path: '/play'
+      fullPath: '/play'
+      preLoaderRoute: typeof PlayRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
@@ -221,6 +241,7 @@ const rootRouteChildren: RootRouteChildren = {
   DepositRoute: DepositRoute,
   EllyRoute: EllyRoute,
   LoginRoute: LoginRoute,
+  PlayRoute: PlayRoute,
   RegisterRoute: RegisterRoute,
   WithdrawRoute: WithdrawRoute,
   ApiGameRoute: ApiGameRoute,
