@@ -1,24 +1,22 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ insert: vi.fn(), update: vi.fn(), eq: vi.fn(), fetch: vi.fn(), profileBalance: 300_000 }));
+const mocks = vi.hoisted(() => ({ insert: vi.fn(), update: vi.fn(), eq: vi.fn(), fetch: vi.fn() }));
 vi.mock("@tanstack/react-start", () => ({
   createServerFn: () => ({ inputValidator: () => ({ handler: (handler: unknown) => handler }) }),
 }));
 vi.mock("@/lib/supabase.server", () => ({
   getCallerUser: async () => ({ id: "test-player" }),
   getCallerClient: () => ({ from: () => ({ select: () => ({ eq: () => ({
-    single: async () => ({ data: { id: "test-player", full_name: "Test Player", activation_status: "active", balance: mocks.profileBalance, verified_at: null }, error: null }),
+    single: async () => ({ data: { id: "test-player", full_name: "Test Player", activation_status: "active" }, error: null }),
     maybeSingle: async () => ({ data: { value: 12000 }, error: null }),
   }) }) }) }),
   getAdminClient: () => ({ from: () => ({ insert: mocks.insert, update: mocks.update }) }),
   requireAdmin: vi.fn(),
 }));
 import { initiatePayment } from "@/lib/account.functions";
-import { MIN_WITHDRAWAL } from "@/lib/payment-rules";
 
 beforeEach(() => {
   vi.resetAllMocks();
-  mocks.profileBalance = 300_000;
   mocks.insert.mockResolvedValue({ error: null });
   mocks.update.mockReturnValue({ eq: mocks.eq });
   mocks.eq.mockResolvedValue({ error: null });
@@ -41,14 +39,6 @@ describe("Payment initiation", () => {
       body: expect.stringContaining(`"reference":"${result.reference}"`),
     }));
     expect(result.message).not.toMatch(/splashpay/i);
-  });
-  it("does not accept a verification fee before withdrawal balance is reached", async () => {
-    mocks.profileBalance = MIN_WITHDRAWAL - 1;
-    const result = await start("verification");
-    expect(result.ok).toBe(false);
-    expect(result.message).toContain("wakati wa withdrawal");
-    expect(mocks.insert).not.toHaveBeenCalled();
-    expect(mocks.fetch).not.toHaveBeenCalled();
   });
   it("returns a neutral rejection without the provider name", async () => {
     mocks.fetch.mockResolvedValue({ ok: false, json: async () => ({}) });

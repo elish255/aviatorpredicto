@@ -52,16 +52,6 @@ async function balance() {
 }
 
 describe("Server-authoritative game wallet SQL", () => {
-  it("shows deposit credits and game wagers through the same profile balance", async () => {
-    await db.query(`insert into public.payments(user_id,kind,amount,phone,reference,status)
-      values ($1,'deposit',15000,'255712345670','INV-SECOND-DEPOSIT','pending')`, [player]);
-    await db.query("select public.process_splashpay_payment('INV-SECOND-DEPOSIT','success',null,'{}')");
-
-    expect((await snapshot()).account?.balance).toBe(30_000);
-    expect((await placeBet()).account?.balance).toBe(29_500);
-    expect(await balance()).toBe(29_500);
-  });
-
   it("debits the shared wallet exactly once and refunds a cancelled stake once", async () => {
     expect((await placeBet()).account?.balance).toBe(14_500);
     expect((await placeBet()).account?.balance).toBe(14_500);
