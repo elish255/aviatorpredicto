@@ -14,7 +14,7 @@ describe("App routing", () => {
     expect(router.matchRoutes("/api/public/splashpay-webhook").at(-1)?.routeId).toBe(rootRouteId);
   });
 
-  it("keeps the public game entry and the separate play account gate", () => {
+  it("keeps the server-backed public game entry and legacy play URL", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes("/play").at(-1)?.routeId).toBe("/play");
     expect(router.matchRoutes("/api/game").at(-1)?.routeId).toBe("/api/game");

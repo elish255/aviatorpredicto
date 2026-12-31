@@ -1,7 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { ServerGame } from "@/components/game/ServerGame";
 
 export const Route = createFileRoute("/")({
-  beforeLoad: () => { throw redirect({ href: "/api/game" }); },
+  component: ServerGame,
   head: () => ({
     meta: [
       { title: "AVIATOR CASH" },

@@ -105,5 +105,5 @@
 }
 
 @utility field-focus {
-  &:focus { border-color: var(--ring); box-shadow: 0 0 0 3px var(--primary / 0.16); }
+  &:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent); }
 }
