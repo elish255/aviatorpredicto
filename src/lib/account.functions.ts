@@ -7,6 +7,7 @@ import {
   isValidTanzanianPhone,
   normalizePhone,
   validateDepositAmount,
+  MIN_WITHDRAWAL,
 } from "./payment-rules";
 import { getAdminClient, getCallerClient, getCallerUser, requireAdmin } from "./supabase.server";
 
@@ -72,6 +73,10 @@ export const initiatePayment = createServerFn({ method: "POST" })
       const validation = validateDepositAmount(amount);
       if (validation) return { ok: false, message: validation };
     } else {
+      if (profile.verifiedAt) return { ok: false, message: "Akaunti yako tayari imethibitishwa." };
+      if (profile.balance < MIN_WITHDRAWAL) {
+        return { ok: false, message: "Verification fee italipwa wakati wa withdrawal baada ya salio kufika TZS 300,000." };
+      }
       amount = await getVerificationFee(caller);
       if (amount <= 0) return { ok: false, message: "Admin bado hajaweka verification fee." };
     }

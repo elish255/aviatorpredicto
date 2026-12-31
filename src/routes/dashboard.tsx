@@ -70,7 +70,7 @@ function DashboardView({ data, refreshing, onRefresh }: { data: DashboardData; r
       </section>
 
       <section className="grid gap-4 sm:grid-cols-3">
-        <div className="panel p-4"><div className="flex items-center gap-2 text-sm font-bold"><ShieldCheck className="size-4 text-primary" /> Verification</div><div className="mt-3"><StatusBadge status={profile.verifiedAt ? "verified" : "pending"} /></div><p className="mt-2 text-xs text-muted-foreground">{profile.verifiedAt ? "Akaunti yako imethibitishwa." : `Fee: ${formatMoney(verificationFee)}`}</p></div>
+        <div className="panel p-4"><div className="flex items-center gap-2 text-sm font-bold"><ShieldCheck className="size-4 text-primary" /> Verification</div><div className="mt-3">{profile.verifiedAt ? <StatusBadge status="verified" /> : profile.balance >= MIN_WITHDRAWAL ? <StatusBadge status="pending" /> : <p className="text-xs text-muted-foreground">Haihitajiki bado</p>}</div><p className="mt-2 text-xs text-muted-foreground">{profile.verifiedAt ? "Akaunti yako imethibitishwa." : profile.balance >= MIN_WITHDRAWAL ? `Fee: ${formatMoney(verificationFee)} wakati wa withdrawal.` : "Utalipia verification tu unapohitaji withdrawal."}</p></div>
         <div className="panel p-4"><p className="text-xs text-muted-foreground">Malipo uliyofanya</p><p className="mt-2 font-display text-3xl font-bold">{payments.length}</p></div>
         <div className="panel p-4"><p className="text-xs text-muted-foreground">Withdrawals</p><p className="mt-2 font-display text-3xl font-bold">{withdrawals.length}</p></div>
       </section>
