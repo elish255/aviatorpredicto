@@ -21,6 +21,7 @@ beforeAll(async () => {
   await db.exec(schema);
   await db.exec("alter default privileges in schema public grant all on tables to anon, authenticated, service_role; alter default privileges in schema public grant all on sequences to anon, authenticated, service_role;");
   await db.exec(gameSQL);
+  await db.exec(readFileSync("supabase/game-public-bets.sql", "utf8"));
   await db.exec(`insert into auth.users values ('${player}', '{"full_name":"Player","phone":"255712345670"}',null), ('${other}', '{"full_name":"Other","phone":"255712345671"}',null);`);
 }, 20000);
 afterAll(async () => { await db.close(); });
@@ -44,6 +45,22 @@ async function schedule(startSecondsAgo: number, crashSecondsFromNow: number, en
 async function ledger() { return (await db.query<{ kind: string; delta: string; balance_after: string }>("select kind,delta,balance_after from public.aviator_ledger order by id")).rows; }
 
 describe("Server-authoritative wallet and game", () => {
+  it("exposes real current-round bets without account identities or future targets", async () => {
+    await action("bet",betId,500,1,1.5);
+    await db.exec("set role anon; select set_config('test.user_id','',false)");
+    const result = (await db.query<{ feed: { roundId: number; bets: Array<Record<string, unknown>> } }>("select public.aviator_public_bets() as feed")).rows[0]!.feed;
+    expect(result.roundId).toBe(round);
+    expect(result.bets).toEqual([{ label: "Player 20000000", amount: 500, status: "placed", payout: 0, multiplier: null }]);
+    const json = JSON.stringify(result);
+    for (const secret of [player, betId, "255712345670", "auto_cashout", "crash_at", "balance", "fullName"]) expect(json).not.toContain(secret);
+    await db.exec(`reset role; select set_config('test.user_id','${player}',false)`);
+    await action("cancel");
+    expect((await db.query<{ feed: { bets: unknown[] } }>("select public.aviator_public_bets() as feed")).rows[0]!.feed.bets).toEqual([]);
+  });
+  it("does not include previous-round players in the current-round feed", async () => {
+    await action(); await schedule(10,-2,-1); await snapshot();
+    expect((await db.query<{ feed: { bets: unknown[] } }>("select public.aviator_public_bets() as feed")).rows[0]!.feed.bets).toEqual([]);
+  });
   it("pauses new bets without blocking refunds or cashouts", async () => {
     await action(); await db.exec("update public.aviator_config set enabled=false");
     await expect(action("bet",secondBetId,500,2)).rejects.toThrow("zimesitishwa");
