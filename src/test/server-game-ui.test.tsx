@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { GameState } from "@/lib/server-game";
 
 const mocks = vi.hoisted(() => ({ auth: vi.fn(), read: vi.fn(), act: vi.fn(), settings: vi.fn(), navigate: vi.fn() }));
+vi.mock("@/lib/public-bets.functions", () => ({ getPublicBets: async () => ({ roundId: 1, bets: [] }) }));
 vi.mock("@/hooks/use-auth", () => ({ useAuth: mocks.auth }));
 vi.mock("@/lib/server-game.functions", () => ({ getServerGame: mocks.read, actOnServerGame: mocks.act }));
 vi.mock("@/lib/site-settings.functions", () => ({ getSiteSettings: mocks.settings }));
@@ -43,6 +44,7 @@ describe("One-wallet game interface", () => {
     fireEvent.click(screen.getByLabelText("Round history"));
     expect(screen.getByRole("heading", { name: "Round History" })).toBeInTheDocument();
     expect(mocks.act).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Dau, salio na cashout huthibitishwa/)).not.toBeInTheDocument();
     expect(screen.getByLabelText("Salio la wallet")).toHaveTextContent("15,000.00");
   });
   it("uses the real 15,000 balance, then the server-confirmed 14,500 after a bet", async () => {

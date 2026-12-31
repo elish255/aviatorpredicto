@@ -9,6 +9,7 @@ import type { GameAction } from "@/lib/server-game";
 import { getSiteSettings } from "@/lib/site-settings.functions";
 import { formatMoney } from "@/lib/format";
 import { Notice } from "@/components/account/Notice";
+import { PlayerBets } from "./PlayerBets";
 import { ClassicFlight } from "./ClassicFlight";
 import { ServerBetPanel } from "./ServerBetPanel";
 
@@ -23,7 +24,7 @@ export function ServerGame() {
   const [message, setMessage] = useState("");
   const [predictionOpen, setPredictionOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [betTab, setBetTab] = useState("My Bets");
+  const [betTab, setBetTab] = useState("All Bets");
   const [muted, setMuted] = useState(true);
   const [retry, setRetry] = useState<GameAction | null>(null);
   const key = ["server-game", token ?? "guest"];
@@ -95,9 +96,9 @@ export function ServerGame() {
       </div>
       {predictionOpen && <Notice message="Matokeo ya round ijayo hayaonyeshwi wala kutabirika. History inaonyesha rounds zilizokwisha tu; si ahadi ya ushindi." />}
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">{[1,2].map((slot) => <ServerBetPanel key={slot} slot={slot} state={state} disabled={mutation.isPending || Boolean(query.error) || Boolean(retry) || loading} onAction={act} />)}</div>
-      <section id="my-bets" className="panel scroll-mt-4 p-4"><div role="tablist" aria-label="Bet history" className="mb-4 grid grid-cols-3 rounded-full border border-white/5 bg-[#0e0f13] p-1">{["All Bets", "My Bets", "Top"].map((tab) => <button key={tab} role="tab" aria-selected={betTab === tab} onClick={() => setBetTab(tab)} className={`rounded-full py-1 text-xs font-bold ${betTab === tab ? "bg-[#2c2f39] text-white" : "text-slate-400"}`}>{tab}</button>)}</div><h2 className="font-bold">{betTab}</h2>{betTab !== "My Bets" && <p className="mt-2 text-xs text-slate-400">Dau za akaunti yako pekee zinaonyeshwa hapa; si miamala ya watu wengine.</p>}<p className="mt-1 text-xs text-muted-foreground">Dau, salio na cashout huthibitishwa na server. Cashout hutumia muda wa kupokelewa na server, si multiplier uliyoiona kwenye simu. Auto cashout huhesabiwa kwenye database hata ukifunga ukurasa.</p>
-        {!state.account && <p className="mt-4 text-sm"><Link to="/register" className="font-bold text-primary">Jisajili</Link> au <Link to="/login" className="font-bold text-primary">Ingia</Link> kuona dau zako.</p>}
-        <div className="mt-4 divide-y divide-border">{(betTab === "Top" ? state.bets.toSorted((a, b) => b.payout - a.payout) : state.bets).map((bet) => <article key={bet.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><div><p className="font-bold">#{bet.round_id} · Dau {bet.slot} · {formatMoney(bet.amount)}</p><p className="text-xs text-muted-foreground">{bet.status} {bet.cashout_multiplier ? `· ${bet.cashout_multiplier}x` : ""}</p></div><p className="font-bold text-success">{formatMoney(bet.payout)}</p></article>)}</div>
+      <section id="my-bets" className="panel scroll-mt-4 p-4"><div role="tablist" aria-label="Bet history" className="mb-4 grid grid-cols-3 rounded-full border border-white/5 bg-[#0e0f13] p-1">{["All Bets", "My Bets", "Top"].map((tab) => <button key={tab} role="tab" aria-selected={betTab === tab} onClick={() => setBetTab(tab)} className={`rounded-full py-1 text-xs font-bold ${betTab === tab ? "bg-[#2c2f39] text-white" : "text-slate-400"}`}>{tab}</button>)}</div><h2 className="font-bold">{betTab}</h2>
+        {betTab === "My Bets" && !state.account && <p className="mt-4 text-sm"><Link to="/register" className="font-bold text-primary">Jisajili</Link> au <Link to="/login" className="font-bold text-primary">Ingia</Link> kuona dau zako.</p>}
+        {betTab !== "My Bets" ? <PlayerBets roundId={state.round.id} top={betTab === "Top"} /> : <div className="mt-4 divide-y divide-border">{state.bets.map((bet) => <article key={bet.id} className="flex flex-wrap items-center justify-between gap-2 py-3 text-sm"><div><p className="font-bold">#{bet.round_id} · Dau {bet.slot} · {formatMoney(bet.amount)}</p><p className="text-xs text-muted-foreground">{bet.status} {bet.cashout_multiplier ? `· ${bet.cashout_multiplier}x` : ""}</p></div><p className="font-bold text-success">{formatMoney(bet.payout)}</p></article>)}</div>}
       </section>
     </>}
     <p id="game-help" className="text-xs leading-relaxed text-muted-foreground">18+ · Cheza kwa uwajibikaji. Hakuna ushindi unaohakikishwa. Dau TZS 500–1,000,000; auto cashout 1.10x–19.99x. Mchezo mpya hutumia matokeo ya server, si sequence ya zamani. Malipo huzungushwa chini kwa desimali mbili.</p>
