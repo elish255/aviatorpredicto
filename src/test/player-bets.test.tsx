@@ -7,19 +7,28 @@ vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 import { PlayerBets } from "@/components/game/PlayerBets";
 afterEach(cleanup); beforeEach(() => vi.resetAllMocks());
 function show(top = false) { render(<QueryClientProvider client={new QueryClient()}><PlayerBets roundId={3} top={top} /></QueryClientProvider>); }
-it("shows only actual returned players and their confirmed cashouts", async () => {
+it("shows live players together with explicitly labeled demo examples", async () => {
   read.mockResolvedValue({ roundId: 3, bets: [{ label: "Player a1234567", amount: 500, status: "cashed_out", payout: 1000, multiplier: 2 }] });
   show(); expect(await screen.findByText("Player a1234567")).toBeInTheDocument(); expect(screen.getByText("2.00x")).toBeInTheDocument();
 });
-it("shows an empty state instead of simulated players", async () => {
+it("shows demo examples distinctly when no live player has wagered", async () => {
   read.mockResolvedValue({ roundId: 3, bets: [] }); show();
-  expect(await screen.findByText("Hakuna dau kwenye round hii bado.")).toBeInTheDocument(); expect(screen.queryByRole("table")).not.toBeInTheDocument();
+  expect(await screen.findByText("Hakuna dau za Live kwenye round hii bado.")).toBeInTheDocument(); expect(screen.getByRole("table")).toBeInTheDocument(); expect(screen.getByText("Demo 01")).toBeInTheDocument();
 });
 it("does not show another round's cached players", async () => {
   read.mockResolvedValue({ roundId: 2, bets: [{ label: "Player old", amount: 500, status: "placed", payout: 0, multiplier: null }] }); show();
-  await screen.findByText("Hakuna dau kwenye round hii bado."); expect(screen.queryByText("Player old")).not.toBeInTheDocument();
+  await screen.findByText("Hakuna dau za Live kwenye round hii bado."); expect(screen.queryByText("Player old")).not.toBeInTheDocument();
 });
 it("Top includes only confirmed cashouts and never labels pending stakes as winners", async () => {
   read.mockResolvedValue({ roundId: 3, bets: [{ label: "Player pending", amount: 500, status: "placed", payout: 0, multiplier: null }] }); show(true);
-  expect(await screen.findByText(/Hakuna cashout zilizothibitishwa/)).toBeInTheDocument(); expect(screen.queryByText("Player pending")).not.toBeInTheDocument();
+  expect(await screen.findByText(/Hakuna cashout kwenye/)).toBeInTheDocument(); expect(screen.queryByText("Player pending")).not.toBeInTheDocument();
+});
+
+it("keeps Live and Demo totals distinct and labels every row", async () => {
+  read.mockResolvedValue({ roundId: 3, bets: [{ label: "Player live", amount: 500, status: "placed", payout: 0, multiplier: null }] }); show();
+  await screen.findByText("Player live");
+  expect(screen.getByText("Live: 1 dau · TZS 500.00")).toBeInTheDocument();
+  expect(screen.getByText(/Demo: 12 mifano/)).toBeInTheDocument();
+  expect(screen.getAllByText("Demo", { exact: true })).toHaveLength(12);
+  expect(screen.getByText("Live", { exact: true })).toBeInTheDocument();
 });
