@@ -94,7 +94,10 @@ describe("Server-backed game screen", () => {
     });
     setup();
     const panel = await firstPanel();
-    fireEvent.click(within(panel).getByRole("button", { name: /CASH OUT/ }));
+    const cashout = within(panel).getByRole("button", { name: /CASH OUT/ });
+    expect(cashout).toBeEnabled();
+    expect(cashout).toHaveAttribute("type", "button");
+    fireEvent.click(cashout);
     expect(await screen.findByText("Ombi la cashout lilifika baada ya round kuisha. Server haikuweza kuthibitisha ushindi; dau limepotea.")).toBeInTheDocument();
     expect(mocks.act).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ action: "cashout", betId }) }), expect.anything());
   });

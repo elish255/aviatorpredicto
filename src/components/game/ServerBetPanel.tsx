@@ -12,11 +12,19 @@ export function ServerBetPanel({ slot, state, disabled, onAction }: { slot: numb
   const [collapsed, setCollapsed] = useState(false);
   const bet = state.bets.find((item) => item.round_id === state.round.id && item.slot === slot && item.status !== "cancelled");
   const locked = disabled || Boolean(bet);
-  const label = bet?.status === "placed" ? state.round.phase === "COUNTDOWN" ? "Futa dau" : "CASH OUT" : "BET";
+  const hasPlacedBet = bet?.status === "placed";
+  const primaryActionDisabled = disabled || (bet ? bet.status !== "placed" || state.round.phase === "CRASHED" : Boolean(state.account) && state.round.phase !== "COUNTDOWN");
+  const label = hasPlacedBet ? state.round.phase === "COUNTDOWN" ? "Futa dau" : "CASH OUT" : "BET";
+  const performPrimaryAction = () => {
+    if (hasPlacedBet && bet) {
+      onAction({ action: state.round.phase === "COUNTDOWN" ? "cancel" : "cashout" }, bet.id);
+      return;
+    }
+    onAction({ action: "bet", roundId: state.round.id, slot, amount: Number(amount), autoCashout: Number(auto) || 0 });
+  };
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
-    if (bet?.status === "placed") onAction({ action: state.round.phase === "COUNTDOWN" ? "cancel" : "cashout" }, bet.id);
-    else onAction({ action: "bet", roundId: state.round.id, slot, amount: Number(amount), autoCashout: Number(auto) || 0 });
+    performPrimaryAction();
   };
 
   return <form aria-label={`Dau ${slot}`} onSubmit={submit} className="relative rounded-2xl border border-border bg-card p-3.5 sm:p-4">
@@ -29,7 +37,7 @@ export function ServerBetPanel({ slot, state, disabled, onAction }: { slot: numb
           <div className="grid grid-cols-3 gap-1">{[5_000, 10_000, 20_000].map((value) => <button key={value} type="button" disabled={locked} onClick={() => setAmount(String(value))} className="rounded-full border border-border bg-background py-1 text-[10px] font-semibold text-muted-foreground">{value.toLocaleString("en-US")}</button>)}</div>
           <div className="grid grid-cols-2 gap-1">{[500, 1_000].map((value) => <button key={value} type="button" disabled={locked} onClick={() => setAmount(String(value))} className={`rounded-full border py-1 text-[11px] font-semibold ${Number(amount) === value ? "border-border bg-muted text-foreground" : "border-border bg-background text-muted-foreground"}`}>{value.toFixed(2)}</button>)}</div>
         </div>
-        <button disabled={disabled || Boolean(bet && bet.status !== "placed") || (Boolean(state.account) && state.round.phase !== "COUNTDOWN" && !bet) || (bet?.status === "placed" && state.round.phase === "CRASHED")} className={`rounded-2xl border px-3 py-3 text-center font-extrabold disabled:opacity-40 ${bet?.status === "placed" ? "border-warning bg-warning text-warning-foreground" : "border-success bg-success text-background"}`}>
+        <button type={hasPlacedBet ? "button" : "submit"} onClick={hasPlacedBet ? performPrimaryAction : undefined} disabled={primaryActionDisabled} className={`rounded-2xl border px-3 py-3 text-center font-extrabold disabled:opacity-40 ${hasPlacedBet ? "border-warning bg-warning text-warning-foreground" : "border-success bg-success text-background"}`}>
           {label}<span className="mt-1 block text-xs font-bold">{formatMoney(bet?.amount ?? Number(amount))}</span>
         </button>
       </div>
