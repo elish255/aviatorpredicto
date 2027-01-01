@@ -68,8 +68,6 @@ export function ServerGame() {
       const result = await mutation.mutateAsync({ data: { ...action, accessToken: token } });
       client.setQueryData(key, result);
       setRetry(null);
-      const cashoutLost = action.action === "cashout" && result.bets.some((bet) => bet.id === action.betId && bet.status === "lost");
-      if (cashoutLost) setMessage("Ombi la cashout lilifika baada ya round kuisha. Server haikuweza kuthibitisha ushindi; dau limepotea.");
       await client.invalidateQueries({ queryKey: ["dashboard"] });
     } catch (error) {
       setRetry(action);
