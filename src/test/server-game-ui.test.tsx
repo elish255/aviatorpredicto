@@ -83,6 +83,22 @@ describe("Server-backed game screen", () => {
     expect(request).not.toHaveProperty("payout");
   });
 
+  it("explains when the server settles an attempted cashout as lost after the round ends", async () => {
+    const betId = "20000000-0000-4000-8000-000000000001";
+    backend.round = { id: 1, phase: "FLYING", multiplier: 1.8, countdown: 0 };
+    backend.bets = [{ id: betId, round_id: 1, slot: 1, amount: 500, auto_cashout: 0, status: "placed", payout: 0, cashout_multiplier: null, created_at: "2026-12-31T12:00:00Z" }];
+    mocks.act.mockImplementation(async () => {
+      backend.round = { ...backend.round, phase: "CRASHED" };
+      backend.bets = [{ ...backend.bets[0]!, status: "lost" }];
+      return structuredClone(backend);
+    });
+    setup();
+    const panel = await firstPanel();
+    fireEvent.click(within(panel).getByRole("button", { name: /CASH OUT/ }));
+    expect(await screen.findByText("Ombi la cashout lilifika baada ya round kuisha. Server haikuweza kuthibitisha ushindi; dau limepotea.")).toBeInTheDocument();
+    expect(mocks.act).toHaveBeenCalledWith(expect.objectContaining({ data: expect.objectContaining({ action: "cashout", betId }) }), expect.anything());
+  });
+
   it("routes guests to registration instead of showing a fabricated balance", async () => {
     mocks.auth.mockReturnValue({ session: null, loading: false });
     backend.account = null;
