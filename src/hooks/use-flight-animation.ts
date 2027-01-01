@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { GameState } from "@/lib/server-game";
 
-const MAX_VISUAL_LEAD_MS = 1_500;
 const CORRECTION_MS = 250;
 
 export function useFlightAnimation(round: GameState["round"]): number {
@@ -21,13 +20,13 @@ export function useFlightAnimation(round: GameState["round"]): number {
     let stopped = false;
     const draw = (now: number) => {
       if (stopped) return;
-      const elapsed = Math.min(MAX_VISUAL_LEAD_MS, Math.max(0, now - received));
+      const elapsed = Math.max(0, now - received);
       const position = round.multiplier * Math.exp(0.175 * elapsed / 1_000);
       const blend = Math.min(1, elapsed / CORRECTION_MS);
       const value = Math.max(1, Math.min(20, from + (position - from) * blend));
       displayed.current = { id: round.id, phase: round.phase, value };
       setFrame(displayed.current);
-      if (elapsed < MAX_VISUAL_LEAD_MS) request = requestAnimationFrame(draw);
+      request = requestAnimationFrame(draw);
     };
     request = requestAnimationFrame(draw);
     return () => { stopped = true; cancelAnimationFrame(request); };

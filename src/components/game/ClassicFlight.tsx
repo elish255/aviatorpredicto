@@ -12,10 +12,10 @@ export function ClassicFlight({ round }: { round: GameState["round"] }) {
       <path d="M22 8 V240 H590" fill="none" stroke="currentColor" strokeOpacity=".12" />
       {Array.from({ length: 13 }, (_, index) => <circle key={`vertical-${index}`} cx="14" cy={20 + index * 17} r="1.8" fill="currentColor" opacity=".35" />)}
       {Array.from({ length: 22 }, (_, index) => <circle key={`horizontal-${index}`} cx={42 + index * 25} cy="250" r="1.8" fill="currentColor" opacity=".35" />)}
-      {round.phase !== "COUNTDOWN" && <><path d={`${curve} L${x} 240 Z`} fill="currentColor" fillOpacity=".08" /><path d={curve} fill="none" stroke="var(--primary)" strokeWidth="3.5" /></>}
+      {round.phase !== "COUNTDOWN" && <><path d={`${curve} L${x} 240 Z`} fill="#FF1E42" fillOpacity=".13" /><path d={curve} fill="none" stroke="#FF1E42" strokeWidth="4" strokeLinecap="round" /></>}
       <g data-testid="flight-position" transform={`translate(${round.phase === "COUNTDOWN" ? 65 : x},${round.phase === "COUNTDOWN" ? 224 : y}) rotate(${round.phase === "COUNTDOWN" ? -3 : -14})`} opacity={round.phase === "CRASHED" ? .5 : 1}>
-        <path d="M-25 3 L-33 -13 L-20 -11 L-15 -2 Q4 -12 22 -5 L30 -1 L28 6 Q2 13 -25 6Z" fill="hsl(var(--primary))" />
-        <path d="M-7 -6 L13 -16 L19 -10 L-1 -2Z" fill="hsl(var(--primary))" /><path d="M-4 5 L11 16 L16 10 L3 3Z" fill="currentColor" opacity=".55" />
+        <path d="M-25 3 L-33 -13 L-20 -11 L-15 -2 Q4 -12 22 -5 L30 -1 L28 6 Q2 13 -25 6Z" fill="#FF1E42" />
+        <path d="M-7 -6 L13 -16 L19 -10 L-1 -2Z" fill="#FF1E42" /><path d="M-4 5 L11 16 L16 10 L3 3Z" fill="#FF9AAE" opacity=".9" />
         <ellipse cx="3" cy="-4" rx="6" ry="3" fill="currentColor" /><path d="M5 8 L9 15" stroke="currentColor" /><circle cx="9" cy="16" r="3" fill="currentColor" /><path d="M31 -12 V13" stroke="currentColor" strokeWidth="2" className={round.phase === "FLYING" ? "origin-[31px_0px] animate-[pulse_0.12s_linear_infinite]" : ""} />
       </g>
     </svg>

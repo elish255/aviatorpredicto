@@ -29,8 +29,21 @@ export function ServerBetPanel({ slot, state, disabled, onAction }: { slot: numb
           <div className="grid grid-cols-3 gap-1">{[5_000, 10_000, 20_000].map((value) => <button key={value} type="button" disabled={locked} onClick={() => setAmount(String(value))} className="rounded-full border border-border bg-background py-1 text-[10px] font-semibold text-muted-foreground">{value.toLocaleString("en-US")}</button>)}</div>
           <div className="grid grid-cols-2 gap-1">{[500, 1_000].map((value) => <button key={value} type="button" disabled={locked} onClick={() => setAmount(String(value))} className={`rounded-full border py-1 text-[11px] font-semibold ${Number(amount) === value ? "border-border bg-muted text-foreground" : "border-border bg-background text-muted-foreground"}`}>{value.toFixed(2)}</button>)}</div>
         </div>
-        <button disabled={disabled || Boolean(bet && bet.status !== "placed") || (Boolean(state.account) && state.round.phase !== "COUNTDOWN" && !bet) || (bet?.status === "placed" && state.round.phase === "CRASHED")} className={`min-h-[6.25rem] rounded-2xl border px-3 py-3 text-center font-extrabold text-white shadow-inner disabled:opacity-40 ${bet?.status === "placed" ? "border-amber-400 bg-gradient-to-b from-amber-400 to-amber-600 text-black" : "border-green-500 bg-gradient-to-b from-lime-400 via-green-500 to-green-600"}`}>
-          {label}<span className="mt-1 block text-xs font-bold">{formatMoney(bet?.amount ?? Number(amount))}</span>
+        <button
+          type="submit"
+          aria-label={bet?.status === "placed" && state.round.phase === "FLYING" ? `Cash out bet ${slot}` : label}
+          disabled={disabled || Boolean(bet && bet.status !== "placed") || (Boolean(state.account) && state.round.phase !== "COUNTDOWN" && !bet) || (bet?.status === "placed" && state.round.phase === "CRASHED")}
+          className={`min-h-[6.25rem] rounded-2xl border px-3 py-3 text-center font-extrabold text-white shadow-inner disabled:opacity-40 ${bet?.status === "placed" ? "border-amber-400 bg-gradient-to-b from-amber-400 to-amber-600 text-black" : "border-green-500 bg-gradient-to-b from-lime-400 via-green-500 to-green-600"}`}
+        >
+          {label}
+          <span className="mt-1 block text-xs font-bold">
+            {formatMoney(bet?.status === "placed" && state.round.phase === "FLYING"
+              ? bet.amount * state.round.multiplier
+              : bet?.amount ?? Number(amount))}
+          </span>
+          {bet?.status === "placed" && state.round.phase === "FLYING" && (
+            <span className="mt-0.5 block text-[10px] font-semibold">{state.round.multiplier.toFixed(2)}x · Thibitisha cashout</span>
+          )}
         </button>
       </div>
       {autoOpen && <div className="mt-3 flex items-center justify-between border-t border-border pt-3"><label htmlFor={`auto-${slot}`} className="text-xs text-muted-foreground">Auto Cash Out</label><input id={`auto-${slot}`} type="number" min={1.1} max={19.99} step="0.01" value={auto} disabled={locked} onChange={(event) => setAuto(event.target.value)} placeholder="2.00" className="w-24 rounded-full border border-border bg-background px-3 py-1 text-center text-xs" /></div>}
