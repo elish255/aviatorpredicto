@@ -22,9 +22,16 @@ export function useFlightAnimation(round: GameState["round"]): number {
       if (stopped) return;
       const elapsed = Math.min(MAX_VISUAL_LEAD_MS, Math.max(0, now - received));
       // This is only an estimated drawing coordinate, not an outcome prediction.
-      const position = round.multiplier * Math.exp(0.175 * elapsed / 1000);
-      const blend = Math.min(1, elapsed / CORRECTION_MS);
-      const value = Math.max(1, Math.min(20, from + (position - from) * blend));
+      // Keep the current flight velocity across snapshots. A delayed snapshot
+      // must not pull the plane backwards or pause it while it catches up.
+      const difference = round.multiplier - from;
+      const correctionRate = difference < 0
+        ? Math.min(1000 / CORRECTION_MS, 0.175 * from * 0.8 / -difference)
+        : 1000 / CORRECTION_MS;
+      const seconds = elapsed / 1000;
+      const position = from * Math.exp(0.175 * seconds)
+        + difference * (1 - Math.exp(-correctionRate * seconds));
+      const value = Math.max(1, Math.min(20, position));
       displayed.current = { id: round.id, phase: round.phase, value };
       setFrame(displayed.current);
       if (elapsed < MAX_VISUAL_LEAD_MS) request = requestAnimationFrame(draw);

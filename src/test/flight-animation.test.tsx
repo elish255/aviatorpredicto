@@ -26,6 +26,19 @@ it("blends from the currently drawn coordinate when a new snapshot arrives", () 
   tick(1016); expect(Math.abs(result.current-before)).toBeLessThan(0.02);
   tick(1250); expect(result.current).toBeGreaterThan(before);
 });
+it("continues forwards smoothly when a delayed snapshot is behind the plane", () => {
+  const { result, rerender } = renderHook(({ round }) => useFlightAnimation(round), { initialProps: { round: flying } });
+  tick(1000);
+  const before = result.current;
+  rerender({ round: { ...flying, multiplier: 1.25 } });
+  expect(result.current).toBe(before);
+  for (const time of [1016, 1050, 1100, 1200, 1250]) {
+    const previous = result.current;
+    tick(time);
+    expect(result.current).toBeGreaterThan(previous);
+    expect(result.current - previous).toBeLessThan(0.03);
+  }
+});
 it("bounds cosmetic motion after a lost connection and never keeps simulating rounds", () => {
   const { result } = renderHook(() => useFlightAnimation(flying));
   tick(1500); const stopped = result.current;
