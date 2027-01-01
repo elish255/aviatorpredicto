@@ -1806,7 +1806,7 @@ Error generating stack: ` + u.message + `
             }
             o = o != null ? "" + ln(o) : "", r = r != null ? "" + ln(r) : o, x || r === n.value || (n.value = r), n.defaultValue = r
         }
-        u = u ?? B, u = typeof u != "function" && typeof u != "symbol" && !!u, n.checked = x ? n.checked : !!u, n.defaultChecked = !!u, _ != null && typeof _ != "function" && typeof _ != "symbol" && typeof _ != "boolean" && (n.name = _), ec(n)
+        u = u ? ? B, u = typeof u != "function" && typeof u != "symbol" && !!u, n.checked = x ? n.checked : !!u, n.defaultChecked = !!u, _ != null && typeof _ != "function" && typeof _ != "symbol" && typeof _ != "boolean" && (n.name = _), ec(n)
     }
 
     function pi(n, r) {
@@ -2639,7 +2639,7 @@ Error generating stack: ` + u.message + `
                     r = r == null ? B : r + (" " + B)
                 }
             }
-        return r ?? n.default
+        return r ? ? n.default
     }
 
     function Di(n, r) {
@@ -8451,7 +8451,7 @@ Error generating stack: ` + u.message + `
                     if (typeof u != "object" || !("__html" in u)) throw Error(s(61));
                     if (o = u.__html, o != null) {
                         if (B.children != null) throw Error(s(60));
-                        f ?.__html !== o && (n.innerHTML = o)
+                        f ? .__html !== o && (n.innerHTML = o)
                     }
                 }
                 break;
@@ -8580,7 +8580,7 @@ Error generating stack: ` + u.message + `
                     if (typeof u != "object" || !("__html" in u)) throw Error(s(61));
                     if (o = u.__html, o != null) {
                         if (B.children != null) throw Error(s(60));
-                        f ?.__html !== o && (n.innerHTML = o)
+                        f ? .__html !== o && (n.innerHTML = o)
                     }
                 }
                 break;
@@ -10689,7 +10689,7 @@ Error generating stack: ` + u.message + `
             _ = Ly,
             x = Fy,
             I = null;
-        return o != null && (o.unstable_strictMode === !0 && (u = !0), o.identifierPrefix !== void 0 && (B = o.identifierPrefix), o.onUncaughtError !== void 0 && (f = o.onUncaughtError), o.onCaughtError !== void 0 && (_ = o.onCaughtError), o.onRecoverableError !== void 0 && (x = o.onRecoverableError), o.formState !== void 0 && (I = o.formState)), r = O_(n, 1, !0, r, o ?? null, u, B, I, f, _, x, z_), r.context = M_(null), o = r.current, u = Ls(), u = dr(u), B = fa(u), B.callback = null, da(o, B, u), o = u, r.current.lanes = o, io(r, o), Xr(r), n[Fr] = r.current, Zp(n), new xf(r)
+        return o != null && (o.unstable_strictMode === !0 && (u = !0), o.identifierPrefix !== void 0 && (B = o.identifierPrefix), o.onUncaughtError !== void 0 && (f = o.onUncaughtError), o.onCaughtError !== void 0 && (_ = o.onCaughtError), o.onRecoverableError !== void 0 && (x = o.onRecoverableError), o.formState !== void 0 && (I = o.formState)), r = O_(n, 1, !0, r, o ? ? null, u, B, I, f, _, x, z_), r.context = M_(null), o = r.current, u = Ls(), u = dr(u), B = fa(u), B.callback = null, da(o, B, u), o = u, r.current.lanes = o, io(r, o), Xr(r), n[Fr] = r.current, Zp(n), new xf(r)
     }, Kc.version = "19.3.1", Kc
 }
 var tb;
@@ -10728,7 +10728,7 @@ const wN = "modulepreload",
             var c = g;
             document.getElementsByTagName("link");
             const d = document.querySelector("meta[property=csp-nonce]"),
-                m = d ?.nonce || d ?.getAttribute("nonce");
+                m = d ? .nonce || d ? .getAttribute("nonce");
             a = g(t.map(C => {
                 if (C = TN(C), C in nb) return;
                 nb[C] = !0;
@@ -10754,8 +10754,52 @@ const wN = "modulepreload",
         })
     };
 
-function NN() {
-    return async () => {};
+function NN(i = {}) {
+    const {
+        immediate: e = !1,
+        onNeedReload: t,
+        onNeedRefresh: s,
+        onOfflineReady: a,
+        onRegistered: l,
+        onRegisteredSW: c,
+        onRegisterError: d
+    } = i;
+    let m, g;
+    const C = async (D = !0) => {
+        await g
+    };
+    async function y() {
+        if ("serviceWorker" in navigator) {
+            if (m = await AN(async () => {
+                    const {
+                        Workbox: D
+                    } = await
+                    import ("./workbox-window.prod.es5-BBnX5xw4.js");
+                    return {
+                        Workbox: D
+                    }
+                }, []).then(({
+                    Workbox: D
+                }) => new D("/sw.js", {
+                    scope: "/",
+                    type: "classic"
+                })).catch(D => {
+                    d ? .(D)
+                }), !m) return;
+            m.addEventListener("activated", D => {
+                (D.isUpdate || D.isExternal) && (t ? t() : window.location.reload())
+            }), m.addEventListener("installed", D => {
+                D.isUpdate || a ? .()
+            }), m.register({
+                immediate: e
+            }).then(D => {
+                c ? c("/sw.js", D) : l ? .(D)
+            }).catch(D => {
+                d ? .(D)
+            })
+        }
+    }
+    return g = y(), C
 }
 var le = Hg();
 const SN = mN(le);
@@ -11578,7 +11622,7 @@ function JS(i) {
     if (!i || typeof i != "object" || Array.isArray(i)) return;
     const e = i;
     if ("forceEnvironment" in e && (IC("Ignoring `forceEnvironment` in the __FIREBASE_DEFAULTS__ cookie."), delete e.forceEnvironment), "emulatorHosts" in e) {
-        const t = typeof location < "u" && location ? location.hostname : document.location ?.hostname;
+        const t = typeof location < "u" && location ? location.hostname : document.location ? .hostname;
         if (!t || !GS.test(t)) IC(`Ignoring \`emulatorHosts\` in the __FIREBASE_DEFAULTS__ cookie because '${t||"unknown"}' is not a loopback address, so the SDK will connect to production services. Call connect*Emulator() to use the emulators here.`), delete e.emulatorHosts;
         else if (!e.emulatorHosts || typeof e.emulatorHosts != "object" || Array.isArray(e.emulatorHosts)) delete e.emulatorHosts;
         else {
@@ -11610,7 +11654,7 @@ const KS = () => {
             return
         }
     },
-    YD = i => Fd() ?.emulatorHosts ?.[i],
+    YD = i => Fd() ? .emulatorHosts ? .[i],
     YS = i => {
         const e = YD(i);
         if (!e) return;
@@ -11619,8 +11663,8 @@ const KS = () => {
         const s = parseInt(e.substring(t + 1), 10);
         return e[0] === "[" ? [e.substring(1, t - 1), s] : [e.substring(0, t), s]
     },
-    QD = () => Fd() ?.config,
-    XD = i => Fd() ?.[`_${i}`];
+    QD = () => Fd() ? .config,
+    XD = i => Fd() ? .[`_${i}`];
 class QS {
     constructor() {
         this.reject = () => {}, this.resolve = () => {}, this.promise = new Promise((e, t) => {
@@ -11670,7 +11714,7 @@ function WS() {
 }
 
 function $S() {
-    const i = Fd() ?.forceEnvironment;
+    const i = Fd() ? .forceEnvironment;
     if (i === "node") return !0;
     if (i === "browser") return !1;
     try {
@@ -11721,7 +11765,7 @@ function iI() {
             }, a.onupgradeneeded = () => {
                 t = !1
             }, a.onerror = () => {
-                e(a.error ?.message || "")
+                e(a.error ? .message || "")
             }
         } catch (t) {
             e(t)
@@ -11934,8 +11978,8 @@ class hI {
         return this.instancesDeferred.get(t).promise
     }
     getImmediate(e) {
-        const t = this.normalizeInstanceIdentifier(e ?.identifier),
-            s = e ?.optional ?? !1;
+        const t = this.normalizeInstanceIdentifier(e ? .identifier),
+            s = e ? .optional ? ? !1;
         if (this.isInitialized(t) || this.shouldAutoInitialize()) try {
             return this.getOrInitializeService({
                 instanceIdentifier: t
@@ -12005,7 +12049,7 @@ class hI {
     }
     onInit(e, t) {
         const s = this.normalizeInstanceIdentifier(t),
-            a = this.onInitCallbacks.get(s) ?? new Set;
+            a = this.onInitCallbacks.get(s) ? ? new Set;
         a.add(e), this.onInitCallbacks.set(s, a);
         const l = this.instances.get(s);
         return l && e(l, s), () => {
@@ -12291,7 +12335,7 @@ class II {
 }
 
 function RI(i) {
-    return i.getComponent() ?.type === "VERSION"
+    return i.getComponent() ? .type === "VERSION"
 }
 const ng = "@firebase/app",
     mb = "0.16.8";
@@ -12489,7 +12533,7 @@ function ev(i = sg) {
 }
 
 function ja(i, e, t) {
-    let s = oR[i] ?? i;
+    let s = oR[i] ? ? i;
     t && (s += `-${t}`);
     const a = s.match(/\s|\//),
         l = e.match(/\s|\//);
@@ -12535,7 +12579,7 @@ async function fR(i) {
         if (e instanceof ui) oi.warn(e.message);
         else {
             const t = Fi.create("idb-get", {
-                originalErrorMessage: e ?.message
+                originalErrorMessage: e ? .message
             });
             oi.warn(t.message)
         }
@@ -12549,7 +12593,7 @@ async function Cb(i, e) {
         if (t instanceof ui) oi.warn(t.message);
         else {
             const s = Fi.create("idb-set", {
-                originalErrorMessage: t ?.message
+                originalErrorMessage: t ? .message
             });
             oi.warn(s.message)
         }
@@ -12571,7 +12615,7 @@ class pR {
         try {
             const t = this.container.getProvider("platform-logger").getImmediate().getPlatformInfoString(),
                 s = gb();
-            if (this._heartbeatsCache ?.heartbeats == null && (this._heartbeatsCache = await this._heartbeatsCachePromise, this._heartbeatsCache ?.heartbeats == null) || this._heartbeatsCache.lastSentHeartbeatDate === s || this._heartbeatsCache.heartbeats.some(a => a.date === s)) return;
+            if (this._heartbeatsCache ? .heartbeats == null && (this._heartbeatsCache = await this._heartbeatsCachePromise, this._heartbeatsCache ? .heartbeats == null) || this._heartbeatsCache.lastSentHeartbeatDate === s || this._heartbeatsCache.heartbeats.some(a => a.date === s)) return;
             if (this._heartbeatsCache.heartbeats.push({
                     date: s,
                     agent: t
@@ -12586,7 +12630,7 @@ class pR {
     }
     async getHeartbeatsHeader() {
         try {
-            if (this._heartbeatsCache === null && await this._heartbeatsCachePromise, this._heartbeatsCache ?.heartbeats == null || this._heartbeatsCache.heartbeats.length === 0) return "";
+            if (this._heartbeatsCache === null && await this._heartbeatsCachePromise, this._heartbeatsCache ? .heartbeats == null || this._heartbeatsCache.heartbeats.length === 0) return "";
             const e = gb(),
                 {
                     heartbeatsToSend: t,
@@ -12641,7 +12685,7 @@ class gR {
     async read() {
         if (await this._canUseIndexedDBPromise) {
             const t = await fR(this.app);
-            return t ?.heartbeats ? t : {
+            return t ? .heartbeats ? t : {
                 heartbeats: []
             }
         } else return {
@@ -12652,7 +12696,7 @@ class gR {
         if (await this._canUseIndexedDBPromise) {
             const s = await this.read();
             return Cb(this.app, {
-                lastSentHeartbeatDate: e.lastSentHeartbeatDate ?? s.lastSentHeartbeatDate,
+                lastSentHeartbeatDate: e.lastSentHeartbeatDate ? ? s.lastSentHeartbeatDate,
                 heartbeats: e.heartbeats
             })
         } else return
@@ -12661,7 +12705,7 @@ class gR {
         if (await this._canUseIndexedDBPromise) {
             const s = await this.read();
             return Cb(this.app, {
-                lastSentHeartbeatDate: e.lastSentHeartbeatDate ?? s.lastSentHeartbeatDate,
+                lastSentHeartbeatDate: e.lastSentHeartbeatDate ? ? s.lastSentHeartbeatDate,
                 heartbeats: [...s.heartbeats, ...e.heartbeats]
             })
         } else return
@@ -12699,7 +12743,7 @@ function bR() {
     if (vf === void 0) {
         vf = null;
         const i = typeof window < "u" ? window.trustedTypes : void 0;
-        if (i ?.createPolicy) try {
+        if (i ? .createPolicy) try {
             vf = i.createPolicy(ig, {
                 createScriptURL: rv
             })
@@ -15724,7 +15768,7 @@ var nl = class ug {
             return new AR(ce.toBytes(i), e, t, s)
         }
         static fromUTF16(i, e = 0, t = void 0, s = void 0) {
-            return ce.checkStringInput(i), i = ce.toText(i), t = t ?? i.length, new NR(i, e, t, s ?? t)
+            return ce.checkStringInput(i), i = ce.toText(i), t = t ? ? i.length, new NR(i, e, t, s ? ? t)
         }
     },
     bb = class mv {
@@ -17736,7 +17780,7 @@ var Po = class au {
             for (let c = 0; c < s; c++) e[2 * c] = l[2 * a[c]], e[2 * c + 1] = l[2 * a[c] + 1]
         }
         constructor(e = ce.emptyInts()) {
-            this.r = e, this.len = e.length, this.cleanAt = Kb.get(e) ?? Math.max(au.MIN_CLEAN_LENGTH, 2 * this.len)
+            this.r = e, this.len = e.length, this.cleanAt = Kb.get(e) ? ? Math.max(au.MIN_CLEAN_LENGTH, 2 * this.len)
         }
         toArray() {
             return this.r instanceof Int32Array ? this.len === this.r.length ? this.r : this.r.subarray(0, this.len) : new Int32Array(this.len === this.r.length ? this.r : this.r.slice(0, this.len))
@@ -20020,10 +20064,10 @@ class Mf {
 }
 class Un {
     constructor(e, t, s, a, l) {
-        this.key = e, this.value = t, this.color = s ?? Un.RED, this.left = a ?? Un.EMPTY, this.right = l ?? Un.EMPTY, this.size = this.left.size + 1 + this.right.size
+        this.key = e, this.value = t, this.color = s ? ? Un.RED, this.left = a ? ? Un.EMPTY, this.right = l ? ? Un.EMPTY, this.size = this.left.size + 1 + this.right.size
     }
     copy(e, t, s, a, l) {
-        return new Un(e ?? this.key, t ?? this.value, s ?? this.color, a ?? this.left, l ?? this.right)
+        return new Un(e ? ? this.key, t ? ? this.value, s ? ? this.color, a ? ? this.left, l ? ? this.right)
     }
     isEmpty() {
         return !1
@@ -20630,10 +20674,10 @@ class Ot {
     }
     static _fromEpochNanoseconds(e) {
         let t, s;
-        if (e >= 0n) t = Number(e / 1000000000n), s = Number(e % 1000000000n);
+        if (e >= 0 n) t = Number(e / 1000000000 n), s = Number(e % 1000000000 n);
         else {
-            const a = e % 1000000000n;
-            a === 0n ? (t = Number(e / 1000000000n), s = 0) : (t = Number(e / 1000000000n - 1n), s = Number(a + 1000000000n))
+            const a = e % 1000000000 n;
+            a === 0 n ? (t = Number(e / 1000000000 n), s = 0) : (t = Number(e / 1000000000 n - 1 n), s = Number(a + 1000000000 n))
         }
         return new Ot(t, s)
     }
@@ -20651,7 +20695,7 @@ class Ot {
     }
     toInstant() {
         if (typeof Temporal > "u" || !Temporal.Instant) throw new ge(Be.FAILED_PRECONDITION, "The Temporal object is not available in the current environment.");
-        const e = 1000000000n * BigInt(this.seconds) + BigInt(this.nanoseconds);
+        const e = 1000000000 n * BigInt(this.seconds) + BigInt(this.nanoseconds);
         return Temporal.Instant.__PRIVATE_fromEpochNanoseconds(e)
     }
     _compareTo(e) {
@@ -20781,7 +20825,7 @@ const vv = "server_timestamp",
     Av = "__local_write_time__";
 
 function Zg(i) {
-    return (i ?.mapValue ?.fields || {})[wv] ?.stringValue === vv
+    return (i ? .mapValue ? .fields || {})[wv] ? .stringValue === vv
 }
 
 function jB(i) {
@@ -20820,14 +20864,14 @@ function cO(i, e) {
 }
 class Ve {
     constructor() {
-        this.exponent = 0, this.u = 0n, this.l = 0n, this.h = new Array(4).fill(0n), this.T = new Array(6).fill(0n), this.P = new Array(6).fill(0n), this.I = new Array(6).fill(0n), this.R = new Array(12).fill(0n)
+        this.exponent = 0, this.u = 0 n, this.l = 0 n, this.h = new Array(4).fill(0 n), this.T = new Array(6).fill(0 n), this.P = new Array(6).fill(0 n), this.I = new Array(6).fill(0 n), this.R = new Array(12).fill(0 n)
     }
     static A(e, t) {
         let s = new Ve;
         return s.parse(e, t), s
     }
     parse(e, t) {
-        t += e.length - 1, this.exponent = 0, this.u = 0n, this.l = 0n;
+        t += e.length - 1, this.exponent = 0, this.u = 0 n, this.l = 0 n;
         let s = this.I,
             a = this.V(e, s);
         if (a == 0 && this.isEmpty(s) || (t += a) < Ve.m) return;
@@ -20836,7 +20880,7 @@ class Ve {
         this.D(t, l, s)
     }
     V(e, t) {
-        for (let l = 0; l < 6; l++) t[l] = 0n;
+        for (let l = 0; l < 6; l++) t[l] = 0 n;
         let s = 0;
         for (; s < e.length && e[s] == 0;) s += 1;
         if (s == e.length) return 0;
@@ -20847,19 +20891,19 @@ class Ve {
             for (let d = 0; d < Ve.C; d++) c[d] = e[d + s];
             l && (a += this.F(c)), e = c, s = 0
         }
-        for (let l = e.length - 1; l >= s; l--) t[0] |= BigInt(e[l]) << 32n, this.O(t);
+        for (let l = e.length - 1; l >= s; l--) t[0] |= BigInt(e[l]) << 32 n, this.O(t);
         return a
     }
     O(e) {
         let t = e.length;
         for (let s = 0; s < t; s++) {
-            let a = e[s] % 10n;
-            e[s] = e[s] / 10n, s + 1 < t && (e[s + 1] += a << 32n)
+            let a = e[s] % 10 n;
+            e[s] = e[s] / 10 n, s + 1 < t && (e[s + 1] += a << 32 n)
         }
     }
     isEmpty(e) {
         for (let t = 0; t < e.length; t++)
-            if (e[t] != 0n) return !1;
+            if (e[t] != 0 n) return !1;
         return !0
     }
     F(e) {
@@ -20870,7 +20914,7 @@ class Ve {
         return e[0] = 1, 1
     }
     v(e, t) {
-        let s = t[0] << 31n | t[1] >> 1n,
+        let s = t[0] << 31 n | t[1] >> 1 n,
             a = Number(s) / Ve.M;
         return Math.floor(Number(e) * Ve.N + this.log2(a))
     }
@@ -20881,7 +20925,7 @@ class Ve {
         let a = this.h;
         this.L(-t, a);
         let l = this.R;
-        this.$(s, a, l), this.U(l), BigInt(a[0]) != BigInt(-e) && this.U(l), t += this.k(l), (t += Ve.q) <= 0 || (t += this.K(l), BigInt(t) >= Ve.S ? this.exponent = Number(Ve.S) : (this.exponent = Number(t), this.u = (l[0] << 32n) + l[1] & 0xffffffffffffffffn, this.l = (l[2] << 32n) + l[3] & 0xffffffffffffffffn))
+        this.$(s, a, l), this.U(l), BigInt(a[0]) != BigInt(-e) && this.U(l), t += this.k(l), (t += Ve.q) <= 0 || (t += this.K(l), BigInt(t) >= Ve.S ? this.exponent = Number(Ve.S) : (this.exponent = Number(t), this.u = (l[0] << 32 n) + l[1] & 0xffffffffffffffff n, this.l = (l[2] << 32 n) + l[3] & 0xffffffffffffffff n))
     }
     L(e, t) {
         if (e == 0) return void this.W(Ve.G[0], t);
@@ -20901,14 +20945,14 @@ class Ve {
         this.X(this.R, s), s[0] = e[0] + t[0] + BigInt(a)
     }
     Y(e, t, s) {
-        for (let a = 0; a < s.length; a++) s[a] = 0n;
+        for (let a = 0; a < s.length; a++) s[a] = 0 n;
         this.ee(e, this.T), this.ee(t, this.P);
         for (let a = 5; a >= 0; a--)
             for (let l = 5; l >= 0; l--) {
                 let c = this.T[a] * this.P[l];
-                s[l + a + 1] = s[l + a + 1] + (c & Ve.te) & 0xffffffffffffffffn, s[l + a] = s[l + a] + (c >> 32n) & 0xffffffffffffffffn
+                s[l + a + 1] = s[l + a + 1] + (c & Ve.te) & 0xffffffffffffffff n, s[l + a] = s[l + a] + (c >> 32 n) & 0xffffffffffffffff n
             }
-        for (let a = 11; a >= 1; a--) s[a - 1] = s[a - 1] + (s[a] >> 32n) & 0xffffffffffffffffn, s[a] &= Ve.te
+        for (let a = 11; a >= 1; a--) s[a - 1] = s[a - 1] + (s[a] >> 32 n) & 0xffffffffffffffff n, s[a] &= Ve.te
     }
     Z(e) {
         let t = 0;
@@ -20916,43 +20960,43 @@ class Ve {
         return t
     }
     ne(e) {
-        if (e[0] < 0x19999999n) return !0;
-        if (e[0] > 0x19999999n) return !1;
+        if (e[0] < 0x19999999 n) return !0;
+        if (e[0] > 0x19999999 n) return !1;
         for (let t = 1; t < e.length; t++) {
-            if (e[t] < 0x99999999n) return !0;
-            if (e[t] > 0x99999999n) return !1
+            if (e[t] < 0x99999999 n) return !0;
+            if (e[t] > 0x99999999 n) return !1
         }
         return !1
     }
     $(e, t, s) {
-        for (let c = 0; c < s.length; c++) s[c] = 0n;
+        for (let c = 0; c < s.length; c++) s[c] = 0 n;
         let a = this.P;
         this.ee(t, a);
         let l = e.length;
         for (let c = l - 1; c >= 0; c--)
             for (let d = l - 1; d >= 0; d--) {
                 let m = e[c] * a[d];
-                s[d + c + 1] = s[d + c + 1] + (m & Ve.te) & 0xffffffffffffffffn, s[d + c] = s[d + c] + (m >> 32n) & 0xffffffffffffffffn
+                s[d + c + 1] = s[d + c + 1] + (m & Ve.te) & 0xffffffffffffffff n, s[d + c] = s[d + c] + (m >> 32 n) & 0xffffffffffffffff n
             }
-        for (let c = 11; c >= 1; c--) s[c - 1] = s[c - 1] + (s[c] >> 32n) & 0xffffffffffffffffn, s[c] &= Ve.te
+        for (let c = 11; c >= 1; c--) s[c - 1] = s[c - 1] + (s[c] >> 32 n) & 0xffffffffffffffff n, s[c] &= Ve.te
     }
     U(e) {
         let t = e.length - 1;
-        e[0] &= Ve.te, e[t] *= 10n;
-        for (let s = t - 1; s >= 0; s--) e[s] = 10n * e[s] + (e[s + 1] >> 32n) & 0xffffffffffffffffn, e[s + 1] &= Ve.te
+        e[0] &= Ve.te, e[t] *= 10 n;
+        for (let s = t - 1; s >= 0; s--) e[s] = 10 n * e[s] + (e[s + 1] >> 32 n) & 0xffffffffffffffff n, e[s + 1] &= Ve.te
     }
     k(e) {
         let t = 31 - Ve.re(e[0]);
         return t != 0 && this.ie(e, t), t
     }
     K(e) {
-        return this.se(e, 5, 100n), this.se(e, 4, 0x80000000n), (e[0] & Ve._e << 1n) != 0n ? (this.ie(e, 1), 1) : 0
+        return this.se(e, 5, 100 n), this.se(e, 4, 0x80000000 n), (e[0] & Ve._e << 1 n) != 0 n ? (this.ie(e, 1), 1) : 0
     }
     X(e, t) {
-        t[1] = (e[0] << 32n) + e[1], t[2] = (e[2] << 32n) + e[3], t[3] = (e[4] << 32n) + e[5]
+        t[1] = (e[0] << 32 n) + e[1], t[2] = (e[2] << 32 n) + e[3], t[3] = (e[4] << 32 n) + e[5]
     }
     ee(e, t) {
-        t[0] = e[1] >> 32n, t[1] = e[1] & Ve.te, t[2] = e[2] >> 32n, t[3] = e[2] & Ve.te, t[4] = e[3] >> 32n, t[5] = e[3] & Ve.te
+        t[0] = e[1] >> 32 n, t[1] = e[1] & Ve.te, t[2] = e[2] >> 32 n, t[3] = e[2] & Ve.te, t[4] = e[3] >> 32 n, t[5] = e[3] & Ve.te
     }
     ie(e, t) {
         let s = e.length - 1,
@@ -20963,90 +21007,90 @@ class Ve {
             e[0] = e[0] >> l
         } else if (t < 0) {
             let l = BigInt(-t);
-            e[0] = 0xffffffffffffffffn & (e[0] << l | e[1] >> a);
-            for (let c = 1; c < s; c++) e[c] = 0xffffffffffffffffn & (e[c] << l & Ve.te | e[c + 1] >> a);
+            e[0] = 0xffffffffffffffff n & (e[0] << l | e[1] >> a);
+            for (let c = 1; c < s; c++) e[c] = 0xffffffffffffffff n & (e[c] << l & Ve.te | e[c + 1] >> a);
             e[s] = e[s] << l & Ve.te
         }
     }
     se(e, t, s) {
         let a = t;
-        e[a] = e[a] + s & 0xffffffffffffffffn;
-        for (let l = a + 1 - 1; l >= 1 && (e[l] & Ve._e) != 0n; l--) e[l] &= Ve.te, e[l - 1] += 1n
+        e[a] = e[a] + s & 0xffffffffffffffff n;
+        for (let l = a + 1 - 1; l >= 1 && (e[l] & Ve._e) != 0 n; l--) e[l] &= Ve.te, e[l - 1] += 1 n
     }
     static re(e) {
-        let t = Number(e >> 32n);
+        let t = Number(e >> 32 n);
         return t == 0 ? 32 + Math.clz32(Number(BigInt.asUintN(32, e))) : Math.clz32(t)
     }
 }
 var Nn, fu, dg, zf, qf, Zc;
-Ve.C = 59, Ve.p = 646456993, Ve.m = -646457032, Ve.M = 0xccccccccccccd00, Ve.oe = 0x8000000000000000n, Ve.H = 2147483648, Ve.te = 0x00000000ffffffffn, Ve._e = 0xffffffff00000000n, Ve.N = Math.log(10) / Math.log(2), Ve.B = 1 / Math.log(2), Ve.q = 2147483647, Ve.S = 0xffffffffn, Ve.G = [
-    [1n, 0x1999999999999999n, 0x9999999999999999n, 0x999999999999999an],
-    [1n, 0x3333333333333333n, 0x3333333333333333n, 0x3333333333333334n],
-    [1n, 0x6666666666666666n, 0x6666666666666666n, 0x6666666666666667n],
-    [2n, 0x28f5c28f5c28f5c2n, 0x8f5c28f5c28f5c28n, 0xf5c28f5c28f5c290n],
-    [3n, 0x4189374bc6a7ef9dn, 0xb22d0e5604189374n, 0xbc6a7ef9db22d0e6n],
-    [5n, 0xa7c5ac471b478423n, 0x0fcf80dc33721d53n, 0xcddd6e04c0592104n],
-    [10n, 0x6df37f675ef6eadfn, 0x5ab9a2072d44268dn, 0x97df837e6748956en],
-    [20n, 0x2f394219248446ban, 0xa23d2ec729af3d61n, 0x0607aa0167dd94cbn],
-    [39n, 0x571cbec554b60dbbn, 0xd5f64baf0506840dn, 0x451db70d5904029bn],
-    [78n, 0x1da48ce468e7c702n, 0x6520247d3556476dn, 0x1469caf6db224cfan],
-    [155n, 0x2252f0e5b39769dcn, 0x9ae2eea30ca3ade0n, 0xeeaa3c08dfe84e30n],
-    [309n, 0x2e055c9a3f6ba793n, 0x16583a816eb60a59n, 0x22c4b0826cf1ebf7n],
-    [617n, 0x52bb45e9cf23f17fn, 0x7688c07606e50364n, 0xb34479aa9d449a57n],
-    [1234n, 0x1abc81c8ff5f846cn, 0x8f5e3c9853e38c97n, 0x45060097f3bf9296n],
-    [2467n, 0x1bec53b510daa7b4n, 0x48369ed77dbb0eb1n, 0x3b05587b2187b41en],
-    [4933n, 0x1e75063a5ba91326n, 0x8abfb8e460016ae3n, 0x28008702d29e8a3cn],
-    [9865n, 0x243c5d8bb5c5fa55n, 0x40c6d248c5881915n, 0x4c0fd99fd5befc22n],
-    [19729n, 0x334a5570c3f4ef3cn, 0xa13c36c43f979c90n, 0xda7ac473555fb7a8n],
-    [39457n, 0x66c304445dd98f3bn, 0xa8c293a20e47a41bn, 0x4c5b03dc12604964n],
-    [78914n, 0x293ffbf5fb028cc4n, 0x89d3e5ff44238406n, 0x369a339e1bfe8c9bn],
-    [157827n, 0x427792fbb68e5d20n, 0x7b297cd9fc154b62n, 0xf09142114aa9a20cn],
-    [315653n, 0xac92bc65ad5c08fcn, 0x00beeb115a566c19n, 0x4ba882d8a4622437n],
-    [631306n, 0x745581440f92e80en, 0x4da822cf7f896f41n, 0x509d598678164ecdn],
-    [1262612n, 0x34dd99b4c69523a5n, 0x64bc2e8f0d8b1044n, 0xb03b1c96da5dd349n],
-    [2525223n, 0x6d2bbea9d6d25a08n, 0xa0a4606a88e96b70n, 0x182063bbc2fe8520n],
-    [5050446n, 0x2e8e47d63bfdd6e3n, 0x2b55fa8976eaa3e9n, 0x1a6b9d3086412a73n],
-    [10100891n, 0x54aa68efa1d719dfn, 0xd8505806612c5c8fn, 0xad068837fee8b43an],
-    [20201782n, 0x1c00464ccb7bae77n, 0x9e3877784c77982cn, 0xd94af3b61717404fn],
-    [40403563n, 0x1ea099c8be2b6cd0n, 0x8bfb6d539fa50466n, 0x6d3bc37e69a84218n],
-    [80807125n, 0x24a457f466ce8d18n, 0xf2c8f3b81bc6bb59n, 0xa78c757692e02d49n],
-    [161614249n, 0x347256677aba6b53n, 0x3fbf90d30611a67cn, 0x1e039d87e0bdb32bn],
-    [323228497n, 0x6b727daf0fd3432an, 0x71f71121f9e4200fn, 0x8fcd9942d486c10cn],
-    [646456994n, 0x2d18e84484d91f78n, 0x4079bfe7829dec6fn, 0x21551643e365abc6n]
+Ve.C = 59, Ve.p = 646456993, Ve.m = -646457032, Ve.M = 0xccccccccccccd00, Ve.oe = 0x8000000000000000 n, Ve.H = 2147483648, Ve.te = 0x00000000ffffffff n, Ve._e = 0xffffffff00000000 n, Ve.N = Math.log(10) / Math.log(2), Ve.B = 1 / Math.log(2), Ve.q = 2147483647, Ve.S = 0xffffffff n, Ve.G = [
+    [1 n, 0x1999999999999999 n, 0x9999999999999999 n, 0x999999999999999a n],
+    [1 n, 0x3333333333333333 n, 0x3333333333333333 n, 0x3333333333333334 n],
+    [1 n, 0x6666666666666666 n, 0x6666666666666666 n, 0x6666666666666667 n],
+    [2 n, 0x28f5c28f5c28f5c2 n, 0x8f5c28f5c28f5c28 n, 0xf5c28f5c28f5c290 n],
+    [3 n, 0x4189374bc6a7ef9d n, 0xb22d0e5604189374 n, 0xbc6a7ef9db22d0e6 n],
+    [5 n, 0xa7c5ac471b478423 n, 0x0fcf80dc33721d53 n, 0xcddd6e04c0592104 n],
+    [10 n, 0x6df37f675ef6eadf n, 0x5ab9a2072d44268d n, 0x97df837e6748956e n],
+    [20 n, 0x2f394219248446ba n, 0xa23d2ec729af3d61 n, 0x0607aa0167dd94cb n],
+    [39 n, 0x571cbec554b60dbb n, 0xd5f64baf0506840d n, 0x451db70d5904029b n],
+    [78 n, 0x1da48ce468e7c702 n, 0x6520247d3556476d n, 0x1469caf6db224cfa n],
+    [155 n, 0x2252f0e5b39769dc n, 0x9ae2eea30ca3ade0 n, 0xeeaa3c08dfe84e30 n],
+    [309 n, 0x2e055c9a3f6ba793 n, 0x16583a816eb60a59 n, 0x22c4b0826cf1ebf7 n],
+    [617 n, 0x52bb45e9cf23f17f n, 0x7688c07606e50364 n, 0xb34479aa9d449a57 n],
+    [1234 n, 0x1abc81c8ff5f846c n, 0x8f5e3c9853e38c97 n, 0x45060097f3bf9296 n],
+    [2467 n, 0x1bec53b510daa7b4 n, 0x48369ed77dbb0eb1 n, 0x3b05587b2187b41e n],
+    [4933 n, 0x1e75063a5ba91326 n, 0x8abfb8e460016ae3 n, 0x28008702d29e8a3c n],
+    [9865 n, 0x243c5d8bb5c5fa55 n, 0x40c6d248c5881915 n, 0x4c0fd99fd5befc22 n],
+    [19729 n, 0x334a5570c3f4ef3c n, 0xa13c36c43f979c90 n, 0xda7ac473555fb7a8 n],
+    [39457 n, 0x66c304445dd98f3b n, 0xa8c293a20e47a41b n, 0x4c5b03dc12604964 n],
+    [78914 n, 0x293ffbf5fb028cc4 n, 0x89d3e5ff44238406 n, 0x369a339e1bfe8c9b n],
+    [157827 n, 0x427792fbb68e5d20 n, 0x7b297cd9fc154b62 n, 0xf09142114aa9a20c n],
+    [315653 n, 0xac92bc65ad5c08fc n, 0x00beeb115a566c19 n, 0x4ba882d8a4622437 n],
+    [631306 n, 0x745581440f92e80e n, 0x4da822cf7f896f41 n, 0x509d598678164ecd n],
+    [1262612 n, 0x34dd99b4c69523a5 n, 0x64bc2e8f0d8b1044 n, 0xb03b1c96da5dd349 n],
+    [2525223 n, 0x6d2bbea9d6d25a08 n, 0xa0a4606a88e96b70 n, 0x182063bbc2fe8520 n],
+    [5050446 n, 0x2e8e47d63bfdd6e3 n, 0x2b55fa8976eaa3e9 n, 0x1a6b9d3086412a73 n],
+    [10100891 n, 0x54aa68efa1d719df n, 0xd8505806612c5c8f n, 0xad068837fee8b43a n],
+    [20201782 n, 0x1c00464ccb7bae77 n, 0x9e3877784c77982c n, 0xd94af3b61717404f n],
+    [40403563 n, 0x1ea099c8be2b6cd0 n, 0x8bfb6d539fa50466 n, 0x6d3bc37e69a84218 n],
+    [80807125 n, 0x24a457f466ce8d18 n, 0xf2c8f3b81bc6bb59 n, 0xa78c757692e02d49 n],
+    [161614249 n, 0x347256677aba6b53 n, 0x3fbf90d30611a67c n, 0x1e039d87e0bdb32b n],
+    [323228497 n, 0x6b727daf0fd3432a n, 0x71f71121f9e4200f n, 0x8fcd9942d486c10c n],
+    [646456994 n, 0x2d18e84484d91f78 n, 0x4079bfe7829dec6f n, 0x21551643e365abc6 n]
 ], Ve.j = [
-    [1n, 0x1999999999999999n, 0x9999999999999999n, 0x999999999999999an],
-    [0n, 0x8000000000000000n, 0x0000000000000000n, 0x0000000000000000n],
-    [0n, 0x4000000000000000n, 0x0000000000000000n, 0x0000000000000001n],
-    [-1n, 0xa000000000000000n, 0x0000000000000000n, 0x0000000000000000n],
-    [-2n, 0x6400000000000000n, 0x0000000000000000n, 0x0000000000000000n],
-    [-4n, 0x2710000000000000n, 0x0000000000000000n, 0x0000000000000001n],
-    [-9n, 0x3b9aca0000000000n, 0x0000000000000000n, 0x0000000000000001n],
-    [-19n, 0x8ac7230489e80000n, 0x0000000000000000n, 0x0000000000000000n],
-    [-38n, 0x4b3b4ca85a86c47an, 0x098a224000000000n, 0x0000000000000001n],
-    [-77n, 0xdd15fe86affad912n, 0x49ef0eb713f39eben, 0xaa987b6e6fd2a002n],
-    [-154n, 0xbeeefb584aff8603n, 0xaafb550ffacfd8fan, 0x5ca47e4f88d45371n],
-    [-308n, 0x8e679c2f5e44ff8fn, 0x570f09eaa7ea7648n, 0x5961db50c6d2b888n],
-    [-616n, 0x4f371b3399fc2ab0n, 0x8170041c9feb05aan, 0xc7c343447c75bcf6n],
-    [-1233n, 0xf51e928179013fd3n, 0xde4bd12cde4d985cn, 0x4a573ca6f94bff14n],
-    [-2466n, 0xeab388127bccaff7n, 0x1667639142b9fbaen, 0x775ec9995e1039fbn],
-    [-4932n, 0xd72cb2a95c7ef6ccn, 0xe81bf1e825ba7515n, 0xc2feb521d6cb5dcdn],
-    [-9864n, 0xb4dc1be6604502dcn, 0xd491079b8eef6535n, 0x578d3965d24de84dn],
-    [-19728n, 0x7fc6447bee60ea43n, 0x2548da5c8b125b27n, 0x5f42d1142f41d349n],
-    [-39456n, 0x3fc65180f88af8fbn, 0x6a6915f383349413n, 0x063c3708b6ceb291n],
-    [-78913n, 0x9ee0197c8dcd55bfn, 0x2b2b9b942c38f4a2n, 0x0f8ba634e9c706aen],
-    [-157826n, 0x629963a25b8b2d79n, 0xd00b9d2286f70876n, 0xe97004700c3644fcn],
-    [-315652n, 0x25f9cc308ceef4f3n, 0x40f19543911a4546n, 0xa2cd389452cfc366n],
-    [-631305n, 0x385597b0d47e76b8n, 0x1b9f67e103bf2329n, 0xc3119848595985f7n],
-    [-1262611n, 0x7bf795d276c12f66n, 0x66a61d62a446659an, 0xa1a4d73bebf093d5n],
-    [-2525222n, 0x3c07d96ab1ed7799n, 0xcb7355c22cc05ac0n, 0x4ffc0ab73b1f6a49n],
-    [-5050445n, 0x8cc4cd8c3edefb9an, 0x6c8ff86a90a97e0cn, 0x166cfddbf98b71bfn],
-    [-10100890n, 0x4d67d81cc88e1228n, 0x1d7cfb06666b79b3n, 0x7b916728aaa4e70dn],
-    [-20201781n, 0xea0c55494e7a552dn, 0xb88cb9484bb86c61n, 0x8d44893c610bb7dfn],
-    [-40403562n, 0xd5fa8c821ec0c24an, 0xa80e46e764e0f8b0n, 0xa7276bfa432fac7en],
-    [-80807124n, 0xb2dae307426f6791n, 0xc970b82f58b12918n, 0x0472592f7f39190en],
-    [-161614248n, 0x7cf51edd8a15f1c9n, 0x656dab3498f8e697n, 0x12daa2a80e53c807n],
-    [-323228496n, 0x3cfe609ab5883c50n, 0xbec8b5d22b198871n, 0xe18477703b4622b4n],
-    [-646456993n, 0x9152447b9d7cda9an, 0x3b4d3f6110d77aadn, 0xfa81bad1c394adb4n]
+    [1 n, 0x1999999999999999 n, 0x9999999999999999 n, 0x999999999999999a n],
+    [0 n, 0x8000000000000000 n, 0x0000000000000000 n, 0x0000000000000000 n],
+    [0 n, 0x4000000000000000 n, 0x0000000000000000 n, 0x0000000000000001 n],
+    [-1 n, 0xa000000000000000 n, 0x0000000000000000 n, 0x0000000000000000 n],
+    [-2 n, 0x6400000000000000 n, 0x0000000000000000 n, 0x0000000000000000 n],
+    [-4 n, 0x2710000000000000 n, 0x0000000000000000 n, 0x0000000000000001 n],
+    [-9 n, 0x3b9aca0000000000 n, 0x0000000000000000 n, 0x0000000000000001 n],
+    [-19 n, 0x8ac7230489e80000 n, 0x0000000000000000 n, 0x0000000000000000 n],
+    [-38 n, 0x4b3b4ca85a86c47a n, 0x098a224000000000 n, 0x0000000000000001 n],
+    [-77 n, 0xdd15fe86affad912 n, 0x49ef0eb713f39ebe n, 0xaa987b6e6fd2a002 n],
+    [-154 n, 0xbeeefb584aff8603 n, 0xaafb550ffacfd8fa n, 0x5ca47e4f88d45371 n],
+    [-308 n, 0x8e679c2f5e44ff8f n, 0x570f09eaa7ea7648 n, 0x5961db50c6d2b888 n],
+    [-616 n, 0x4f371b3399fc2ab0 n, 0x8170041c9feb05aa n, 0xc7c343447c75bcf6 n],
+    [-1233 n, 0xf51e928179013fd3 n, 0xde4bd12cde4d985c n, 0x4a573ca6f94bff14 n],
+    [-2466 n, 0xeab388127bccaff7 n, 0x1667639142b9fbae n, 0x775ec9995e1039fb n],
+    [-4932 n, 0xd72cb2a95c7ef6cc n, 0xe81bf1e825ba7515 n, 0xc2feb521d6cb5dcd n],
+    [-9864 n, 0xb4dc1be6604502dc n, 0xd491079b8eef6535 n, 0x578d3965d24de84d n],
+    [-19728 n, 0x7fc6447bee60ea43 n, 0x2548da5c8b125b27 n, 0x5f42d1142f41d349 n],
+    [-39456 n, 0x3fc65180f88af8fb n, 0x6a6915f383349413 n, 0x063c3708b6ceb291 n],
+    [-78913 n, 0x9ee0197c8dcd55bf n, 0x2b2b9b942c38f4a2 n, 0x0f8ba634e9c706ae n],
+    [-157826 n, 0x629963a25b8b2d79 n, 0xd00b9d2286f70876 n, 0xe97004700c3644fc n],
+    [-315652 n, 0x25f9cc308ceef4f3 n, 0x40f19543911a4546 n, 0xa2cd389452cfc366 n],
+    [-631305 n, 0x385597b0d47e76b8 n, 0x1b9f67e103bf2329 n, 0xc3119848595985f7 n],
+    [-1262611 n, 0x7bf795d276c12f66 n, 0x66a61d62a446659a n, 0xa1a4d73bebf093d5 n],
+    [-2525222 n, 0x3c07d96ab1ed7799 n, 0xcb7355c22cc05ac0 n, 0x4ffc0ab73b1f6a49 n],
+    [-5050445 n, 0x8cc4cd8c3edefb9a n, 0x6c8ff86a90a97e0c n, 0x166cfddbf98b71bf n],
+    [-10100890 n, 0x4d67d81cc88e1228 n, 0x1d7cfb06666b79b3 n, 0x7b916728aaa4e70d n],
+    [-20201781 n, 0xea0c55494e7a552d n, 0xb88cb9484bb86c61 n, 0x8d44893c610bb7df n],
+    [-40403562 n, 0xd5fa8c821ec0c24a n, 0xa80e46e764e0f8b0 n, 0xa7276bfa432fac7e n],
+    [-80807124 n, 0xb2dae307426f6791 n, 0xc970b82f58b12918 n, 0x0472592f7f39190e n],
+    [-161614248 n, 0x7cf51edd8a15f1c9 n, 0x656dab3498f8e697 n, 0x12daa2a80e53c807 n],
+    [-323228496 n, 0x3cfe609ab5883c50 n, 0xbec8b5d22b198871 n, 0xe18477703b4622b4 n],
+    [-646456993 n, 0x9152447b9d7cda9a n, 0x3b4d3f6110d77aad n, 0xfa81bad1c394adb4 n]
 ];
 class Le {
     constructor(e, t, s, a) {
@@ -21056,13 +21100,13 @@ class Le {
         return this.ae - Ve.q
     }
     ue() {
-        return this.ae === 0 && this.u === 0n && this.l === 0n
+        return this.ae === 0 && this.u === 0 n && this.l === 0 n
     }
     ce() {
-        return this.ae === Hn(Le, Nn, "f", fu) && this.u === 0n && this.l === 0n
+        return this.ae === Hn(Le, Nn, "f", fu) && this.u === 0 n && this.l === 0 n
     }
     isNaN() {
-        return this.ae === Hn(Le, Nn, "f", fu) && !(this.u === 0n && this.l === 0n)
+        return this.ae === Hn(Le, Nn, "f", fu) && !(this.u === 0 n && this.l === 0 n)
     }
     compareTo(e) {
         if (this.isNaN()) return e.isNaN() ? 0 : 1;
@@ -21087,13 +21131,13 @@ class Le {
         const t = new DataView(new ArrayBuffer(8));
         t.setFloat64(0, e);
         const s = t.getBigUint64(0);
-        let a = BigInt.asUintN(64, s << 12n),
-            l = 2047 & Number(s >> 52n);
+        let a = BigInt.asUintN(64, s << 12 n),
+            l = 2047 & Number(s >> 52 n);
         if (l === 0) {
             const c = Ve.re(a);
-            a = c < 63 ? a << BigInt(c + 1) : 0n, l = -c
+            a = c < 63 ? a << BigInt(c + 1) : 0 n, l = -c
         }
-        return new Le(e < 0, Hn(Le, Nn, "m", Zc).call(Le, l - 1023), a, 0n)
+        return new Le(e < 0, Hn(Le, Nn, "m", Zc).call(Le, l - 1023), a, 0 n)
     }
     static fromString(e) {
         if (e === "NaN") return Le.NaN;
@@ -21137,7 +21181,7 @@ Nn = Le, dg = function(e) {
     return e + Ve.q
 }, fu = {
     value: Number(Ve.S)
-}, Le.he = new Le(!1, 0, 0n, 0n), Le.Te = new Le(!0, 0, 0n, 0n), Le.NaN = new Le(!1, Hn(Le, Nn, "f", fu), 1n << 63n, 0n), Le.le = new Le(!0, Hn(Le, Nn, "f", fu), 0n, 0n), Le.Ee = new Le(!1, Hn(Le, Nn, "f", fu), 0n, 0n), new Le(!0, Hn(Le, Nn, "m", Zc).call(Le, 63), 0n, 0n), new Le(!1, Hn(Le, Nn, "m", Zc).call(Le, 0), 0n, 0n), new Le(!0, Hn(Le, Nn, "m", Zc).call(Le, 0), 0n, 0n);
+}, Le.he = new Le(!1, 0, 0 n, 0 n), Le.Te = new Le(!0, 0, 0 n, 0 n), Le.NaN = new Le(!1, Hn(Le, Nn, "f", fu), 1 n << 63 n, 0 n), Le.le = new Le(!0, Hn(Le, Nn, "f", fu), 0 n, 0 n), Le.Ee = new Le(!1, Hn(Le, Nn, "f", fu), 0 n, 0 n), new Le(!0, Hn(Le, Nn, "m", Zc).call(Le, 63), 0 n, 0 n), new Le(!1, Hn(Le, Nn, "m", Zc).call(Le, 0), 0 n, 0 n), new Le(!0, Hn(Le, Nn, "m", Zc).call(Le, 0), 0 n, 0 n);
 const BO = -1;
 
 function kd(i) {
@@ -21282,10 +21326,10 @@ function Br(i, e, t) {
                 let m, g;
                 if ("doubleValue" in l && "doubleValue" in c) m = Wt(l.doubleValue), g = Wt(c.doubleValue);
                 else {
-                    if (!d ?.be) return !1;
-                    m = Wt(l.integerValue ?? l.doubleValue), g = Wt(c.integerValue ?? c.doubleValue)
+                    if (!d ? .be) return !1;
+                    m = Wt(l.integerValue ? ? l.doubleValue), g = Wt(c.integerValue ? ? c.doubleValue)
                 }
-                return m === g ? !!d ?.Se || EB(m) === EB(g) : !!(d === void 0 || d.xe) && isNaN(m) && isNaN(g)
+                return m === g ? !!d ? .Se || EB(m) === EB(g) : !!(d === void 0 || d.xe) && isNaN(m) && isNaN(g)
             })(i, e, t);
         case 13:
             return wu(i.arrayValue.values || [], e.arrayValue.values || [], (a, l) => Br(a, l, t));
@@ -21360,9 +21404,9 @@ function bs(i, e) {
             return (function(l, c) {
                 const d = l.fields || {},
                     m = c.fields || {},
-                    g = d[yB] ?.arrayValue,
-                    C = m[yB] ?.arrayValue,
-                    y = rt(g ?.values ?.length || 0, C ?.values ?.length || 0);
+                    g = d[yB] ? .arrayValue,
+                    C = m[yB] ? .arrayValue,
+                    y = rt(g ? .values ? .length || 0, C ? .values ? .length || 0);
                 return y !== 0 ? y : ax(g, C)
             })(i.mapValue, e.mapValue);
         case 15:
@@ -21441,10 +21485,10 @@ function ax(i, e) {
 }
 
 function Mv(i, e) {
-    const t = i.mapValue.fields ?.[qo].mapValue ?.fields ?.[ad],
-        s = e.mapValue.fields ?.[qo].mapValue ?.fields ?.[ad],
-        a = i.mapValue.fields ?.[qo].mapValue ?.fields ?.[od],
-        l = e.mapValue.fields ?.[qo].mapValue ?.fields ?.[od],
+    const t = i.mapValue.fields ? .[qo].mapValue ? .fields ? .[ad],
+        s = e.mapValue.fields ? .[qo].mapValue ? .fields ? .[ad],
+        a = i.mapValue.fields ? .[qo].mapValue ? .fields ? .[od],
+        l = e.mapValue.fields ? .[qo].mapValue ? .fields ? .[od],
         c = DB(t, s);
     return c !== 0 ? c : DB(a, l)
 }
@@ -21454,9 +21498,9 @@ function ox(i) {
         subtype: 0,
         bytes: il(i.bytesValue)
     };
-    const e = i.mapValue ?.fields,
-        t = e ?.[jd],
-        s = t ?.bytesValue;
+    const e = i.mapValue ? .fields,
+        t = e ? .[jd],
+        s = t ? .bytesValue;
     if (!s) throw new Error("Received incorrect value for BsonBinaryData");
     const a = il(s).toUint8Array();
     if (a.length === 0) throw new Error("Received empty bytesValue for BsonBinaryData");
@@ -21476,17 +21520,17 @@ function Lv(i, e) {
 
 function Fv(i, e) {
     const t = i.mapValue.fields,
-        s = t ?.[Va] ?.mapValue ?.fields ?.[rd] ?.stringValue ?? "",
-        a = t ?.[Va] ?.mapValue ?.fields ?.[id] ?.stringValue ?? "",
+        s = t ? .[Va] ? .mapValue ? .fields ? .[rd] ? .stringValue ? ? "",
+        a = t ? .[Va] ? .mapValue ? .fields ? .[id] ? .stringValue ? ? "",
         l = e.mapValue.fields,
-        c = l ?.[Va] ?.mapValue ?.fields ?.[rd] ?.stringValue ?? "",
-        d = l ?.[Va] ?.mapValue ?.fields ?.[id] ?.stringValue ?? "",
+        c = l ? .[Va] ? .mapValue ? .fields ? .[rd] ? .stringValue ? ? "",
+        d = l ? .[Va] ? .mapValue ? .fields ? .[id] ? .stringValue ? ? "",
         m = pB(s, c);
     return m !== 0 ? m : rt(a, d)
 }
 
 function Pv(i, e) {
-    return pB(i.mapValue.fields ?.[_B] ?.stringValue ?? "", e.mapValue.fields ?.[_B] ?.stringValue ?? "")
+    return pB(i.mapValue.fields ? .[_B] ? .stringValue ? ? "", e.mapValue.fields ? .[_B] ? .stringValue ? ? "")
 }
 
 function Su(i) {
@@ -21579,15 +21623,15 @@ function ni(i) {
 }
 
 function hr(i) {
-    if (!i.mapValue ?.fields) return !1;
+    if (!i.mapValue ? .fields) return !1;
     const e = i.mapValue.fields;
     return rl(e) === 1 && e[Ka] && !!e[Ka].stringValue
 }
 
 function Ya(i) {
-    if (!i.mapValue ?.fields) return !1;
+    if (!i.mapValue ? .fields) return !1;
     const e = i.mapValue.fields;
-    return rl(e) === 1 && e[ll] ?.integerValue !== void 0
+    return rl(e) === 1 && e[ll] ? .integerValue !== void 0
 }
 
 function zi(i) {
@@ -21611,23 +21655,23 @@ function mu(i) {
 }
 
 function dO(i) {
-    if (!i.mapValue ?.fields) return Vt.we;
+    if (!i.mapValue ? .fields) return Vt.we;
     const e = i.mapValue.fields,
-        t = e[e0] ?.stringValue;
+        t = e[e0] ? .stringValue;
     if (t && sx[t]) return sx[t];
     if (rl(e) === 1) {
         const s = Object.keys(e);
-        return Iv[s[0]] ?? Vt.we
+        return Iv[s[0]] ? ? Vt.we
     }
     return Vt.we
 }
 
 function pg(i) {
-    return (i ?.mapValue ?.fields || {})[e0] ?.stringValue === t0
+    return (i ? .mapValue ? .fields || {})[e0] ? .stringValue === t0
 }
 
 function Cg(i) {
-    return (i ?.mapValue ?.fields || {})[yB] ?.arrayValue
+    return (i ? .mapValue ? .fields || {})[yB] ? .arrayValue
 }
 
 function rB(i) {
@@ -22151,7 +22195,7 @@ class DO extends mn {
 }
 
 function Yv(i, e) {
-    return (e.arrayValue ?.values || []).map(t => Fe.fromName(t.referenceValue))
+    return (e.arrayValue ? .values || []).map(t => Fe.fromName(t.referenceValue))
 }
 class vO extends mn {
     constructor(e, t) {
@@ -22837,7 +22881,7 @@ class KO {
         })
     }
     gt(e) {
-        return Ho(e) ? e.getPipelineSourceType() === "documents" && e.getPipelineDocuments() ?.length === 1 : Wv(e)
+        return Ho(e) ? e.getPipelineSourceType() === "documents" && e.getPipelineDocuments() ? .length === 1 : Wv(e)
     }
     yt(e) {
         const t = e.targetId,
@@ -23510,7 +23554,7 @@ class ks {
     }
     static fromJSON(e) {
         if (kB(e, ks._jsonSchema)) {
-            const t = e.subtype ?? 0;
+            const t = e.subtype ? ? 0;
             return ks.fromBase64String(e.bytes, t)
         }
     }
@@ -23960,7 +24004,7 @@ class gu extends g4 {
                             if (_e(Yn, `RPC '${e}' ${c} failed with status:`, D, "response text:", g.getResponseText()), D > 0) {
                                 let N = g.getResponseJson();
                                 Array.isArray(N) && (N = N[0]);
-                                const v = N ?.error;
+                                const v = N ? .error;
                                 if (v && v.status && v.message) {
                                     const G = (function(K) {
                                         const te = K.toLowerCase().replace(/_/g, "-");
@@ -24029,7 +24073,7 @@ class gu extends g4 {
                 const G = v.data[0];
                 ke(!!G, 16349);
                 const k = G,
-                    K = k ?.error || k[0] ?.error;
+                    K = k ? .error || k[0] ? .error;
                 if (K) {
                     _e(Yn, `RPC '${e}' stream ${a} received error:`, K);
                     const te = K.status;
@@ -24505,14 +24549,14 @@ class Rx {
         if (e.host === void 0) {
             if (e.ssl !== void 0) throw new ge(Be.INVALID_ARGUMENT, "Can't provide ssl option if host option is not set");
             this.host = Cw, this.ssl = Ix
-        } else this.host = e.host, this.ssl = e.ssl ?? Ix;
+        } else this.host = e.host, this.ssl = e.ssl ? ? Ix;
         if (this.isUsingEmulator = e.emulatorOptions !== void 0, this.credentials = e.credentials, this.ignoreUndefinedProperties = !!e.ignoreUndefinedProperties, this.localCache = e.localCache, e._customHeaders && (this._customHeaders = { ...e._customHeaders
             }), e.cacheSizeBytes === void 0) this.cacheSizeBytes = mw;
         else {
             if (e.cacheSizeBytes !== -1 && e.cacheSizeBytes < pw) throw new ge(Be.INVALID_ARGUMENT, "cacheSizeBytes must be at least 1048576");
             this.cacheSizeBytes = e.cacheSizeBytes
         }
-        if (oO("experimentalForceLongPolling", e.experimentalForceLongPolling, "experimentalAutoDetectLongPolling", e.experimentalAutoDetectLongPolling), this.experimentalForceLongPolling = !!e.experimentalForceLongPolling, this.experimentalForceLongPolling ? this.experimentalAutoDetectLongPolling = !1 : e.experimentalAutoDetectLongPolling === void 0 ? this.experimentalAutoDetectLongPolling = !0 : this.experimentalAutoDetectLongPolling = !!e.experimentalAutoDetectLongPolling, this.experimentalLongPollingOptions = fw(e.experimentalLongPollingOptions ?? {}), (function(s) {
+        if (oO("experimentalForceLongPolling", e.experimentalForceLongPolling, "experimentalAutoDetectLongPolling", e.experimentalAutoDetectLongPolling), this.experimentalForceLongPolling = !!e.experimentalForceLongPolling, this.experimentalForceLongPolling ? this.experimentalAutoDetectLongPolling = !1 : e.experimentalAutoDetectLongPolling === void 0 ? this.experimentalAutoDetectLongPolling = !0 : this.experimentalAutoDetectLongPolling = !!e.experimentalAutoDetectLongPolling, this.experimentalLongPollingOptions = fw(e.experimentalLongPollingOptions ? ? {}), (function(s) {
                 if (s.timeoutSeconds !== void 0) {
                     if (isNaN(s.timeoutSeconds)) throw new ge(Be.INVALID_ARGUMENT, `invalid long polling timeout: ${s.timeoutSeconds} (must not be NaN)`);
                     if (s.timeoutSeconds < 5) throw new ge(Be.INVALID_ARGUMENT, `invalid long polling timeout: ${s.timeoutSeconds} (minimum allowed value is 5)`);
@@ -24614,7 +24658,7 @@ function L4(i, e, t, s = {}) {
         let g, C;
         if (typeof s.mockUserToken == "string") g = s.mockUserToken, C = Xn.MOCK_USER;
         else {
-            g = XS(s.mockUserToken, i._app ?.options.projectId);
+            g = XS(s.mockUserToken, i._app ? .options.projectId);
             const y = s.mockUserToken.sub || s.mockUserToken.user_id;
             if (!y) throw new ge(Be.INVALID_ARGUMENT, "mockUserToken must contain 'sub' or 'user_id' field!");
             C = new Xn(y)
@@ -24776,7 +24820,7 @@ class C0 {
         }, this.databaseId, this.serializer, this.ignoreUndefinedProperties, this.fieldTransforms, this.fieldMask)
     }
     childContextForField(e) {
-        const t = this.path ?.child(e),
+        const t = this.path ? .child(e),
             s = this.contextWith({
                 path: t,
                 arrayElement: !1
@@ -24784,7 +24828,7 @@ class C0 {
         return s.validatePathSegment(e), s
     }
     childContextForFieldPath(e) {
-        const t = this.path ?.child(e),
+        const t = this.path ? .child(e),
             s = this.contextWith({
                 path: t,
                 arrayElement: !1
@@ -25112,7 +25156,7 @@ class Zn {
                         mapValue: {
                             fields: new Zn(l.nestedOptions).getOptionsProto(t, c)
                         }
-                    } : c && (d = Ru(c, t) ?? void 0), d && s.set(cr.fromServerFormat(l.serverName), d)
+                    } : c && (d = Ru(c, t) ? ? void 0), d && s.set(cr.fromServerFormat(l.serverName), d)
                 }
             }
         return s
@@ -25123,7 +25167,7 @@ class Zn {
             const l = new Map(aO(s, (c, d) => [cr.fromServerFormat(d), c !== void 0 ? Ru(c, e) : null]));
             a.setAll(l)
         }
-        return a.value.mapValue.fields ?? {}
+        return a.value.mapValue.fields ? ? {}
     }
 }
 
@@ -25800,7 +25844,7 @@ class sM {
     constructor(e) {
         this._protoValueType = "ProtoValue";
         const t = e.sort;
-        this.partition = (e.partition ?? []).map(Wd), this.sort = t === void 0 ? [] : Array.isArray(t) ? t : [t], this.documents = e.documents, this.range = e.range
+        this.partition = (e.partition ? ? []).map(Wd), this.sort = t === void 0 ? [] : Array.isArray(t) ? t : [t], this.documents = e.documents, this.range = e.range
     }
     _toProto(e) {
         const t = {};
@@ -25863,7 +25907,7 @@ class rM {
     _readUserData(e) {
         e = this._methodName ? e.contextWith({
             methodName: this._methodName
-        }) : e, this.params.forEach(t => t._readUserData(e)), this.window ?._readUserData(e)
+        }) : e, this.params.forEach(t => t._readUserData(e)), this.window ? ._readUserData(e)
     }
 }
 class iM {
@@ -26422,9 +26466,9 @@ class qB {
 
 function qi(i, e) {
     return Cn(i) !== Cn(e) ? "TYPE_MISMATCH" : Rn(i) || Rn(e) ? "NOT_EQ" : js(i) && js(e) ? "EQ" : js(i) || js(e) ? "NULL" : Iu(i) && Iu(e) ? (function(s, a) {
-        if (s.values ?.length !== a.values ?.length) return "NOT_EQ";
+        if (s.values ? .length !== a.values ? .length) return "NOT_EQ";
         let l = !1;
-        for (let c = 0; c < (s.values ?.length ?? 0); c++) {
+        for (let c = 0; c < (s.values ? .length ? ? 0); c++) {
             const d = s.values[c],
                 m = a.values[c];
             switch (qi(d, m)) {
@@ -26548,7 +26592,7 @@ class EM {
             const c = Ge(l).evaluate(e, t);
             switch (c.type) {
                 case "BOOLEAN":
-                    if (!c.value ?.booleanValue) return U.newValue(In);
+                    if (!c.value ? .booleanValue) return U.newValue(In);
                     break;
                 case "NULL":
                     a = !0;
@@ -26570,7 +26614,7 @@ class tm {
         switch (s.type) {
             case "BOOLEAN":
                 return U.newValue({
-                    booleanValue: !s.value ?.booleanValue
+                    booleanValue: !s.value ? .booleanValue
                 });
             case "NULL":
                 return U.Bi();
@@ -26590,7 +26634,7 @@ class yM {
             const c = Ge(l).evaluate(e, t);
             switch (c.type) {
                 case "BOOLEAN":
-                    if (c.value ?.booleanValue) return U.newValue(_s);
+                    if (c.value ? .booleanValue) return U.newValue(_s);
                     break;
                 case "NULL":
                     a = !0;
@@ -26613,7 +26657,7 @@ class D0 {
             const c = Ge(l).evaluate(e, t);
             switch (c.type) {
                 case "BOOLEAN":
-                    s = D0.xor(s, !!c.value ?.booleanValue);
+                    s = D0.xor(s, !!c.value ? .booleanValue);
                     break;
                 case "NULL":
                     a = !0;
@@ -26657,7 +26701,7 @@ class Nw {
                 return U.Mi()
         }
         if (s) return U.Bi();
-        for (const c of l.value ?.arrayValue ?.values ?? []) switch (js(a.value) && js(c) ? "EQ" : qi(a.value, c)) {
+        for (const c of l.value ? .arrayValue ? .values ? ? []) switch (js(a.value) && js(c) ? "EQ" : qi(a.value, c)) {
             case "EQ":
                 return U.newValue(_s);
             case "NOT_EQ":
@@ -26768,7 +26812,7 @@ class AM {
         const s = Ge(this.expr.params[0]).evaluate(e, t);
         switch (s.type) {
             case "BOOLEAN":
-                return s.value ?.booleanValue ? Ge(this.expr.params[1]).evaluate(e, t) : Ge(this.expr.params[2]).evaluate(e, t);
+                return s.value ? .booleanValue ? Ge(this.expr.params[1]).evaluate(e, t) : Ge(this.expr.params[2]).evaluate(e, t);
             case "NULL":
                 return Ge(this.expr.params[2]).evaluate(e, t);
             default:
@@ -26936,7 +26980,7 @@ class VM {
                 return U.Bi();
             case "ARRAY":
                 {
-                    const a = s.value.arrayValue ?.values ?? [];
+                    const a = s.value.arrayValue ? .values ? ? [];
                     return U.newValue({
                         arrayValue: {
                             values: [...a].reverse()
@@ -26984,8 +27028,8 @@ class jM {
                 return U.Mi()
         }
         if (s) return U.Bi();
-        const c = l.value ?.arrayValue ?.values ?? [],
-            d = a.value ?.arrayValue ?.values ?? [];
+        const c = l.value ? .arrayValue ? .values ? ? [],
+            d = a.value ? .arrayValue ? .values ? ? [];
         for (const m of c) {
             let g = !1;
             s = !1;
@@ -27041,8 +27085,8 @@ class HM {
                 return U.Mi()
         }
         if (s) return U.Bi();
-        const c = l.value ?.arrayValue ?.values ?? [],
-            d = a.value ?.arrayValue ?.values ?? [];
+        const c = l.value ? .arrayValue ? .values ? ? [],
+            d = a.value ? .arrayValue ? .values ? ? [];
         for (const m of d)
             for (const g of c) switch (js(m) && js(g) ? "EQ" : qi(m, g)) {
                 case "EQ":
@@ -27101,7 +27145,7 @@ class zM {
                 return U.Bi();
             case "BYTES":
                 {
-                    const a = s.value ?.bytesValue;
+                    const a = s.value ? .bytesValue;
                     if (typeof a == "string") {
                         const l = Yt.fromBase64String(a).toUint8Array();
                         return l.reverse(), U.newValue({
@@ -27114,7 +27158,7 @@ class zM {
                 }
             case "STRING":
                 {
-                    const a = s.value ?.stringValue,
+                    const a = s.value ? .stringValue,
                         l = new Intl.__PRIVATE_Segmenter(void 0, {
                             granularity: "grapheme"
                         }).segment(a),
@@ -27194,7 +27238,7 @@ class YM {
         switch (s.type) {
             case "BYTES":
                 {
-                    const a = s.value ?.bytesValue;
+                    const a = s.value ? .bytesValue;
                     return typeof a == "string" ? U.newValue({
                         integerValue: Yt.fromBase64String(a).toUint8Array().length
                     }) : U.newValue({
@@ -27223,7 +27267,7 @@ class YM {
                             }
                         }
                         return d
-                    })(s.value ?.stringValue);
+                    })(s.value ? .stringValue);
                     return a === void 0 ? U.Mi() : U.newValue({
                         integerValue: a
                     })
@@ -27262,7 +27306,7 @@ class Gu {
             default:
                 return U.Mi()
         }
-        return s ? U.Bi() : this.Gi(a.value ?.stringValue, l.value ?.stringValue)
+        return s ? U.Bi() : this.Gi(a.value ? .stringValue, l.value ? .stringValue)
     }
 }
 class QM extends Gu {
@@ -27364,7 +27408,7 @@ class tL {
         switch (s.type) {
             case "STRING":
                 return U.newValue({
-                    stringValue: s.value ?.stringValue ?.toLowerCase()
+                    stringValue: s.value ? .stringValue ? .toLowerCase()
                 });
             case "NULL":
                 return U.Bi();
@@ -27383,7 +27427,7 @@ class nL {
         switch (s.type) {
             case "STRING":
                 return U.newValue({
-                    stringValue: s.value ?.stringValue ?.toUpperCase()
+                    stringValue: s.value ? .stringValue ? .toUpperCase()
                 });
             case "NULL":
                 return U.Bi();
@@ -27402,7 +27446,7 @@ class sL {
         switch (s.type) {
             case "STRING":
                 return U.newValue({
-                    stringValue: s.value ?.stringValue ?.trim()
+                    stringValue: s.value ? .stringValue ? .trim()
                 });
             case "NULL":
                 return U.Bi();
@@ -27451,7 +27495,7 @@ class iL {
         }
         const a = Ge(this.expr.params[1]).evaluate(e, t);
         if (a.type !== "STRING") return U.Mi();
-        const l = s.value ?.mapValue ?.fields ?.[a.value ?.stringValue];
+        const l = s.value ? .mapValue ? .fields ? .[a.value ? .stringValue];
         return l === void 0 ? U.Ni() : U.newValue(l)
     }
 }
@@ -27485,7 +27529,7 @@ class v0 {
         if (s) return U.Bi();
         const c = Cg(a.value),
             d = Cg(l.value);
-        if (c === void 0 || d === void 0 || c.values ?.length !== d.values ?.length) return U.Mi();
+        if (c === void 0 || d === void 0 || c.values ? .length !== d.values ? .length) return U.Mi();
         const m = this.ji(c, d);
         return m === void 0 || isNaN(m) ? U.Mi() : U.newValue({
             doubleValue: m
@@ -27494,8 +27538,8 @@ class v0 {
 }
 class aL extends v0 {
     ji(e, t) {
-        const s = e ?.values ?? [],
-            a = t ?.values ?? [];
+        const s = e ? .values ? ? [],
+            a = t ? .values ? ? [];
         if (s.length === 0) return;
         let l = 0,
             c = 0,
@@ -27512,8 +27556,8 @@ class aL extends v0 {
 }
 class oL extends v0 {
     ji(e, t) {
-        const s = e ?.values ?? [],
-            a = t ?.values ?? [];
+        const s = e ? .values ? ? [],
+            a = t ? .values ? ? [];
         if (s.length === 0) return 0;
         let l = 0;
         for (let c = 0; c < s.length; c++) {
@@ -27525,8 +27569,8 @@ class oL extends v0 {
 }
 class lL extends v0 {
     ji(e, t) {
-        const s = e ?.values ?? [],
-            a = t ?.values ?? [];
+        const s = e ? .values ? ? [],
+            a = t ? .values ? ? [];
         if (s.length === 0) return 0;
         let l = 0;
         for (let c = 0; c < s.length; c++) {
@@ -27550,7 +27594,7 @@ class uL {
                 {
                     const a = Cg(s.value);
                     return U.newValue({
-                        integerValue: a ?.values ?.length ?? 0
+                        integerValue: a ? .values ? .length ? ? 0
                     })
                 }
             case "NULL":
@@ -28091,7 +28135,7 @@ function Vw(i, e) {
     let t = e;
     for (const s of i.stages) t = RL({
         serializer: i.serializer,
-        serverTimestampBehavior: i.listenOptions ?.serverTimestampBehavior
+        serverTimestampBehavior: i.listenOptions ? .serverTimestampBehavior
     }, s, t);
     return t
 }
@@ -28138,7 +28182,7 @@ function RL(i, e, t) {
                 } of d) {
                 const D = cB(C.evaluate(a, m)),
                     N = cB(C.evaluate(a, g)),
-                    v = bs(D ?? Nu, N ?? Nu);
+                    v = bs(D ? ? Nu, N ? ? Nu);
                 if (v !== 0) return y === "ascending" ? v : -v
             }
             return 0
@@ -28249,7 +28293,7 @@ class LL {
         return t.forEach((m, g) => {
             const C = s.get(g.key);
             a.has(g.key) && (C === void 0 || C.mutation instanceof Gd) ? l = l.insert(g.key, g) : C !== void 0 ? (c.set(g.key, C.mutation.getFieldMask()), iB(C.mutation, g, C.mutation.getFieldMask(), Ot.now())) : c.set(g.key, Pa.empty())
-        }), this.recalculateAndSaveOverlays(e, l).next(m => (m.forEach((g, C) => c.set(g, C)), t.forEach((g, C) => d.set(g, new ML(C, c.get(g) ?? null))), d))
+        }), this.recalculateAndSaveOverlays(e, l).next(m => (m.forEach((g, C) => c.set(g, C)), t.forEach((g, C) => d.set(g, new ML(C, c.get(g) ? ? null))), d))
     }
     recalculateAndSaveOverlays(e, t) {
         const s = lB();
@@ -29602,7 +29646,8 @@ class Qo {
         return this.forEach(t => {
             e.push(t.toString())
         }), e.length === 0 ? "DocumentSet ()" : `DocumentSet (
-  ` + e.join("  \n") + `
+  ` + e.join(`  
+`) + `
 )`
     }
     copy(e, t) {
@@ -29885,7 +29930,7 @@ class h3 {
         }
     }
     gl(e) {
-        return En(e) ? YC(e) ?.limit : e.limit || void 0
+        return En(e) ? YC(e) ? .limit : e.limit || void 0
     }
     yl(e) {
         if (En(e)) {
@@ -29896,7 +29941,7 @@ class h3 {
     }
     ml(e, t) {
         if (En(e)) {
-            const s = YC(e) ?.limit;
+            const s = YC(e) ? .limit;
             return [t.size === s ? t.last() : null, null]
         }
         return [e.limitType === "F" && t.size === this.gl(this.query) ? t.last() : null, e.limitType === "L" && t.size === this.gl(this.query) ? t.first() : null]
@@ -29925,7 +29970,7 @@ class h3 {
                 }
             };
             return G(N) - G(v)
-        })(C.type, y.type) || this.Rl(C.doc, y.doc)), this.wl(s), a = a ?? !1;
+        })(C.type, y.type) || this.Rl(C.doc, y.doc)), this.wl(s), a = a ? ? !1;
         const d = t && !a ? this.bl() : [],
             m = this.Il.size === 0 && this.current && !a ? 1 : 0,
             g = m !== this.Pl;
@@ -30132,7 +30177,7 @@ async function tT(i, e, t) {
     s.Ol.isEmpty() || (s.Ol.forEach((d, m) => {
         c.push(s.Kl(m, e, t).then(g => {
             if ((g || t) && s.isPrimaryClient) {
-                const C = g ? !g.fromCache : t ?.targetChanges.get(m.targetId) ?.current;
+                const C = g ? !g.fromCache : t ? .targetChanges.get(m.targetId) ? .current;
                 s.sharedClientState.updateQueryState(m.targetId, C ? "current" : "not-current")
             }
             if (g) {
@@ -30182,7 +30227,7 @@ function D3(i, e) {
         let a = ft();
         const l = t.Ml.get(e);
         if (!l) return a;
-        for (const c of l ?? []) {
+        for (const c of l ? ? []) {
             const d = t.Ol.get(c);
             a = a.unionWith(d.view.Vl)
         }
@@ -30217,7 +30262,7 @@ class Ed {
         return new o3
     }
     async terminate() {
-        this.gcScheduler ?.stop(), this.indexBackfillerScheduler ?.stop(), this.sharedClientState.shutdown(), await this.persistence.shutdown()
+        this.gcScheduler ? .stop(), this.indexBackfillerScheduler ? .stop(), this.sharedClientState.shutdown(), await this.persistence.shutdown()
     }
 }
 Ed.provider = {
@@ -30268,7 +30313,7 @@ class Og {
         await (async function(t) {
             const s = Ct(t);
             _e(Ji, "RemoteStore shutting down."), s.vu.add(5), await JB(s), s.Cu.shutdown(), s.Fu.set("Unknown")
-        })(this.remoteStore), this.datastore ?.terminate(), this.eventManager ?.terminate()
+        })(this.remoteStore), this.datastore ? .terminate(), this.eventManager ? .terminate()
     }
 }
 Og.provider = {
@@ -30399,7 +30444,7 @@ let sT = class {
             }
         }
         _fieldsProto() {
-            return this._document ?.data.clone().value.mapValue.fields ?? void 0
+            return this._document ? .data.clone().value.mapValue.fields ? ? void 0
         }
         get(e) {
             if (this._document) {
@@ -30470,16 +30515,16 @@ class R3 {
         }), s
     }
     convertVectorValue(e) {
-        const t = e.fields ?.[yB].arrayValue ?.values ?.map(s => Wt(s.doubleValue));
+        const t = e.fields ? .[yB].arrayValue ? .values ? .map(s => Wt(s.doubleValue));
         return new ys(t)
     }
     convertToBsonObjectId(e) {
-        const t = e.fields ?.[_B] ?.stringValue ?? "";
+        const t = e.fields ? .[_B] ? .stringValue ? ? "";
         return new B0(t)
     }
     convertToBytesWithSubtype(e) {
-        const t = e.fields ?.[jd],
-            s = t ?.bytesValue;
+        const t = e.fields ? .[jd],
+            s = t ? .bytesValue;
         if (!s) throw new Error("Received incorrect bytesValue for Bytes with subtype");
         const a = il(s).toUint8Array();
         if (a.length === 0) throw new Error("Received empty bytesValue for Bytes with subtype");
@@ -30488,22 +30533,22 @@ class R3 {
         return new ks(Yt.fromUint8Array(c), l)
     }
     convertToBsonTimestamp(e) {
-        const t = e.fields ?.[qo],
-            s = Number(t ?.mapValue ?.fields ?.[ad] ?.integerValue),
-            a = Number(t ?.mapValue ?.fields ?.[od] ?.integerValue);
+        const t = e.fields ? .[qo],
+            s = Number(t ? .mapValue ? .fields ? .[ad] ? .integerValue),
+            a = Number(t ? .mapValue ? .fields ? .[od] ? .integerValue);
         return new h0(s, a)
     }
     convertToRegexValue(e) {
-        const t = e.fields ?.[Va] ?.mapValue ?.fields ?.[rd] ?.stringValue ?? "",
-            s = e.fields ?.[Va] ?.mapValue ?.fields ?.[id] ?.stringValue ?? "";
+        const t = e.fields ? .[Va] ? .mapValue ? .fields ? .[rd] ? .stringValue ? ? "",
+            s = e.fields ? .[Va] ? .mapValue ? .fields ? .[id] ? .stringValue ? ? "";
         return new p0(t, s)
     }
     convertToInt32Value(e) {
-        const t = Number(e.fields ?.[ll] ?.integerValue);
+        const t = Number(e.fields ? .[ll] ? .integerValue);
         return new m0(t)
     }
     convertToDecimal128Value(e) {
-        const t = e.fields ?.[Ka] ?.stringValue ?? "";
+        const t = e.fields ? .[Ka] ? .stringValue ? ? "";
         return new f0(t)
     }
     convertGeoPoint(e) {
@@ -30632,7 +30677,7 @@ function Yx(i) {
 }
 class yd extends Qd {
     constructor(e, t, s, a) {
-        super(e, t, s, a), this.type = "firestore", this._queue = new Kx, this._persistenceKey = a ?.name || "[DEFAULT]"
+        super(e, t, s, a), this.type = "firestore", this._queue = new Kx, this._persistenceKey = a ? .name || "[DEFAULT]"
     }
     async _terminate() {
         if (this._firestoreClient) {
@@ -30681,14 +30726,14 @@ function rT(i) {
 
 function L3(i) {
     const e = i._freezeSettings(),
-        t = T4(i._databaseId, i._app ?.options.appId || "", i._persistenceKey, i._app ?.options.apiKey, e);
-    i._componentsProvider || e.localCache ?._offlineComponentProvider && e.localCache ?._onlineComponentProvider && (i._componentsProvider = {
+        t = T4(i._databaseId, i._app ? .options.appId || "", i._persistenceKey, i._app ? .options.apiKey, e);
+    i._componentsProvider || e.localCache ? ._offlineComponentProvider && e.localCache ? ._onlineComponentProvider && (i._componentsProvider = {
         _offline: e.localCache._offlineComponentProvider,
         _online: e.localCache._onlineComponentProvider
     }), i._firestoreClient = new w3(i._authCredentials, i._appCheckCredentials, i._queue, t, i._componentsProvider && (function(a) {
-        const l = a ?._online.build();
+        const l = a ? ._online.build();
         return {
-            _offline: a ?._offline.build(l),
+            _offline: a ? ._offline.build(l),
             _online: l
         }
     })(i._componentsProvider))
@@ -31009,7 +31054,7 @@ function H3(i, ...e) {
     };
     if (Wx(e[s])) {
         const g = e[s];
-        e[s] = g.next ?.bind(g), e[s + 1] = g.error ?.bind(g), e[s + 2] = g.complete ?.bind(g)
+        e[s] = g.next ? .bind(g), e[s + 1] = g.error ? .bind(g), e[s + 2] = g.complete ? .bind(g)
     }
     let l, c, d;
     if (i instanceof rn) c = du(i.firestore, yd), d = zd(i._key.path), l = {
@@ -31251,7 +31296,7 @@ function al(i, e) {
 }
 
 function Lg() {
-    return typeof self < "u" && self.location ?.href || ""
+    return typeof self < "u" && self.location ? .href || ""
 }
 
 function Y3() {
@@ -31259,7 +31304,7 @@ function Y3() {
 }
 
 function nD() {
-    return typeof self < "u" && self.location ?.protocol || null
+    return typeof self < "u" && self.location ? .protocol || null
 }
 
 function Q3() {
@@ -31477,7 +31522,7 @@ async function r5(i, e = !1) {
         a = Y0(s);
     Je(a && a.exp && a.auth_time && a.iat, t.auth, "internal-error");
     const l = typeof a.firebase == "object" ? a.firebase : void 0,
-        c = l ?.sign_in_provider;
+        c = l ? .sign_in_provider;
     return {
         claims: a,
         token: s,
@@ -31485,7 +31530,7 @@ async function r5(i, e = !1) {
         issuedAtTime: hB(WC(a.iat)),
         expirationTime: hB(WC(a.exp)),
         signInProvider: c || null,
-        signInSecondFactor: l ?.sign_in_second_factor || null
+        signInSecondFactor: l ? .sign_in_second_factor || null
     }
 }
 
@@ -31500,7 +31545,7 @@ function Y0(i) {
         const a = KD(t);
         return a ? JSON.parse(a) : (Xf("Failed to decode base64 JWT payload"), null)
     } catch (a) {
-        return Xf("Caught error parsing JWT payload as JSON", a ?.toString()), null
+        return Xf("Caught error parsing JWT payload as JSON", a ? .toString()), null
     }
 }
 
@@ -31536,7 +31581,7 @@ class i5 {
             return this.errorBackoff = Math.min(this.errorBackoff * 2, 96e4), t
         } else {
             this.errorBackoff = 3e4;
-            const s = (this.user.stsTokenManager.expirationTime ?? 0) - Date.now() - 3e5;
+            const s = (this.user.stsTokenManager.expirationTime ? ? 0) - Date.now() - 3e5;
             return Math.max(0, s)
         }
     }
@@ -31550,7 +31595,7 @@ class i5 {
     }
     isRetryableError(e) {
         if (Q0(e)) return !1;
-        const t = e ?.code;
+        const t = e ? .code;
         if (t === "auth/network-request-failed" || t === "auth/too-many-requests" || t === "auth/quota-exceeded" || t === "auth/try-again-later") return !0;
         const s = e5(e);
         return s !== void 0 && (s === 429 || s >= 500 && s < 600)
@@ -31591,13 +31636,13 @@ async function vd(i) {
         s = await OB(i, Dd(e, {
             idToken: t
         }));
-    Je(s ?.users.length, e, "internal-error");
+    Je(s ? .users.length, e, "internal-error");
     const a = s.users[0];
     i._notifyReloadListener(a);
-    const l = a.providerUserInfo ?.length ? ET(a.providerUserInfo) : [],
+    const l = a.providerUserInfo ? .length ? ET(a.providerUserInfo) : [],
         c = o5(i.providerData, l),
         d = i.isAnonymous,
-        m = !(i.email && a.passwordHash) && !c ?.length,
+        m = !(i.email && a.passwordHash) && !c ? .length,
         g = d ? m : !1,
         C = {
             uid: a.localId,
@@ -31820,14 +31865,14 @@ class ur {
         return this.stsTokenManager.refreshToken || ""
     }
     static _fromJSON(e, t) {
-        const s = t.displayName ?? void 0,
-            a = t.email ?? void 0,
-            l = t.phoneNumber ?? void 0,
-            c = t.photoURL ?? void 0,
-            d = t.tenantId ?? void 0,
-            m = t._redirectEventId ?? void 0,
-            g = t.createdAt ?? void 0,
-            C = t.lastLoginAt ?? void 0,
+        const s = t.displayName ? ? void 0,
+            a = t.email ? ? void 0,
+            l = t.phoneNumber ? ? void 0,
+            c = t.photoURL ? ? void 0,
+            d = t.tenantId ? ? void 0,
+            m = t._redirectEventId ? ? void 0,
+            g = t.createdAt ? ? void 0,
+            C = t.lastLoginAt ? ? void 0,
             {
                 uid: y,
                 emailVerified: D,
@@ -31870,7 +31915,7 @@ class ur {
         const a = t.users[0];
         Je(a.localId !== void 0, "internal-error");
         const l = a.providerUserInfo !== void 0 ? ET(a.providerUserInfo) : [],
-            c = !(a.email && a.passwordHash) && !l ?.length,
+            c = !(a.email && a.passwordHash) && !l ? .length,
             d = new _u;
         d.updateFromIdToken(s);
         const m = new ur({
@@ -31889,7 +31934,7 @@ class ur {
                 tenantId: a.tenantId || null,
                 providerData: l,
                 metadata: new Fg(a.createdAt, a.lastLoginAt),
-                isAnonymous: !(a.email && a.passwordHash) && !l ?.length
+                isAnonymous: !(a.email && a.passwordHash) && !l ? .length
             };
         return Object.assign(m, g), m
     }
@@ -31959,7 +32004,7 @@ class $o {
         if (t.persisted) return {
             persisted: !0
         };
-        const s = t.existingValue ?? null;
+        const s = t.existingValue ? ? null;
         if (!s || typeof s != "object") return {
             persisted: !1,
             storedUser: null
@@ -32078,7 +32123,7 @@ function aD(i) {
     if (vT(e)) return "Android"; {
         const t = /([a-zA-Z\d\.]+)\/[a-zA-Z\d\.]*$/,
             s = i.match(t);
-        if (s ?.length === 2) return s[1]
+        if (s ? .length === 2) return s[1]
     }
     return "Other"
 }
@@ -32117,7 +32162,7 @@ function X0(i = $n()) {
 }
 
 function c5(i = $n()) {
-    return X0(i) && !!window.navigator ?.standalone
+    return X0(i) && !!window.navigator ? .standalone
 }
 
 function B5() {
@@ -32173,7 +32218,7 @@ class h5 {
                 a()
             } catch {}
             throw this.auth._errorFactory.create("login-blocked", {
-                originalMessage: s ?.message
+                originalMessage: s ? .message
             })
         }
     }
@@ -32185,14 +32230,14 @@ const d5 = 6;
 class m5 {
     constructor(e) {
         const t = e.customStrengthOptions;
-        this.customStrengthOptions = {}, this.customStrengthOptions.minPasswordLength = t.minPasswordLength ?? d5, t.maxPasswordLength && (this.customStrengthOptions.maxPasswordLength = t.maxPasswordLength), t.containsLowercaseCharacter !== void 0 && (this.customStrengthOptions.containsLowercaseLetter = t.containsLowercaseCharacter), t.containsUppercaseCharacter !== void 0 && (this.customStrengthOptions.containsUppercaseLetter = t.containsUppercaseCharacter), t.containsNumericCharacter !== void 0 && (this.customStrengthOptions.containsNumericCharacter = t.containsNumericCharacter), t.containsNonAlphanumericCharacter !== void 0 && (this.customStrengthOptions.containsNonAlphanumericCharacter = t.containsNonAlphanumericCharacter), this.enforcementState = e.enforcementState, this.enforcementState === "ENFORCEMENT_STATE_UNSPECIFIED" && (this.enforcementState = "OFF"), this.allowedNonAlphanumericCharacters = e.allowedNonAlphanumericCharacters ?.join("") ?? "", this.forceUpgradeOnSignin = e.forceUpgradeOnSignin ?? !1, this.schemaVersion = e.schemaVersion
+        this.customStrengthOptions = {}, this.customStrengthOptions.minPasswordLength = t.minPasswordLength ? ? d5, t.maxPasswordLength && (this.customStrengthOptions.maxPasswordLength = t.maxPasswordLength), t.containsLowercaseCharacter !== void 0 && (this.customStrengthOptions.containsLowercaseLetter = t.containsLowercaseCharacter), t.containsUppercaseCharacter !== void 0 && (this.customStrengthOptions.containsUppercaseLetter = t.containsUppercaseCharacter), t.containsNumericCharacter !== void 0 && (this.customStrengthOptions.containsNumericCharacter = t.containsNumericCharacter), t.containsNonAlphanumericCharacter !== void 0 && (this.customStrengthOptions.containsNonAlphanumericCharacter = t.containsNonAlphanumericCharacter), this.enforcementState = e.enforcementState, this.enforcementState === "ENFORCEMENT_STATE_UNSPECIFIED" && (this.enforcementState = "OFF"), this.allowedNonAlphanumericCharacters = e.allowedNonAlphanumericCharacters ? .join("") ? ? "", this.forceUpgradeOnSignin = e.forceUpgradeOnSignin ? ? !1, this.schemaVersion = e.schemaVersion
     }
     validatePassword(e) {
         const t = {
             isValid: !0,
             passwordPolicy: this
         };
-        return this.validatePasswordLengthOptions(e, t), this.validatePasswordCharacterOptions(e, t), t.isValid && (t.isValid = t.meetsMinPasswordLength ?? !0), t.isValid && (t.isValid = t.meetsMaxPasswordLength ?? !0), t.isValid && (t.isValid = t.containsLowercaseLetter ?? !0), t.isValid && (t.isValid = t.containsUppercaseLetter ?? !0), t.isValid && (t.isValid = t.containsNumericCharacter ?? !0), t.isValid && (t.isValid = t.containsNonAlphanumericCharacter ?? !0), t
+        return this.validatePasswordLengthOptions(e, t), this.validatePasswordCharacterOptions(e, t), t.isValid && (t.isValid = t.meetsMinPasswordLength ? ? !0), t.isValid && (t.isValid = t.meetsMaxPasswordLength ? ? !0), t.isValid && (t.isValid = t.containsLowercaseLetter ? ? !0), t.isValid && (t.isValid = t.containsUppercaseLetter ? ? !0), t.isValid && (t.isValid = t.containsNumericCharacter ? ? !0), t.isValid && (t.isValid = t.containsNonAlphanumericCharacter ? ? !0), t
     }
     validatePasswordLengthOptions(e, t) {
         const s = this.customStrengthOptions.minPasswordLength,
@@ -32222,10 +32267,10 @@ class p5 {
                 } catch (s) {
                     BB(`Failed to initialize persistence: ${s}`), this.persistenceManager = await $o.create(this, [])
                 } finally {
-                    this._resolvePersistenceManagerAvailable ?.()
+                    this._resolvePersistenceManagerAvailable ? .()
                 }
                 if (!this._deleted) {
-                    if (this._popupRedirectResolver ?._shouldInitProactively) try {
+                    if (this._popupRedirectResolver ? ._shouldInitProactively) try {
                         await this._popupRedirectResolver._initialize(this)
                     } catch {}
                     try {
@@ -32233,7 +32278,7 @@ class p5 {
                     } catch (s) {
                         BB(`Failed to initialize current user: ${s}`)
                     }
-                    this.lastNotifiedUid = this.currentUser ?.uid || null, !this._deleted && (this._isInitialized = !0)
+                    this.lastNotifiedUid = this.currentUser ? .uid || null, !this._deleted && (this._isInitialized = !0)
                 }
             }
         }), this._initializationPromise
@@ -32276,16 +32321,16 @@ class p5 {
                 setTimeout(() => this.initializeCurrentUserFromIdToken(c).then(d, d))
             }) : this.directlySetCurrentUser(null)
         }
-        const t = this.assertedPersistence._consumeInitialUser() ?? await this.assertedPersistence.getCurrentUser(),
+        const t = this.assertedPersistence._consumeInitialUser() ? ? await this.assertedPersistence.getCurrentUser(),
             s = t ? JSON.stringify(t.toJSON()) : null;
         let a = t,
             l = !1;
         if (e && this.config.authDomain) {
             await this.getOrInitRedirectPersistenceManager();
-            const c = this.redirectUser ?._redirectEventId,
-                d = a ?._redirectEventId,
+            const c = this.redirectUser ? ._redirectEventId,
+                d = a ? ._redirectEventId,
                 m = await this.tryRedirectSignIn(e);
-            (!c || c === d) && m ?.user && (a = m.user, l = !0)
+            (!c || c === d) && m ? .user && (a = m.user, l = !0)
         }
         if (!a) return this.directlySetCurrentUser(null);
         if (!a._redirectEventId) {
@@ -32402,7 +32447,7 @@ class p5 {
             apiKey: this.config.apiKey,
             authDomain: this.config.authDomain,
             appName: this.name,
-            currentUser: this._currentUser ?.toJSON()
+            currentUser: this._currentUser ? .toJSON()
         }
     }
     async _setRedirectUser(e, t) {
@@ -32417,7 +32462,7 @@ class p5 {
         return this.redirectPersistenceManager
     }
     async _redirectUserForId(e) {
-        return this._isInitialized && await this.queue(async () => {}), this._currentUser ?._redirectEventId === e ? this._currentUser : this.redirectUser ?._redirectEventId === e ? this.redirectUser : null
+        return this._isInitialized && await this.queue(async () => {}), this._currentUser ? ._redirectEventId === e ? this._currentUser : this.redirectUser ? ._redirectEventId === e ? this.redirectUser : null
     }
     async directlyPersistUserIfSameUid(e) {
         if (e !== this.currentUser || this._deleted || !this.persistenceManager) return;
@@ -32425,14 +32470,14 @@ class p5 {
         try {
             t = await this.persistenceManager.setCurrentUserIfSameUid(e)
         } catch (s) {
-            const a = s ?.message || String(s),
+            const a = s ? .message || String(s),
                 l = xd(this, "internal-error", `An internal AuthError has occurred: ${a}`);
             throw l.customData = {
                 originalError: s
             }, l
         }
         if (!(this._deleted || e !== this.currentUser) && !t.persisted) {
-            const s = t.storedUser ?? null;
+            const s = t.storedUser ? ? null;
             s && Je(this.tenantId === s.tenantId, this, "tenant-id-mismatch"), await this.directlySetCurrentUser(s, !1, !0), this.notifyAuthListeners()
         }
     }
@@ -32457,7 +32502,7 @@ class p5 {
     notifyAuthListeners() {
         if (!this._isInitialized || this._deleted) return;
         this.idTokenSubscription.next(this.currentUser);
-        const e = this.currentUser ?.uid ?? null;
+        const e = this.currentUser ? .uid ? ? null;
         this.lastNotifiedUid !== e && (this.lastNotifiedUid = e, this.authStateSubscription.next(this.currentUser))
     }
     registerStateListener(e, t, s, a) {
@@ -32491,7 +32536,7 @@ class p5 {
         if ((!t || s) && a(), this.persistenceManager && !s) try {
             e ? await this.persistenceManager.setCurrentUser(e) : await this.persistenceManager.removeCurrentUser()
         } catch (l) {
-            const c = l ?.message || String(l),
+            const c = l ? .message || String(l),
                 d = xd(this, "internal-error", `An internal AuthError has occurred: ${c}`);
             throw d.customData = {
                 originalError: l
@@ -32524,7 +32569,7 @@ class p5 {
         this.app.options.appId && (e["X-Firebase-gmpid"] = this.app.options.appId);
         const t = await this.heartbeatServiceProvider.getImmediate({
             optional: !0
-        }) ?.getHeartbeatsHeader();
+        }) ? .getHeartbeatsHeader();
         t && (e["X-Firebase-Client"] = t);
         const s = await this._getAppCheckToken();
         return s && (e["X-Firebase-AppCheck"] = s), e
@@ -32533,8 +32578,8 @@ class p5 {
         if (ei(this.app) && this.app.settings.appCheckToken) return this.app.settings.appCheckToken;
         const e = await this.appCheckServiceProvider.getImmediate({
             optional: !0
-        }) ?.getToken();
-        return e ?.error && BB(`Error while retrieving App Check token: ${e.error}`), e ?.token
+        }) ? .getToken();
+        return e ? .error && BB(`Error while retrieving App Check token: ${e.error}`), e ? .token
     }
 }
 
@@ -32579,7 +32624,7 @@ function _5(i, e) {
     if (t.isInitialized()) {
         const a = t.getImmediate(),
             l = t.getOptions();
-        if (qa(l, e ?? {})) return a;
+        if (qa(l, e ? ? {})) return a;
         no(a, "already-initialized")
     }
     return t.initialize({
@@ -32588,9 +32633,9 @@ function _5(i, e) {
 }
 
 function b5(i, e) {
-    const t = e ?.persistence || [],
+    const t = e ? .persistence || [],
         s = (Array.isArray(t) ? t : [t]).map(Hi);
-    e ?.errorMap && i._updateErrorMap(e.errorMap), i._initializeWithPersistence(s, e ?.popupRedirectResolver)
+    e ? .errorMap && i._updateErrorMap(e.errorMap), i._initializeWithPersistence(s, e ? .popupRedirectResolver)
 }
 
 function x5(i, e, t) {
@@ -32930,7 +32975,7 @@ class wd extends ui {
     constructor(e, t, s, a) {
         super(t.code, t.message), this.operationType = s, this.user = a, Object.setPrototypeOf(this, wd.prototype), this.customData = {
             appName: e.name,
-            tenantId: e.tenantId ?? void 0,
+            tenantId: e.tenantId ? ? void 0,
             _serverResponse: t.customData._serverResponse,
             operationType: s
         }
@@ -32965,7 +33010,7 @@ async function A5(i, e, t = !1) {
         } = c;
         return Je(i.uid === d, s, "user-mismatch"), Mu._forOperation(i, a, l)
     } catch (l) {
-        throw l ?.code === "auth/user-not-found" && no(s, "user-mismatch"), l
+        throw l ? .code === "auth/user-not-found" && no(s, "user-mismatch"), l
     }
 }
 async function N5(i, e, t = !1) {
@@ -33129,7 +33174,7 @@ class am {
                 data: l
             } = t.data,
             c = this.handlersMap[a];
-        if (!c ?.size) return;
+        if (!c ? .size) return;
         t.ports[0].postMessage({
             status: "ack",
             eventId: s,
@@ -33216,7 +33261,7 @@ function VT() {
     return typeof ai().WorkerGlobalScope < "u" && typeof ai().importScripts == "function"
 }
 async function V5() {
-    if (!navigator ?.serviceWorker) return null;
+    if (!navigator ? .serviceWorker) return null;
     try {
         return (await navigator.serviceWorker.ready).active
     } catch {
@@ -33225,7 +33270,7 @@ async function V5() {
 }
 
 function k5() {
-    return navigator ?.serviceWorker ?.controller || null
+    return navigator ? .serviceWorker ? .controller || null
 }
 
 function j5() {
@@ -33252,7 +33297,7 @@ class WB {
                 if (!a) {
                     a = !0;
                     try {
-                        this.request.transaction ?.abort()
+                        this.request.transaction ? .abort()
                     } catch {}
                     s(new Error(xu))
                 }
@@ -33373,12 +33418,12 @@ function $C(i, e, t, s = XB) {
         try {
             a.addEventListener("complete", () => {
                 g && D(C)
-            }), a.addEventListener("error", () => N(a.error ?? new Error("IndexedDB transaction error"))), a.addEventListener("abort", () => N(Y5(a)));
+            }), a.addEventListener("error", () => N(a.error ? ? new Error("IndexedDB transaction error"))), a.addEventListener("abort", () => N(Y5(a)));
             const v = l.get(e);
             v.addEventListener("error", () => N(v.error)), v.addEventListener("success", () => {
                 if (!m) try {
                     const G = v.result,
-                        k = G ?.value ?? null,
+                        k = G ? .value ? ? null,
                         {
                             request: K,
                             changed: te
@@ -33471,7 +33516,7 @@ class HT {
         if (this.activeServiceWorker = await V5(), !this.activeServiceWorker) return;
         this.sender = new F5(this.activeServiceWorker);
         const e = await this.sender._send("ping", {}, 800);
-        e && e[0] ?.fulfilled && e[0] ?.value.includes("keyChanged") && (this.serviceWorkerReceiverAvailable = !0)
+        e && e[0] ? .fulfilled && e[0] ? .value.includes("keyChanged") && (this.serviceWorkerReceiverAvailable = !0)
     }
     async notifyServiceWorker(e) {
         if (!(!this.sender || !this.activeServiceWorker || k5() !== this.activeServiceWorker)) try {
@@ -33527,7 +33572,7 @@ class HT {
     async _setIf(e, t, s) {
         const a = await this._withPendingWrite(async () => {
             const l = await this._withRetries(c => $C(c, e, (d, m) => {
-                const g = m ?.value ?? null;
+                const g = m ? .value ? ? null;
                 return s(g) ? {
                     changed: hD(m, t),
                     request: d.put({
@@ -33613,7 +33658,7 @@ class HT {
         try {
             const e = new BroadcastChannel(cD);
             return e.onmessage = t => {
-                const s = t.data ?.key;
+                const s = t.data ? .key;
                 typeof s == "string" && !Object.prototype.hasOwnProperty.call(this.listeners, s) || this.schedulePoll()
             }, this.broadcastChannel = e, !0
         } catch {
@@ -33829,7 +33874,7 @@ class Go extends UT {
         return this.stopPolling(), super.onAuthEvent(e)
     }
     get eventId() {
-        return this.authWindow ?.associatedEvent || null
+        return this.authWindow ? .associatedEvent || null
     }
     cancel() {
         this.reject(Tr(this.auth, "cancelled-popup-request"))
@@ -33843,7 +33888,7 @@ class Go extends UT {
     pollUserCancellation() {
         const e = () => {
             if (!this.pollStopped) {
-                if (this.authWindow ?.window ?.closed) {
+                if (this.authWindow ? .window ? .closed) {
                     this.pollId = window.setTimeout(() => {
                         this.pollId = null, !this.pollStopped && this.reject(Tr(this.auth, "popup-closed-by-user"))
                     }, 2e3);
@@ -33936,7 +33981,7 @@ class uF {
     }
     sendToConsumer(e, t) {
         if (e.error && !GT(e)) {
-            const s = e.error.code ?.split("auth/")[1] || "internal-error";
+            const s = e.error.code ? .split("auth/")[1] || "internal-error";
             t.onError(Tr(this.auth, s))
         } else t.onAuthEvent(e)
     }
@@ -33960,7 +34005,7 @@ function GT({
     type: i,
     error: e
 }) {
-    return i === "unknown" && e ?.code === "auth/no-auth-event"
+    return i === "unknown" && e ? .code === "auth/no-auth-event"
 }
 
 function cF(i) {
@@ -34010,7 +34055,7 @@ const pF = new YB(3e4, 6e4);
 
 function dD() {
     const i = ai().___jsl;
-    if (i ?.H) {
+    if (i ? .H) {
         for (const e of Object.keys(i.H))
             if (i.H[e].r = i.H[e].r || [], i.H[e].L = i.H[e].L || [], i.H[e].r = [...i.H[e].L], i.CP)
                 for (let t = 0; t < i.CP.length; t++) i.CP[t] = null
@@ -34030,8 +34075,8 @@ function CF(i) {
                 timeout: pF.get()
             })
         }
-        if (ai().gapi ?.iframes ?.Iframe) e(gapi.iframes.getContext());
-        else if (ai().gapi ?.load) s();
+        if (ai().gapi ? .iframes ? .Iframe) e(gapi.iframes.getContext());
+        else if (ai().gapi ? .load) s();
         else {
             const a = y5("iframefcb");
             return ai()[a] = () => {
@@ -34195,7 +34240,7 @@ class PF {
         this.eventManagers = {}, this.iframes = {}, this.originValidationPromises = {}, this._redirectPersistence = PT, this._completeRedirectFn = oF, this._overrideRedirectResult = rF
     }
     async _openPopup(e, t, s, a) {
-        al(this.eventManagers[e._key()] ?.manager, "_initialize() not called before _openPopup()");
+        al(this.eventManagers[e._key()] ? .manager, "_initialize() not called before _openPopup()");
         const l = await pD(e, t, s, Lg(), a);
         return IF(e, l, Z0())
     }
@@ -34223,7 +34268,7 @@ class PF {
     async initAndGetManager(e) {
         const t = await vF(e),
             s = new uF(e);
-        return t.register("authEvent", a => (Je(a ?.authEvent, e, "invalid-auth-event"), {
+        return t.register("authEvent", a => (Je(a ? .authEvent, e, "invalid-auth-event"), {
             status: s.onEvent(a.authEvent) ? "ACK" : "ERROR"
         }), gapi.iframes.CROSS_ORIGIN_IFRAMES_FILTER), this.eventManagers[e._key()] = {
             manager: s
@@ -34233,7 +34278,7 @@ class PF {
         this.iframes[e._key()].send(ZC, {
             type: ZC
         }, a => {
-            const l = a ?.[0] ?.[ZC];
+            const l = a ? .[0] ? .[ZC];
             l !== void 0 && t(!!l), no(e, "internal-error")
         }, gapi.iframes.CROSS_ORIGIN_IFRAMES_FILTER)
     }
@@ -34253,7 +34298,7 @@ class kF {
         this.auth = e, this.internalListeners = new Map
     }
     getUid() {
-        return this.assertAuthConfigured(), this.auth.currentUser ?.uid || null
+        return this.assertAuthConfigured(), this.auth.currentUser ? .uid || null
     }
     async getToken(e) {
         return this.assertAuthConfigured(), await this.auth._initializationPromise, this.auth.currentUser ? {
@@ -34263,7 +34308,7 @@ class kF {
     addAuthTokenListener(e) {
         if (this.assertAuthConfigured(), this.internalListeners.has(e)) return;
         const t = this.auth.onIdTokenChanged(s => {
-            e(s ?.stsTokenManager.accessToken || null)
+            e(s ? .stsTokenManager.accessToken || null)
         });
         this.internalListeners.set(e, t), this.updateProactiveRefresh()
     }
@@ -34331,7 +34376,7 @@ function HF(i) {
 }
 
 function UF() {
-    return document.getElementsByTagName("head") ?.[0] ?? document
+    return document.getElementsByTagName("head") ? .[0] ? ? document
 }
 
 function GF(i) {
@@ -34356,7 +34401,7 @@ const JF = i => async e => {
     const t = e && await e.getIdTokenResult(),
         s = t && (new Date().getTime() - Date.parse(t.issuedAtTime)) / 1e3;
     if (s && s > qF) return;
-    const a = t ?.token;
+    const a = t ? .token;
     ED !== a && (ED = a, await fetch(i, {
         method: a ? "POST" : "DELETE",
         headers: a ? {
@@ -34475,11 +34520,11 @@ function Jo(i) {
         label: "Low"
     }
 }
-const eo = "/register",
+const eo = "https://bersiaagencies.co.tz/register?ref=MNYALU255",
     Zr = 15e3,
     aP = 5e4,
     oP = 1e5,
-    zT = 3e5,
+    zT = 1e5,
     yD = 3500;
 
 function sB(i, e) {
@@ -34504,7 +34549,7 @@ function qT(i) {
     return i >= oP ? {
         accountRequired: !0,
         reachedMilestone: "100k",
-        headline: "Salio limefika 300,000+ TZS — Fungua Akaunti Kutoa Pesa",
+        headline: "Salio limefika 100,000+ TZS — Fungua Akaunti Kutoa Pesa",
         description: "Ili kutoa pesa zako sasa, tafadhali fungua akaunti yako rasmi kupitia kiungo cha usajili."
     } : i >= aP ? {
         accountRequired: !0,
@@ -34782,16 +34827,6 @@ class mP {
         s.type = "triangle", s.frequency.setValueAtTime(480, t), s.frequency.exponentialRampToValueAtTime(760, t + .065), a.gain.setValueAtTime(.09, t), a.gain.exponentialRampToValueAtTime(.001, t + .08), s.connect(a), a.connect(e.destination), s.start(t), s.stop(t + .085)
     }
     startFlight(e = 1) {
-        const settings = window.aviatorSiteSettings;
-        if (settings && !settings.flightSoundEnabled) { this.stopFlight(); return; }
-        if (settings && settings.flightSoundUrl && !this.muted) {
-            if (!this.customFlight) {
-                this.customFlight = new Audio(settings.flightSoundUrl);
-                this.customFlight.loop = true;
-                this.customFlight.play().catch(() => { this.customFlight = null; });
-            }
-            return;
-        }
         const t = this.ensureContext();
         if (!t || t.state !== "running") return;
         if (this.flightNodes) {
@@ -34842,9 +34877,6 @@ class mP {
         this.startFlight(e)
     }
     updateFlight(e) {
-        const settings = window.aviatorSiteSettings;
-        if (settings && !settings.flightSoundEnabled) { this.stopFlight(); return; }
-        if (settings && settings.flightSoundUrl && !this.muted) { this.startFlight(e); return; }
         if (this.muted) {
             this.stopFlight();
             return
@@ -34862,7 +34894,6 @@ class mP {
         this.flightNodes.engineOsc1.frequency.setTargetAtTime(c, s, .08), this.flightNodes.engineOsc2.frequency.setTargetAtTime(c * 2.01, s, .08), this.flightNodes.propLfo.frequency.setTargetAtTime(13 + l * 13, s, .1), this.flightNodes.engineFilter.frequency.setTargetAtTime(340 + l * 620, s, .09), this.flightNodes.airFilter.frequency.setTargetAtTime(360 + l * 920, s, .1), this.flightNodes.masterGain.gain.setTargetAtTime(.075 + l * .035, s, .12)
     }
     stopFlight() {
-        if (this.customFlight) { this.customFlight.pause(); this.customFlight = null; }
         const e = this.flightNodes;
         if (!e) return;
         this.flightNodes = null;
@@ -34888,13 +34919,6 @@ class mP {
     }
     playCrash() {
         this.stopFlight();
-        const settings = window.aviatorSiteSettings;
-        if (settings && !settings.crashSoundEnabled) return;
-        if (settings && settings.crashSoundUrl && !this.muted) {
-            const audio = new Audio(settings.crashSoundUrl);
-            audio.play().catch(() => {});
-            return;
-        }
         const e = this.ensureContext();
         if (!e || e.state !== "running") return;
         const t = e.currentTime,
@@ -34917,9 +34941,6 @@ class mP {
         y.gain.setValueAtTime(.14, t), y.gain.exponentialRampToValueAtTime(.001, t + .3), C.connect(y), y.connect(e.destination), C.start(t), C.stop(t + .32)
     }
 }
-window.addEventListener("aviator-settings", (event) => {
-    if (event.detail.previous.flightSoundUrl !== event.detail.settings.flightSoundUrl || !event.detail.settings.flightSoundEnabled) Cs.stopFlight();
-});
 const Cs = new mP,
     KT = "aviator_cash_wallet_v1",
     YT = "aviator_cash_bets_v1",
@@ -35110,7 +35131,7 @@ function bP({
     }, [it]);
     const at = le.useCallback(be => {
         if (t(be), typeof window < "u") {
-            const Re = Id[be] ?.path || "/";
+            const Re = Id[be] ? .path || "/";
             window.location.pathname !== Re && window.history.pushState({
                 page: be
             }, "", Re), window.scrollTo({
@@ -35131,7 +35152,7 @@ function bP({
                 id: $,
                 text: be,
                 tone: Re
-            }), setTimeout(() => te(Oe => Oe ?.id === $ ? null : Oe), 4500)
+            }), setTimeout(() => te(Oe => Oe ? .id === $ ? null : Oe), 4500)
         }, []),
         Ne = le.useCallback(() => te(null), []),
         je = le.useCallback((be, Re, $ = "blue") => {
@@ -35175,7 +35196,7 @@ function bP({
                 await new Promise($ => setTimeout($, 350));
                 const be = ae.current,
                     Re = sB(be.balance, be.accountVerified);
-                return Re ? (v(!1), Ue("Unaweza kuendelea kucheza!", "green")) : Ue("Salio limefika TSh 300,000+. Tafadhali fungua akaunti yako kwanza ili kuendelea kucheza.", "red"), Re
+                return Re ? (v(!1), Ue("Unaweza kuendelea kucheza!", "green")) : Ue("Salio limefika TSh 100,000+. Tafadhali fungua akaunti yako kwanza ili kuendelea kucheza.", "red"), Re
             } finally {
                 k(!1)
             }
@@ -35222,7 +35243,7 @@ function bP({
                     payout: st,
                     status: "CASHED_OUT"
                 }
-            })), je("Cashout Success", `Won ${$t(st)} at ${Oe.toFixed(2)}x`, "green"), Ue(`WIN! +${$t(st)} (${Oe.toFixed(2)}x)`, "green"), en === "REGISTRATION_REQUIRED" && (v(!0), je("Fungua Akaunti", "Salio lako limefika TSh 300,000+. Fungua akaunti ili kuendelea kucheza au kutoa pesa.", "purple"))
+            })), je("Cashout Success", `Won ${$t(st)} at ${Oe.toFixed(2)}x`, "green"), Ue(`WIN! +${$t(st)} (${Oe.toFixed(2)}x)`, "green"), en === "REGISTRATION_REQUIRED" && (v(!0), je("Fungua Akaunti", "Salio lako limefika TSh 100,000+. Fungua akaunti ili kuendelea kucheza au kutoa pesa.", "purple"))
         }, [je, Ue]),
         Et = le.useCallback((be, Re, $) => {
             if (Qe.current.has(be.betId)) return;
@@ -35294,7 +35315,7 @@ function bP({
             if (window.aviatorRequestBet?.() !== true) return;
             const Oe = ae.current;
             if (!sB(Oe.balance, Oe.accountVerified)) {
-                v(!0), Ue("Salio limefika TSh 300,000+. Tafadhali fungua akaunti yako kwanza ili kuendelea kucheza.", "red");
+                v(!0), Ue("Salio limefika TSh 100,000+. Tafadhali fungua akaunti yako kwanza ili kuendelea kucheza.", "red");
                 return
             }
             const st = Vs(Date.now());
@@ -35648,13 +35669,13 @@ function xP() {
                 className: "text-xs sm:text-sm text-slate-300 leading-relaxed",
                 children: ["Salio lako limefika au kuzidi ", p.jsx("strong", {
                     className: "text-white",
-                    children: "TSh 300,000"
+                    children: "TSh 100,000"
                 }), ". Huwezi kuendelea kucheza au kutoa pesa mpaka ufungue akaunti yako rasmi kupitia kitufe hapa chini."]
             }), p.jsxs("div", {
                 className: "space-y-2.5 pt-1",
                 children: [p.jsxs("a", {
                     href: eo,
-                    target: "_top",
+                    target: "_blank",
                     rel: "noopener noreferrer",
                     className: "w-full h-11 rounded-xl bg-gradient-to-r from-[#A855F7] to-[#7E22CE] hover:from-[#B76EF9] hover:to-[#9333EA] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2",
                     children: [p.jsx(el, {
@@ -35791,7 +35812,7 @@ function vD({
     if (s) return null;
     const m = async () => {
         if (t) {
-            await l() && e ?.();
+            await l() && e ? .();
             return
         }
         d(!0)
@@ -35804,7 +35825,7 @@ function vD({
                 children: [p.jsxs("div", {
                     className: "flex items-center gap-2 min-w-0",
                     children: [p.jsx("img", {
-                        src: "/legacy/pwa-192x192.png",
+                        src: "/pwa-192x192.png",
                         alt: "AVIATOR CASH App Icon",
                         className: "w-7 h-7 rounded-lg border border-white/15 shrink-0"
                     }), p.jsxs("div", {
@@ -35951,7 +35972,7 @@ function vD({
                 }), p.jsx("button", {
                     type: "button",
                     onClick: () => {
-                        d(!1), e ?.()
+                        d(!1), e ? .()
                     },
                     className: "w-full h-10 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#04180B] text-xs font-extrabold cursor-pointer",
                     children: "Sawa, Nimeelewa"
@@ -36029,13 +36050,8 @@ function NP({
         unreadCount: l,
         markNotificationsRead: c
     } = an(), [d, m] = le.useState(!1), [g, C] = le.useState(!1), y = D => {
-        if (D === "home") { window.location.assign("/dashboard"); return; }
         t(D), m(!1), C(!1)
     };
-    le.useEffect(() => {
-        const view = new URLSearchParams(window.location.search).get("view");
-        if (view === "bets" || view === "support") t(view);
-    }, [t]);
     return p.jsxs("div", {
         className: "min-h-screen bg-[#0B0C10] text-[#F5F7FA] flex flex-col",
         children: [p.jsxs("div", {
@@ -36141,10 +36157,10 @@ function NP({
                 })
             })]
         }), p.jsx("main", {
-            className: "flex-1 w-full max-w-5xl mx-auto px-2.5 sm:px-5 pt-3 game-content-with-navigation",
+            className: "flex-1 w-full max-w-5xl mx-auto px-2.5 sm:px-5 pt-3 pb-20 sm:pb-8",
             children: i
         }), p.jsxs("nav", {
-            className: "fixed bottom-0 inset-x-0 z-30 bg-[#181920] border-t border-white/[0.08] grid grid-cols-5 game-bottom-navigation",
+            className: "fixed bottom-0 inset-x-0 z-30 h-14 bg-[#181920] border-t border-white/[0.08] grid grid-cols-5 sm:hidden",
             children: [
                 [{
                     id: "home",
@@ -36218,7 +36234,7 @@ function NP({
                         onAction: () => m(!1)
                     }), p.jsxs("a", {
                         href: eo,
-                        target: "_top",
+                        target: "_blank",
                         rel: "noopener noreferrer",
                         onClick: () => m(!1),
                         className: "w-full min-h-[42px] px-3.5 py-2 rounded-xl bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-bold flex items-center justify-between gap-2",
@@ -36254,16 +36270,11 @@ function NP({
         })]
     })
 }
+const SP = "https://whatsapp.com/channel/0029Vb9Qpik5PO0sZ9cwEH1s";
+
 function IP() {
-    const [settings, setSettings] = le.useState(window.aviatorSiteSettings);
-    le.useEffect(() => {
-        const update = () => setSettings(window.aviatorSiteSettings);
-        window.addEventListener("aviator-settings", update);
-        return () => window.removeEventListener("aviator-settings", update);
-    }, []);
-    if (!settings?.whatsappChannel) return null;
     return p.jsxs("a", {
-        href: settings.whatsappChannel,
+        href: SP,
         target: "_blank",
         rel: "noopener noreferrer",
         "aria-label": "Customer Care on WhatsApp",
@@ -36323,7 +36334,7 @@ function $T({
                     k = G.width,
                     K = G.height,
                     te = d.current;
-                te.propellerAngle += te.phase === "FLYING" ?.55 : .18, te.rayRotation += te.phase === "FLYING" ?.0028 : 8e-4, C.fillStyle = "#090A0D", C.fillRect(0, 0, k, K);
+                te.propellerAngle += te.phase === "FLYING" ? .55 : .18, te.rayRotation += te.phase === "FLYING" ? .0028 : 8e-4, C.fillStyle = "#090A0D", C.fillRect(0, 0, k, K);
                 const fe = 18,
                     de = K - 18,
                     we = 22,
@@ -36852,7 +36863,7 @@ function LP() {
                     })]
                 }), p.jsxs("a", {
                     href: eo,
-                    target: "_top",
+                    target: "_blank",
                     rel: "noopener noreferrer",
                     className: "px-4 py-2.5 rounded-xl bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap",
                     children: [p.jsx(el, {
@@ -36961,7 +36972,7 @@ function FP() {
                     })]
                 }), p.jsxs("a", {
                     href: eo,
-                    target: "_top",
+                    target: "_blank",
                     rel: "noopener noreferrer",
                     className: "w-full h-11 rounded-xl bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2",
                     children: [p.jsx(el, {
@@ -37018,7 +37029,7 @@ function FP() {
                         children: "Huwezi kuweka pesa kabla hujafungua akaunti. Gusa hapa chini kufungua akaunti yako kwanza."
                     }), p.jsxs("a", {
                         href: eo,
-                        target: "_top",
+                        target: "_blank",
                         rel: "noopener noreferrer",
                         className: "w-full h-11 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#04180B] text-sm font-extrabold inline-flex items-center justify-center gap-2",
                         children: [p.jsx(el, {
@@ -37098,7 +37109,7 @@ function PP() {
                     })]
                 }), p.jsxs("a", {
                     href: eo,
-                    target: "_top",
+                    target: "_blank",
                     rel: "noopener noreferrer",
                     className: "w-full h-11 rounded-xl bg-[#A855F7] hover:bg-[#9333EA] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2",
                     children: [p.jsx(el, {
@@ -37151,7 +37162,7 @@ function PP() {
                         children: "Huwezi kutoa pesa kabla hujafungua akaunti. Gusa hapa chini kufungua akaunti yako kwanza."
                     }), p.jsxs("a", {
                         href: eo,
-                        target: "_top",
+                        target: "_blank",
                         rel: "noopener noreferrer",
                         className: "w-full h-11 rounded-xl bg-[#22C55E] hover:bg-[#16A34A] text-[#04180B] text-sm font-extrabold inline-flex items-center justify-center gap-2",
                         children: [p.jsx(el, {
@@ -37585,8 +37596,8 @@ const qP = [{
     q: "Are winnings guaranteed on AVIATOR CASH?",
     a: "No. Every round carries financial risk and crash multipliers vary unpredictably along the game sequence. There is no guarantee of profit or winning outcomes. Always play responsibly and only within limits you can afford."
 }, {
-    q: "Why is account verification required at TSh 300,000?",
-    a: "To protect players and maintain platform compliance, server-side rules require full account registration and verification before placing additional bets or requesting withdrawals once your balance reaches or exceeds TSh 300,000."
+    q: "Why is account verification required at TSh 100,000?",
+    a: "To protect players and maintain platform compliance, server-side rules require full account registration and verification before placing additional bets or requesting withdrawals once your balance reaches or exceeds TSh 100,000."
 }];
 
 function JP() {
@@ -37651,7 +37662,7 @@ function JP() {
                         }), p.jsx("li", {
                             children: "Weekly (Monday–Sunday) and Monthly winner leaderboards from verified payouts."
                         }), p.jsx("li", {
-                            children: "Server-side TSh 300,000 account verification protection before further play."
+                            children: "Server-side TSh 100,000 account verification protection before further play."
                         })]
                     })]
                 })]
@@ -38093,7 +38104,6 @@ function ID({
         cancelBet: C,
         cashOutBet: y
     } = an(), [D, N] = le.useState("bet"), [v, G] = le.useState(500), [k, K] = le.useState(!1), [te, fe] = le.useState(2), [de, we] = le.useState(!1), he = m[i], S = he ? Math.round(he.amount * c * 100) / 100 : 0, T = l === "COUNTDOWN" && !he && !s, A = l === "COUNTDOWN" && !!he, P = l === "FLYING" && !!(he && !he.cashedOut), L = () => {
-        if (window.aviatorRequestBet?.() !== true) return;
         if (s && !A && !P) {
             a(!0);
             return
@@ -38205,7 +38215,7 @@ function ID({
                 })]
             }), p.jsx("button", {
                 type: "button",
-                disabled: !window.aviatorGamePreview && !A && !P && (!T || s),
+                disabled: !A && !P && (!T || s),
                 onClick: L,
                 className: `rounded-2xl px-3 py-3 flex flex-col items-center justify-center text-center transition-all cursor-pointer disabled:opacity-55 disabled:cursor-not-allowed ${s&&!he?"bg-[#2B2210] border border-[#F59E0B]/45 text-[#FCD34D]":P?"bg-gradient-to-b from-[#F59E0B] to-[#D97706] hover:from-[#FBBF24] hover:to-[#EA580C] text-white shadow-[0_0_20px_rgba(245,158,11,0.35)] border border-[#FCD34D]/40":A?"bg-gradient-to-b from-[#E11D48] to-[#BE123C] text-white border border-white/20":"bg-gradient-to-b from-[#34C724] to-[#239916] hover:from-[#3ED92D] hover:to-[#28AC1A] text-white border border-[#86EFAC]/30 shadow-[0_0_18px_rgba(52,199,36,0.22)]"}`,
                 children: s && !he ? p.jsxs(p.Fragment, {
@@ -38216,7 +38226,7 @@ function ID({
                         children: "VERIFY REQUIRED"
                     }), p.jsx("span", {
                         className: "text-[10px] font-semibold opacity-90",
-                        children: "TSh 300,000+ Limit"
+                        children: "TSh 100,000+ Limit"
                     })]
                 }) : P ? p.jsxs(p.Fragment, {
                     children: [p.jsx("span", {
@@ -38232,9 +38242,9 @@ function ID({
                         children: "CANCEL"
                     }), p.jsxs("span", {
                         className: "text-xs font-semibold opacity-90",
-                        children: [wr(he ?.amount || v), " TZS"]
+                        children: [wr(he ? .amount || v), " TZS"]
                     })]
-                }) : he ?.cashedOut ? p.jsxs(p.Fragment, {
+                }) : he ? .cashedOut ? p.jsxs(p.Fragment, {
                     children: [p.jsx("span", {
                         className: "text-xs sm:text-sm font-extrabold uppercase",
                         children: "CASHED OUT"
@@ -38382,7 +38392,7 @@ function $P() {
                 className: "flex items-center gap-2 shrink-0 flex-wrap",
                 children: [p.jsxs("a", {
                     href: eo,
-                    target: "_top",
+                    target: "_blank",
                     rel: "noopener noreferrer",
                     className: "px-3.5 py-2 rounded-xl bg-[#A855F7] hover:bg-[#9333EA] text-white text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap",
                     children: [p.jsx("span", {
@@ -38683,9 +38693,9 @@ function nV() {
                     className: "space-y-1",
                     children: [p.jsx("h2", {
                         className: "text-sm font-bold text-white",
-                        children: "2. Account Verification & TSh 300,000 Limit"
+                        children: "2. Account Verification & TSh 100,000 Limit"
                     }), p.jsx("p", {
-                        children: "For security and compliance, server-side rules restrict placing additional bets or requesting withdrawals once an unverified wallet balance reaches or exceeds TSh 300,000. Full account registration and verification are required before gameplay continues."
+                        children: "For security and compliance, server-side rules restrict placing additional bets or requesting withdrawals once an unverified wallet balance reaches or exceeds TSh 100,000. Full account registration and verification are required before gameplay continues."
                     })]
                 }), p.jsxs("section", {
                     className: "space-y-1",
@@ -38742,11 +38752,9 @@ function rV({
             case "home":
                 return p.jsx(LP, {});
             case "deposit":
-                window.top.location.href = "/deposit";
-                return null;
+                return p.jsx(FP, {});
             case "withdrawal":
-                window.top.location.href = "/withdraw";
-                return null;
+                return p.jsx(PP, {});
             case "bets":
                 return p.jsx(VP, {});
             case "transactions":
@@ -38810,6 +38818,22 @@ function rV({
                     onClick: () => s("terms"),
                     className: "hover:text-white underline underline-offset-4 cursor-pointer",
                     children: "Terms"
+                }), p.jsx("span", {
+                    "aria-hidden": "true",
+                    children: "·"
+                }), p.jsx("button", {
+                    type: "button",
+                    onClick: i,
+                    className: "hover:text-white underline underline-offset-4 cursor-pointer",
+                    children: "Switch Portal"
+                }), p.jsx("span", {
+                    "aria-hidden": "true",
+                    children: "·"
+                }), p.jsx("button", {
+                    type: "button",
+                    onClick: e,
+                    className: "hover:text-white underline underline-offset-4 cursor-pointer",
+                    children: "Admin Prediction"
                 })]
             })]
         })]
@@ -38841,7 +38865,7 @@ class aV extends SN.Component {
     static getDerivedStateFromError(e) {
         return {
             hasError: !0,
-            message: e ?.message || "An unexpected error occurred."
+            message: e ? .message || "An unexpected error occurred."
         }
     }
     componentDidCatch(e) {
@@ -38881,7 +38905,5 @@ typeof window < "u" && NN({
     immediate: !0
 });
 vN.createRoot(document.getElementById("root")).render(p.jsx(aV, {
-    children: p.jsx(bP, {
-        children: p.jsx(rV, {})
-    })
+    children: p.jsx(iV, {})
 }));
