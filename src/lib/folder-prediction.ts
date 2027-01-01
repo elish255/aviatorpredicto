@@ -33,7 +33,7 @@ for (const value of sequence) {
   cycleMs += COUNTDOWN_MS + Math.max(250, Math.round(Math.log(Math.max(1.01, value)) / GROWTH * 1000)) + CRASHED_MS;
 }
 
-export function folderPrediction(now: number): { roundNumber: number; crashPoint: number } {
+function locateRound(now: number) {
   const elapsed = now - FOLDER_EPOCH_MS;
   const cycle = Math.floor(elapsed / cycleMs);
   const position = ((elapsed % cycleMs) + cycleMs) % cycleMs;
@@ -45,7 +45,26 @@ export function folderPrediction(now: number): { roundNumber: number; crashPoint
     if ((starts[middle] ?? 0) <= position) { index = middle; low = middle + 1; }
     else high = middle - 1;
   }
-  const inCountdown = position - (starts[index] ?? 0) < COUNTDOWN_MS;
+  const offset = position - (starts[index] ?? 0);
+  return { cycle, index, offset };
+}
+
+export function folderRound(now: number) {
+  const { cycle, index, offset } = locateRound(now);
+  const crashPoint = sequence[index] ?? 1;
+  const duration = Math.max(250, Math.round(Math.log(Math.max(1.01, crashPoint)) / GROWTH * 1000));
+  const phase: "COUNTDOWN" | "FLYING" | "CRASHED" = offset < COUNTDOWN_MS ? "COUNTDOWN" : offset < COUNTDOWN_MS + duration ? "FLYING" : "CRASHED";
+  return {
+    id: Math.max(1, cycle * sequence.length + index + 1),
+    phase,
+    countdown: phase === "COUNTDOWN" ? Math.max(1, Math.ceil((COUNTDOWN_MS - offset) / 1000)) : 0,
+    multiplier: phase === "COUNTDOWN" ? 1 : phase === "CRASHED" ? crashPoint : Math.min(crashPoint, Math.max(1, Math.exp(GROWTH * (offset - COUNTDOWN_MS) / 1000))),
+  };
+}
+
+export function folderPrediction(now: number): { roundNumber: number; crashPoint: number } {
+  const { cycle, index, offset } = locateRound(now);
+  const inCountdown = offset < COUNTDOWN_MS;
   const roundNumber = Math.max(1, cycle * sequence.length + index + 1);
   return {
     roundNumber: inCountdown ? roundNumber : roundNumber + 1,

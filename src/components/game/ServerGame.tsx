@@ -10,9 +10,8 @@ import { getSiteSettings } from "@/lib/site-settings.functions";
 import { formatMoney } from "@/lib/format";
 import { Notice } from "@/components/account/Notice";
 import { PlayerBets } from "./PlayerBets";
-import { ClassicFlight } from "./ClassicFlight";
+import { FolderFlight } from "./FolderFlight";
 import { ServerBetPanel } from "./ServerBetPanel";
-import { PredictionButton } from "./PredictionButton";
 import { HomepageInformation } from "./HomepageInformation";
 
 export function ServerGame() {
@@ -39,16 +38,6 @@ export function ServerGame() {
     const target = window.location.hash === "#my-bets" ? "my-bets" : window.location.hash === "#game-help" ? "game-help" : "";
     if (target) document.getElementById(target)?.scrollIntoView();
   }, [hasState]);
-  const phase = state?.round.phase;
-  const roundId = state?.round.id;
-  const soundUrl = phase === "FLYING" ? settings.data?.flightSoundUrl : phase === "CRASHED" ? settings.data?.crashSoundUrl : "";
-  const soundEnabled = phase === "FLYING" ? settings.data?.flightSoundEnabled : settings.data?.crashSoundEnabled;
-  useEffect(() => {
-    if (muted || !soundUrl || !soundEnabled || (phase !== "FLYING" && phase !== "CRASHED")) return;
-    const audio = new Audio(soundUrl); audio.loop = phase === "FLYING";
-    void audio.play().catch(() => { /* Browser requires an explicit interaction before sound. */ });
-    return () => { audio.pause(); audio.src = ""; };
-  }, [muted, phase, roundId, soundUrl, soundEnabled]);
 
   const send = async (action: GameAction) => {
     if (!token) { await navigate({ to: "/register" }); return; }
@@ -79,7 +68,8 @@ export function ServerGame() {
       <div className="flex items-center gap-2"><h1 className="font-display text-3xl font-extrabold italic tracking-tight text-[#ff1e42]">Aviator<span className="ml-2 hidden text-[10px] not-italic tracking-widest text-slate-400 sm:inline">CASH</span></h1><a href="#game-help" aria-label="Help & Rules" className="hidden sm:block"><CircleHelp className="size-4 text-slate-400" /></a></div>
       <div className="flex items-center gap-2 text-[11px]"><Link to="/dashboard" aria-label="Salio la wallet" className="whitespace-nowrap rounded-lg border border-white/10 bg-[#0d1016] px-2 py-1.5 font-bold text-[#22c55e]">{state?.account ? formatMoney(state.account.balance) : "Salio: —"}</Link><Link to="/withdraw" className="rounded-lg border border-purple-400/40 bg-[#1c1e26] px-2 py-1.5 font-bold text-purple-100">Withdraw</Link><details className="relative"><summary aria-label="Open menu" className="flex size-8 cursor-pointer list-none items-center justify-center rounded-lg border border-white/10 bg-[#1c1e26] [&::-webkit-details-marker]:hidden"><Menu className="size-4" /></summary><nav aria-label="Game menu" className="absolute right-0 top-10 z-30 w-44 space-y-1 rounded-xl border border-white/10 bg-[#131418] p-2 shadow-xl">{[{ to: "/dashboard", label: "Dashboard" }, { to: "/deposit", label: "Deposit" }, { to: "/withdraw", label: "Withdraw" }, { to: "/login", label: "Ingia" }, { to: "/register", label: "Jisajili" }].map((link) => <a key={link.label} href={link.to} className="block rounded-lg p-3 text-sm hover:bg-white/5">{link.label}</a>)}</nav></details></div>
     </header>
-    {(loading || query.isPending) && <p role="status" className="py-12 text-center">Inapakia mchezo wa server...</p>}
+    <FolderFlight settings={settings.data ?? null} muted={muted} />
+    {(loading || query.isPending) && <p role="status" className="py-12 text-center">Inapakia salio na dau halisi...</p>}
     {query.error && <Notice message={query.error instanceof Error ? query.error.message : "Mchezo haupatikani."} />}
     {query.error && <button onClick={() => void query.refetch()} className="flex gap-2 text-sm text-primary"><RefreshCw className="size-4" /> Jaribu tena</button>}
     {message && <Notice message={message} />}
@@ -91,11 +81,11 @@ export function ServerGame() {
         <button aria-label={muted ? "Washa sauti" : "Zima sauti"} onClick={() => setMuted(!muted)} className="flex h-7 w-8 shrink-0 items-center justify-center rounded-full border border-green-500/30 bg-[#102618] text-green-400">{muted ? <VolumeX className="size-3.5" /> : <Volume2 className="size-3.5" />}</button><button aria-label="Round history" onClick={() => setHistoryOpen(!historyOpen)} className="flex h-7 w-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#1c1e26]"><History className="size-3.5" /></button>
       </div>
       {historyOpen && <section className="panel p-4"><h2 className="mb-3 font-bold">Round History</h2><div className="grid grid-cols-3 gap-2 text-xs">{state.history.map((round) => <p key={round.id}>#{round.id} · {round.multiplier.toFixed(2)}x</p>)}</div>{!state.history.length && <p className="text-sm text-slate-400">Hakuna rounds zilizokwisha bado.</p>}</section>}
-      <div className="grid gap-2.5 sm:grid-cols-[1fr_144px]">
-        <ClassicFlight round={state.round} />
-        <PredictionButton offline={Boolean(query.error)} />
-      </div>
-      <p id="prediction-description" className="text-xs leading-relaxed text-muted-foreground">Prediction hutumia sequence ya folder ulilotuma; si utabiri wa matokeo ya mchezo huu wa server. Hakuna ushindi unaohakikishwa.</p>
+      <section aria-label="Round ya dau halisi" className="rounded-xl border border-white/10 bg-[#131418] p-3 text-sm">
+        <h2 className="font-bold">Dau halisi · Round #{state.round.id}</h2>
+        <p>{state.round.phase === "COUNTDOWN" ? `Dau zinafungwa baada ya ${state.round.countdown}s` : state.round.phase === "CRASHED" ? "Round imeisha" : "Round inaendelea"} · {state.round.multiplier.toFixed(2)}x</p>
+        <p className="text-xs text-muted-foreground">Dau na cashout hutumia round hii, si ndege na Prediction ya folder iliyo juu.</p>
+      </section>
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">{[1,2].map((slot) => <ServerBetPanel key={slot} slot={slot} state={state} disabled={mutation.isPending || Boolean(query.error) || Boolean(retry) || loading} onAction={act} />)}</div>
       <section id="my-bets" className="panel scroll-mt-4 p-4"><div role="tablist" aria-label="Bet history" className="mb-4 grid grid-cols-3 rounded-full border border-white/5 bg-[#0e0f13] p-1">{["All Bets", "My Bets", "Top"].map((tab) => <button key={tab} role="tab" aria-selected={betTab === tab} onClick={() => setBetTab(tab)} className={`rounded-full py-1 text-xs font-bold ${betTab === tab ? "bg-[#2c2f39] text-white" : "text-slate-400"}`}>{tab}</button>)}</div><h2 className="font-bold">{betTab}</h2>
         {betTab === "My Bets" && !state.account && <p className="mt-4 text-sm"><Link to="/register" className="font-bold text-primary">Jisajili</Link> au <Link to="/login" className="font-bold text-primary">Ingia</Link> kuona dau zako.</p>}

@@ -97,11 +97,23 @@ describe("One-wallet game interface", () => {
     fireEvent.click(retry); await waitFor(() => expect(mocks.act).toHaveBeenCalledTimes(2));
     expect(mocks.act.mock.calls[1]?.[0].data.betId).toBe(first);
   });
-  it("disables betting on stale/offline state instead of running a local round", async () => {
+  it("disables real betting offline while the independent folder remains available", async () => {
     const client = setup(); const panel = await firstPanel();
     mocks.read.mockRejectedValue(new Error("Server offline"));
     await client.invalidateQueries({ queryKey: ["server-game"] });
     expect(await screen.findByText("Server offline")).toBeInTheDocument();
     expect(within(panel).getByRole("button", { name: /BET/ })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "PREDICTION" })).toBeEnabled();
+    expect(screen.getByRole("region", { name: "Ndege ya folder" })).toBeInTheDocument();
+  });
+  it("shows the folder and Prediction when wallet state never loads", async () => {
+    mocks.read.mockRejectedValue(new Error("Server offline"));
+    setup();
+    expect(await screen.findByText("Server offline")).toBeInTheDocument();
+    const button = screen.getByRole("button", { name: "PREDICTION" });
+    fireEvent.click(button);
+    expect(button.textContent).toMatch(/^\d+\.\d{2}x$/);
+    expect(screen.queryByRole("form", { name: "Dau 1" })).not.toBeInTheDocument();
+    expect(mocks.act).not.toHaveBeenCalled();
   });
 });

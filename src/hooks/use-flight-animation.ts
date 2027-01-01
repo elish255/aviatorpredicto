@@ -4,11 +4,11 @@ import type { GameState } from "@/lib/server-game";
 // Cosmetic position only. Never pass this value to payouts, bets or money labels.
 const MAX_VISUAL_LEAD_MS = 1500;
 const CORRECTION_MS = 250;
-export function useFlightAnimation(round: GameState["round"]): number {
+export function useFlightAnimation(round: GameState["round"], interpolate = true): number {
   const [frame, setFrame] = useState({ id: round.id, phase: round.phase, value: round.multiplier });
   const displayed = useRef({ id: round.id, phase: round.phase, value: round.multiplier });
   useEffect(() => {
-    if (round.phase !== "FLYING") {
+    if (!interpolate || round.phase !== "FLYING") {
       displayed.current = { id: round.id, phase: round.phase, value: round.multiplier };
       setFrame(displayed.current);
       return;
@@ -38,7 +38,8 @@ export function useFlightAnimation(round: GameState["round"]): number {
     };
     request = requestAnimationFrame(draw);
     return () => { stopped = true; cancelAnimationFrame(request); };
-  }, [round.id, round.phase, round.multiplier]);
+  }, [round.id, round.phase, round.multiplier, interpolate]);
+  if (!interpolate) return round.multiplier;
   return frame.id === round.id && frame.phase === round.phase && round.phase === "FLYING"
     ? frame.value : round.multiplier;
 }

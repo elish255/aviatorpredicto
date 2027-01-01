@@ -10,9 +10,9 @@ const FlightAxes = memo(function FlightAxes() {
   </>;
 });
 
-// Rendering only: phase and multiplier always come from the server snapshot.
-export function ClassicFlight({ round }: { round: GameState["round"] }) {
-  const visualPosition = useFlightAnimation(round);
+// Rendering only: callers supply either the folder visual or the wallet snapshot.
+export function ClassicFlight({ round, interpolate = true }: { round: GameState["round"]; interpolate?: boolean }) {
+  const visualPosition = useFlightAnimation(round, interpolate);
   const progress = Math.min(1, Math.max(0, Math.log(Math.max(1, visualPosition)) / Math.log(10)));
   const x = 22 + 510 * (0.14 + progress * 0.84);
   const y = 240 - 195 * progress ** 0.8;
