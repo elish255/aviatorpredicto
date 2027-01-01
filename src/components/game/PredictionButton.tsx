@@ -1,21 +1,16 @@
 import { Eye } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { GameState } from "@/lib/server-game";
-import {
-  historicalEstimate,
-  predictionRound,
-  PREDICTION_DURATION_MS,
-  PREDICTION_FADE_MS,
-} from "@/lib/prediction";
+import { predictionLabel, PREDICTION_DURATION_MS, PREDICTION_FADE_MS } from "@/lib/prediction";
 
 export function PredictionButton({
   round,
-  history,
+  prediction,
 }: {
   round: GameState["round"];
-  history: GameState["history"];
+  prediction: GameState["prediction"];
 }) {
-  const [snapshot, setSnapshot] = useState<{ value: number | null; target: number } | null>(null);
+  const [snapshot, setSnapshot] = useState<{ value: number | null; target: string } | null>(null);
   const [fading, setFading] = useState(false);
   const fadeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -31,7 +26,7 @@ export function PredictionButton({
   }, [round.id, round.phase]);
   function predict() {
     clearTimers();
-    setSnapshot({ value: historicalEstimate(history), target: predictionRound(round) });
+    setSnapshot(prediction ? { value: prediction.multiplier, target: predictionLabel(prediction) } : { value: null, target: "Haipatikani" });
     setFading(false);
     fadeTimer.current = setTimeout(
       () => setFading(true),
@@ -49,11 +44,11 @@ export function PredictionButton({
       aria-label={
         snapshot
           ? snapshot.value === null
-            ? "Prediction: hakuna historia ya kutosha"
-            : `Historical estimate ${snapshot.value.toFixed(2)}x, round ${snapshot.target}`
+            ? "Prediction haipatikani kutoka server"
+            : `Server multiplier ${snapshot.value.toFixed(2)}x, ${snapshot.target}`
           : "PREDICTION"
       }
-      title="Makadirio ya historia tu; si matokeo halisi ya round ijayo."
+      title="Namba iliyohifadhiwa na server kwa round inayoonyeshwa."
       className="flex min-h-[60px] cursor-pointer items-center justify-center gap-2 rounded-2xl border border-[#D8B4FE]/40 bg-linear-to-b from-[#A855F7] to-[#7E22CE] px-4 py-3 text-white shadow-[0_0_24px_rgba(168,85,247,0.32)] transition-all hover:from-[#B76EF9] hover:to-[#9333EA] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fuchsia-300 active:scale-[0.98] sm:min-h-full sm:flex-col"
     >
       <span
@@ -68,7 +63,7 @@ export function PredictionButton({
               {snapshot.value === null ? "—" : `${snapshot.value.toFixed(2)}x`}
             </span>
             <span className="block text-[10px] font-semibold">
-              {snapshot.value === null ? "Hakuna historia" : `Makadirio · #${snapshot.target}`}
+              {snapshot.target}
             </span>
           </span>
         ) : (
@@ -81,7 +76,7 @@ export function PredictionButton({
         )}
       </span>
       <span className="text-center text-[10px] leading-relaxed text-purple-100">
-        Historia tu · Si uhakika
+        Namba ya server
       </span>
     </button>
   );

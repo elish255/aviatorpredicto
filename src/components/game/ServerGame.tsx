@@ -111,7 +111,7 @@ export function ServerGame() {
       {!state.enabled && <Notice message="Dau zimesitishwa kwa sasa. Unaweza kutazama rounds." />}
       <div className="grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-[minmax(0,1fr)_144px]">
         <ClassicFlight round={state.round} />
-        <PredictionButton round={state.round} history={state.history} />
+        <PredictionButton round={state.round} prediction={state.prediction} />
       </div>
       <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-1.5">
         <div className="flex flex-1 gap-1.5 overflow-x-auto" aria-label="Historia ya rounds">{state.history.map((round) => <button type="button" onClick={() => setHistoryOpen(!historyOpen)} key={round.id} className="shrink-0 rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-bold">{round.multiplier.toFixed(2)}x</button>)}</div>

@@ -51,3 +51,5 @@ Common findings:
 - Use the user's external Supabase project and Vercel; keep `supabase/schema.sql` as the setup source, not Lovable-managed migrations, and keep SplashPay secrets in server-only environment variables.
 
 - Reconcile SplashPay through its authenticated status API or an authenticated, audited admin confirmation of pending payments; use row locks and a shared idempotent credit path, with no webhooks or scheduled processing, to prevent double credits.
+
+- Keep future crash values in the private `aviator_next_round` table and publish only the snapshot prediction; the owner explicitly allows all viewers to see it, and rollover must consume the stored value without regenerating it.

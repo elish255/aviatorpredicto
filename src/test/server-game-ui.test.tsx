@@ -26,7 +26,7 @@ beforeEach(() => {
     enabled: true,
     account: { id: "player", fullName: "Test Player", balance: 15_000, active: true, canBet: true },
     round: { id: 1, phase: "COUNTDOWN", multiplier: 1, countdown: 4 },
-    bets: [], history: [],
+    bets: [], history: [], prediction: { roundId: 1, multiplier: 2.34, target: "current" },
   };
   mocks.read.mockImplementation(async () => structuredClone(backend));
   mocks.settings.mockResolvedValue(null);
@@ -43,7 +43,7 @@ async function firstPanel() {
 }
 
 describe("Server-backed game screen", () => {
-  it("retains the game controls without showing a predicted result or changing the wallet locally", async () => {
+  it("retains game controls, shows the server prediction and leaves the wallet unchanged", async () => {
     setup();
     const panel = await firstPanel();
     fireEvent.click(within(panel).getByRole("button", { name: "5,000" }));
@@ -57,7 +57,7 @@ describe("Server-backed game screen", () => {
     fireEvent.click(screen.getByLabelText("Expand second bet panel"));
     expect(screen.getByLabelText("Kiasi (TZS) 2")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "PREDICTION" }));
-    expect(screen.getByRole("button", { name: "Prediction: hakuna historia ya kutosha" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Server multiplier 2.34x, Round #1" })).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Round history"));
     expect(screen.getByRole("heading", { name: "Round History" })).toBeInTheDocument();
     expect(mocks.act).not.toHaveBeenCalled();

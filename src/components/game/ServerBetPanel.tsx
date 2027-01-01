@@ -12,16 +12,19 @@ export function ServerBetPanel({ slot, state, disabled, onAction }: { slot: numb
   const [collapsed, setCollapsed] = useState(false);
   const bet = state.bets.find((item) => item.round_id === state.round.id && item.slot === slot && item.status !== "cancelled");
   const locked = disabled || Boolean(bet);
-  const label = bet?.status === "placed" ? state.round.phase === "COUNTDOWN" ? "Futa dau" : "CASH OUT" : "BET";
+  const liveBet = bet?.status === "placed";
+  const showCollapsed = collapsed && !liveBet;
+  const label = liveBet ? state.round.phase === "COUNTDOWN" ? "Futa dau" : state.round.phase === "FLYING" ? "CASH OUT" : "ROUND CLOSED" : bet?.status === "cashed_out" ? "CASHED OUT" : bet?.status === "lost" ? "ROUND CLOSED" : "BET";
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
+    if (liveBet && state.round.phase === "CRASHED") return;
     if (bet?.status === "placed") onAction({ action: state.round.phase === "COUNTDOWN" ? "cancel" : "cashout" }, bet.id);
     else onAction({ action: "bet", roundId: state.round.id, slot, amount: Number(amount), autoCashout: Number(auto) || 0 });
   };
 
   return <form aria-label={`Dau ${slot}`} onSubmit={submit} className="relative rounded-2xl border border-border bg-[#1a1b20] p-3.5 sm:p-4">
-    {slot === 2 && <button type="button" aria-label={collapsed ? "Expand second bet panel" : "Minimize second bet panel"} onClick={() => setCollapsed(!collapsed)} className="absolute right-3 top-3 flex size-6 items-center justify-center rounded-full bg-secondary text-muted-foreground">{collapsed ? <Plus className="size-3" /> : <Minus className="size-3" />}</button>}
-    {collapsed ? <p className="text-xs text-muted-foreground">Bet Panel 2</p> : <>
+    {slot === 2 && !liveBet && <button type="button" aria-label={collapsed ? "Expand second bet panel" : "Minimize second bet panel"} onClick={() => setCollapsed(!collapsed)} className="absolute right-3 top-3 flex size-6 items-center justify-center rounded-full bg-secondary text-muted-foreground">{collapsed ? <Plus className="size-3" /> : <Minus className="size-3" />}</button>}
+    {showCollapsed ? <p className="text-xs text-muted-foreground">Bet Panel 2</p> : <>
       <div className="mb-3 flex justify-center"><div className="inline-flex rounded-full border border-border bg-background p-0.5"><button type="button" disabled={locked} onClick={() => { setAutoOpen(false); setAuto(""); }} className={`rounded-full px-6 py-1 text-xs font-semibold ${!autoOpen ? "bg-muted text-foreground" : "text-muted-foreground"}`}>Bet</button><button type="button" disabled={locked} onClick={() => setAutoOpen(true)} className={`rounded-full px-6 py-1 text-xs font-semibold ${autoOpen ? "bg-muted text-foreground" : "text-muted-foreground"}`}>Auto</button></div></div>
       <div className="grid grid-cols-[1fr_1.15fr] gap-3">
         <div className="flex flex-col gap-2">

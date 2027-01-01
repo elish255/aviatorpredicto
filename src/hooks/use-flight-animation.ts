@@ -1,36 +1,36 @@
 import { useEffect, useRef, useState } from "react";
 import type { GameState } from "@/lib/server-game";
-
-const CORRECTION_MS = 250;
+import { flightFrame } from "@/lib/flight-animation";
 
 export function useFlightAnimation(round: GameState["round"]): number {
   const [frame, setFrame] = useState({ id: round.id, phase: round.phase, value: round.multiplier });
-  const displayed = useRef({ id: round.id, phase: round.phase, value: round.multiplier });
-
+  const displayed = useRef(frame);
+  const anchor = useRef({ from: round.multiplier, sample: round.multiplier, received: 0 });
   useEffect(() => {
-    if (round.phase !== "FLYING") {
+    const previous = displayed.current;
+    anchor.current = {
+      from: previous.id === round.id && previous.phase === "FLYING" ? previous.value : round.multiplier,
+      sample: round.multiplier,
+      received: performance.now(),
+    };
+    if (previous.id !== round.id || round.phase !== "FLYING" || previous.phase !== "FLYING") {
       displayed.current = { id: round.id, phase: round.phase, value: round.multiplier };
       setFrame(displayed.current);
-      return;
     }
-    const previous = displayed.current;
-    const from = previous.id === round.id && previous.phase === "FLYING" ? previous.value : round.multiplier;
-    const received = performance.now();
+  }, [round.id, round.phase, round.multiplier]);
+  // Polls update the anchor instead of restarting the drawing loop.
+  useEffect(() => {
+    if (round.phase !== "FLYING") return;
     let request = 0;
-    let stopped = false;
     const draw = (now: number) => {
-      if (stopped) return;
-      const elapsed = Math.max(0, now - received);
-      const position = round.multiplier * Math.exp(0.175 * elapsed / 1_000);
-      const blend = Math.min(1, elapsed / CORRECTION_MS);
-      const value = Math.max(1, Math.min(20, from + (position - from) * blend));
+      const { from, sample, received } = anchor.current;
+      const value = flightFrame(from, sample, now - received, displayed.current.value);
       displayed.current = { id: round.id, phase: round.phase, value };
       setFrame(displayed.current);
       request = requestAnimationFrame(draw);
     };
     request = requestAnimationFrame(draw);
-    return () => { stopped = true; cancelAnimationFrame(request); };
-  }, [round.id, round.phase, round.multiplier]);
-
+    return () => cancelAnimationFrame(request);
+  }, [round.id, round.phase]);
   return frame.id === round.id && frame.phase === round.phase && round.phase === "FLYING" ? frame.value : round.multiplier;
 }

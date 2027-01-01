@@ -1,8 +1,8 @@
-# Current request
-- [ ] Replace registration example with Doe John.
-- [ ] Add audited manual Paid confirmation for pending deposit/verification.
-- [ ] Improve users and individual transaction management.
-- [ ] Add WhatsApp Channel and flight/crash sound settings shared with users.
-- [ ] Deliver repeatable Supabase SQL without deleting existing data.
-- [ ] Check rules, admin interface, game settings, lint and build.
-- External live payment/admin testing requires the owner’s configured Supabase and credentials here.
+# Maboresho ya sasa
+- [x] Ndege iende laini kati ya taarifa za server.
+- [x] Cashout ionekane kwa dau lililo hai, hata paneli ya pili ikiwa imepunguzwa.
+- [x] Pima ndege, cashout, vipimo vya mradi na TypeScript.
+- [x] Prediction halisi kwa wachezaji wote: namba ihifadhiwe mapema na itumike wakati round inayofuata inaanza.
+- [x] Kagua vipimo vyote, TypeScript, lint na build; tengeneza ZIP mpya.
+- [ ] Mwenye mradi aendeshe SQL iliyosasishwa na deploy kwenye mradi wake; uthibitisho wa server halisi unasubiri hatua hiyo.
+- Uthibitisho kwenye akaunti na server halisi unahitaji mazingira ya mwenye mradi.

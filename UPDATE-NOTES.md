@@ -1,15 +1,43 @@
-# Aviator fixed update
+# Maboresho ya Aviator Cashout Live Fixed
 
-- Copied the first archive’s animated canvas plane, rotating background rays, flight curve, countdown spinner and flight/crash presentation into the fixed server game.
-- Prediction sits beside the plane on desktop and underneath on mobile. Clicking shows a historical estimate directly on the button, fades after 3.05 seconds and resets at 3.5 seconds. Repeated clicks restart the timer.
-- The first archive’s exact result comes from its client-side demo sequence. That sequence does not match the fixed server game. This update deliberately keeps the fixed historical-median estimate and labels it as history only, not a guaranteed future crash result. No history means no fabricated multiplier.
-- Player rows use the first archive’s compact avatar layout and green/red status styling while retaining only actual public bets, masked labels, and confirmed payouts. No sample players or fabricated balances were added.
-- Wallet, payments, registration, bet/cashout server handlers and SQL are unchanged.
+## Ndege
+- Mwendo wa ndege hauanzishwi upya kila taarifa ya server inapofika.
+- Multiplier ya kuonyesha inaendelea kati ya taarifa, na taarifa iliyochelewa haisogezi ndege nyuma.
+- Namba kubwa katikati na ndege hutumia mwendo huohuo wa kuonyesha.
+- Mchoro hauishii kupanda kwenye 10x; unaendelea hadi kikomo cha mchezo cha 20x.
+- Round ikifungwa, namba halisi iliyothibitishwa na server ndiyo inaonyeshwa.
 
-## Verification
+## Cashout
+- CASH OUT inaonekana kwa dau lililo hai wakati ndege inapaa.
+- Paneli ya pili iliyopunguzwa hufunguka yenyewe ikiwa ina dau lililo hai; haiwezi kuficha cashout.
+- Kabla ya kupaa unaweza kufuta dau; baada ya crash cashout haikubaliki.
+- Ombi la cashout bado hutumia ID ya dau lililohifadhiwa na server. Malipo na salio hayahesabiwi kama ukweli kwenye kivinjari.
 
-All 81 tests passed across 18 test files. Type checking, lint and production build passed.
+## Prediction halisi kwa wachezaji wote
+- Kwa uchaguzi wa mwenye mchezo, wachezaji wote na watazamaji wanaweza kuona namba iliyohifadhiwa na server.
+- Wakati COUNTDOWN, kitufe huonyesha multiplier ya round inayosubiri kuanza.
+- Wakati FLYING au CRASHED, kitufe huonyesha multiplier iliyohifadhiwa kwa round inayofuata.
+- Server huhifadhi namba moja kwenye aviator_next_round na huitumia hiyo hiyo kuunda round inayofuata; haiibadilishi wakati wa kuanza.
+- ID ya round inayofuata haibuniwi kwenye kivinjari: kitufe huandika “Round ijayo” hadi ID halisi itolewe.
+- Hakuna makadirio ya historia wala mfululizo wa demo unaotumika kama prediction halisi.
+- Ikiwa server haitoi prediction, kitufe husema haipatikani badala ya kubuni namba.
+- Kitufe huonyesha namba kwa sekunde 3.5, kama folda ya rejea.
+- Hii inahusu mchezo wako wenye server hii tu; haitabiri matokeo ya Aviator kwenye tovuti nyingine.
+- Kuonyesha multiplier kabla ya round kuanza huondoa usiri wa matokeo na kunaathiri hatari ya malipo ya mchezo wa pesa halisi.
 
-Browser checks used a temporary fixture with sample data, not a live account: desktop and mobile layout, countdown/flying/crashed canvas, Prediction display/reset, round change clearing, and Top filtering. Live payments and live account operation need the owner’s existing environment settings.
+## Kusasisha mradi uliopo
+1. Weka msimbo wa ZIP hii kwenye mradi wako uliopo, ukiweka mazingira yako binafsi kama yalivyokuwa.
+2. Kwenye SQL editor ya Supabase yako, endesha supabase/game-wallet.sql kutoka ZIP hii. Kwa mradi uliokwisha kusakinishwa, schema.sql haihitaji kuendeshwa tena.
+3. Faili hiyo hutumia CREATE TABLE IF NOT EXISTS na CREATE OR REPLACE FUNCTION; haifuti rounds, dau, wallet au historia iliyopo. Endesha mara moja; imerudiwa pia kwenye vipimo bila kubadilisha prediction iliyohifadhiwa.
+4. Deploy msimbo mpya baada ya SQL kusasishwa. Msimbo mpya unahitaji prediction kwenye taarifa za server.
+5. Jaribu kwa dau la majaribio kwanza. Linganisha prediction ya round ijayo na multiplier ya crash ya round hiyo.
 
-This is source code; install dependencies and deploy through the existing project workflow. Temporary QA pages, dependencies and generated deployment output are excluded.
+## Vipimo
+- Vipimo 87 katika faili 20 vimepita.
+- Ukaguzi wa TypeScript, lint na production build umepita.
+- Vipimo vya SQL vimethibitisha multiplier iliyohifadhiwa kutumika katika round inayofuata, prediction ya COUNTDOWN/FLYING, ufikiaji wa anon/authenticated, na kurudia SQL bila kubadilisha namba iliyohifadhiwa.
+- Ukaguzi wa kivinjari umetumia data za majaribio tu: ndege, cashout zote mbili, ombi lenye ID sahihi, simu 390×844, desktop, crash na countdown.
+- Hakuna dau la pesa halisi, akaunti halisi, malipo halisi au server ya mwenye mchezo iliyojaribiwa.
+- Faili za majaribio ya muda, node_modules na matokeo ya build hazimo ndani ya ZIP.
+
+Maboresho ya SQL yamo kwenye ZIP lakini hayajaendeshwa kwenye server yako halisi. Malipo na akaunti havijabadilishwa; vitendo vya wallet bado vinathibitishwa na server.

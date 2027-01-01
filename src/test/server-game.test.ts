@@ -5,7 +5,7 @@ const { verify, caller, admin, rpc } = vi.hoisted(() => ({ verify: vi.fn(), call
 vi.mock("@/lib/supabase.server", () => ({ getCallerUser: verify, getCallerClient: caller, getAdminClient: admin }));
 import { readGameState, runGameAction } from "@/lib/server-game.server";
 
-const state = { enabled: true, round: { id: 1, phase: "COUNTDOWN", multiplier: 1, countdown: 4 }, account: null, bets: [], history: [] };
+const state = { enabled: true, round: { id: 1, phase: "COUNTDOWN", multiplier: 1, countdown: 4 }, account: null, bets: [], history: [], prediction: null };
 beforeEach(() => {
   vi.resetAllMocks();
   verify.mockResolvedValue({ id: "user" });

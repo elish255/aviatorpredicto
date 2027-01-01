@@ -42,7 +42,13 @@ create table if not exists public.aviator_ledger (
 alter table public.aviator_rounds enable row level security;
 alter table public.aviator_bets enable row level security;
 alter table public.aviator_ledger enable row level security;
-revoke all on public.aviator_rounds, public.aviator_bets, public.aviator_ledger from public, anon, authenticated, service_role;
+create table if not exists public.aviator_next_round (
+  id integer primary key check (id = 1),
+  crash_multiplier numeric(6,2) not null check (crash_multiplier between 1 and 20),
+  created_at timestamptz not null default clock_timestamp()
+);
+alter table public.aviator_next_round enable row level security;
+revoke all on public.aviator_rounds, public.aviator_bets, public.aviator_ledger, public.aviator_next_round from public, anon, authenticated, service_role;
 revoke all on sequence public.aviator_rounds_id_seq, public.aviator_ledger_id_seq from public, anon, authenticated, service_role;
 
 create or replace function public._aviator_finish(_id uuid, _status text, _multiplier numeric, _payout numeric)
@@ -62,10 +68,21 @@ begin
 end;
 $$;
 
+create or replace function public._aviator_random_crash()
+returns numeric language plpgsql security definer set search_path = '' as $$
+declare random_bytes bytea; u numeric;
+begin
+  random_bytes := extensions.gen_random_bytes(4);
+  u := (get_byte(random_bytes,0)::numeric * 16777216 + get_byte(random_bytes,1)::numeric * 65536
+    + get_byte(random_bytes,2)::numeric * 256 + get_byte(random_bytes,3)::numeric + 1) / 4294967297;
+  return greatest(1, least(20, trunc(0.97 / u, 2)));
+end;
+$$;
+
 create or replace function public._aviator_tick()
 returns public.aviator_rounds language plpgsql security definer set search_path = '' as $$
 declare r public.aviator_rounds%rowtype; b public.aviator_bets%rowtype;
-  t timestamptz; auto_at timestamptz; random_bytes bytea; u numeric; crash numeric;
+  t timestamptz; auto_at timestamptz; crash numeric;
 begin
   perform pg_catalog.pg_advisory_xact_lock(148917, 1);
   t := clock_timestamp();
@@ -88,15 +105,16 @@ begin
       r.settled := true;
     end if;
   end if;
+  -- The public prediction reads this row. The next round consumes this exact value.
+  insert into public.aviator_next_round(id, crash_multiplier)
+    values(1, public._aviator_random_crash()) on conflict(id) do nothing;
   if r.id is null or t >= r.ends_at then
-    random_bytes := extensions.gen_random_bytes(4);
-    u := (get_byte(random_bytes,0)::numeric * 16777216 + get_byte(random_bytes,1)::numeric * 65536
-      + get_byte(random_bytes,2)::numeric * 256 + get_byte(random_bytes,3)::numeric + 1) / 4294967297;
-    crash := greatest(1, least(20, trunc(0.97 / u, 2)));
+    select crash_multiplier into crash from public.aviator_next_round where id = 1 for update;
     t := clock_timestamp() + interval '5 seconds';
     insert into public.aviator_rounds(starts_at, crash_at, ends_at, crash_multiplier)
       values(t, t + (ln(crash) / 0.175) * interval '1 second', t + (ln(crash) / 0.175) * interval '1 second' + interval '2.8 seconds', crash)
       returning * into r;
+    update public.aviator_next_round set crash_multiplier = public._aviator_random_crash(), created_at = clock_timestamp() where id = 1;
   end if;
   return r;
 end;
@@ -105,12 +123,16 @@ $$;
 create or replace function public._aviator_snapshot(_round bigint)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare r public.aviator_rounds%rowtype; t timestamptz := clock_timestamp(); p public.profiles%rowtype;
-  phase text; multiplier numeric; history jsonb; bets jsonb; can_bet boolean := false;
+  phase text; multiplier numeric; prediction jsonb; history jsonb; bets jsonb; can_bet boolean := false;
 begin
   select * into r from public.aviator_rounds where id = _round;
   phase := case when t < r.starts_at then 'COUNTDOWN' when t < r.crash_at then 'FLYING' else 'CRASHED' end;
   multiplier := case when phase = 'COUNTDOWN' then 1 when phase = 'CRASHED' then r.crash_multiplier
     else greatest(1, trunc(exp(0.175 * extract(epoch from (t-r.starts_at)))::numeric, 2)) end;
+  -- Owner choice: every viewer may see the actual crash value for the waiting or following round.
+  prediction := case when phase = 'COUNTDOWN'
+    then jsonb_build_object('roundId', r.id, 'multiplier', r.crash_multiplier, 'target', 'current')
+    else (select jsonb_build_object('roundId', null, 'multiplier', n.crash_multiplier, 'target', 'next') from public.aviator_next_round n where n.id = 1) end;
   select coalesce(jsonb_agg(h order by h.id desc), '[]') into history from
     (select id, crash_multiplier as multiplier from public.aviator_rounds where crash_at <= t order by id desc limit 20) h;
   if auth.uid() is not null then
@@ -121,7 +143,7 @@ begin
        from public.aviator_bets where user_id = auth.uid() order by created_at desc limit 50) b;
   end if;
   return jsonb_build_object('enabled', (select enabled from public.aviator_config where id=1), 'round', jsonb_build_object('id', r.id, 'phase', phase, 'multiplier', multiplier,
-    'countdown', greatest(0, ceil(extract(epoch from (r.starts_at-t))))), 'history', history, 'bets', coalesce(bets, '[]'),
+    'countdown', greatest(0, ceil(extract(epoch from (r.starts_at-t))))), 'prediction', prediction, 'history', history, 'bets', coalesce(bets, '[]'),
     'account', case when p.id is null then null else jsonb_build_object('id',p.id,'fullName',p.full_name,'balance',p.balance,'active',p.activation_status = 'active','canBet',can_bet) end);
 end;
 $$;
@@ -189,7 +211,7 @@ begin
 end;
 $$;
 
-revoke all on function public._aviator_finish(uuid,text,numeric,numeric), public._aviator_tick(), public._aviator_snapshot(bigint) from public, anon, authenticated, service_role;
+revoke all on function public._aviator_finish(uuid,text,numeric,numeric), public._aviator_random_crash(), public._aviator_tick(), public._aviator_snapshot(bigint) from public, anon, authenticated, service_role;
 revoke all on function public.aviator_action(text,uuid,bigint,integer,numeric,numeric), public.aviator_state() from public, anon, authenticated, service_role;
 grant execute on function public.aviator_state() to anon, authenticated, service_role;
 grant execute on function public.aviator_action(text,uuid,bigint,integer,numeric,numeric) to authenticated;
