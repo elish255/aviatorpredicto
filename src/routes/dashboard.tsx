@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowDownToLine, ArrowUpFromLine, CheckCircle2, LoaderCircle, RefreshCw, ShieldCheck } from "lucide-react";
+import { ArrowDownToLine, ArrowUpFromLine, CheckCircle2, LoaderCircle, RefreshCw } from "lucide-react";
 import { AuthGate } from "@/components/account/AuthGate";
 import { EmptyState } from "@/components/account/EmptyState";
 import { Notice } from "@/components/account/Notice";
@@ -40,7 +40,7 @@ function DashboardContent({ accessToken }: { accessToken: string }) {
 }
 
 function DashboardView({ data, refreshing, onRefresh }: { data: DashboardData; refreshing: boolean; onRefresh: () => void }) {
-  const { profile, payments, withdrawals, verificationFee } = data;
+  const { profile, payments, withdrawals } = data;
   const progress = Math.min(100, (profile.balance / MIN_WITHDRAWAL) * 100);
   return (
     <div className="space-y-6">
@@ -60,8 +60,7 @@ function DashboardView({ data, refreshing, onRefresh }: { data: DashboardData; r
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-3">
-        <div className="panel p-4"><div className="flex items-center gap-2 text-sm font-bold"><ShieldCheck className="size-4 text-primary" /> Verification</div><div className="mt-3"><StatusBadge status={profile.verifiedAt ? "verified" : "pending"} /></div><p className="mt-2 text-xs text-muted-foreground">{profile.verifiedAt ? "Akaunti yako imethibitishwa." : `Fee: ${formatMoney(verificationFee)}`}</p></div>
+      <section className="grid gap-4 sm:grid-cols-2">
         <div className="panel p-4"><p className="text-xs text-muted-foreground">Malipo uliyofanya</p><p className="mt-2 font-display text-3xl font-bold">{payments.length}</p></div>
         <div className="panel p-4"><p className="text-xs text-muted-foreground">Withdrawals</p><p className="mt-2 font-display text-3xl font-bold">{withdrawals.length}</p></div>
       </section>
@@ -69,7 +68,7 @@ function DashboardView({ data, refreshing, onRefresh }: { data: DashboardData; r
       <section className="panel p-5">
         <div className="flex items-center justify-between gap-3"><div><h2 className="text-sm font-bold">Kufikia withdrawal</h2><p className="mt-1 text-xs text-muted-foreground">Minimum: {formatMoney(MIN_WITHDRAWAL)}</p></div><p className="text-sm font-bold text-primary">{Math.round(progress)}%</p></div>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} /></div>
-        {profile.balance >= MIN_WITHDRAWAL && !profile.verifiedAt && <p className="mt-3 text-xs text-warning">Salio limefika. Lipia verification fee kabla ya kuwasilisha withdrawal.</p>}
+        {profile.balance >= MIN_WITHDRAWAL && !profile.verifiedAt && <p className="mt-3 text-xs text-warning">Salio limefika. Bonyeza Withdraw kuanza hatua za kutoa pesa.</p>}
         {profile.verifiedAt && <p className="mt-3 flex items-center gap-1.5 text-xs text-success"><CheckCircle2 className="size-4" /> Uko tayari kuwasilisha withdrawal.</p>}
       </section>
 

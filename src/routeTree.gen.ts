@@ -16,6 +16,7 @@ import { Route as EllyRouteImport } from './routes/elly'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PlayRouteImport } from './routes/play'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as VerificationRouteImport } from './routes/verification'
 import { Route as WithdrawRouteImport } from './routes/withdraw'
 import { Route as ApiGameRouteImport } from './routes/api/game'
 import { Route as ApiPublicSiteSettingsRouteImport } from './routes/api/public/site-settings'
@@ -55,6 +56,11 @@ const RegisterRoute = RegisterRouteImport.update({
   path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
+const VerificationRoute = VerificationRouteImport.update({
+  id: '/verification',
+  path: '/verification',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WithdrawRoute = WithdrawRouteImport.update({
   id: '/withdraw',
   path: '/withdraw',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/play': typeof PlayRoute
   '/register': typeof RegisterRoute
+  '/verification': typeof VerificationRoute
   '/withdraw': typeof WithdrawRoute
   '/api/game': typeof ApiGameRoute
   '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/play': typeof PlayRoute
   '/register': typeof RegisterRoute
+  '/verification': typeof VerificationRoute
   '/withdraw': typeof WithdrawRoute
   '/api/game': typeof ApiGameRoute
   '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/play': typeof PlayRoute
   '/register': typeof RegisterRoute
+  '/verification': typeof VerificationRoute
   '/withdraw': typeof WithdrawRoute
   '/api/game': typeof ApiGameRoute
   '/api/public/site-settings': typeof ApiPublicSiteSettingsRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/play'
     | '/register'
+    | '/verification'
     | '/withdraw'
     | '/api/game'
     | '/api/public/site-settings'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/play'
     | '/register'
+    | '/verification'
     | '/withdraw'
     | '/api/game'
     | '/api/public/site-settings'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/login'
     | '/play'
     | '/register'
+    | '/verification'
     | '/withdraw'
     | '/api/game'
     | '/api/public/site-settings'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   PlayRoute: typeof PlayRoute
   RegisterRoute: typeof RegisterRoute
+  VerificationRoute: typeof VerificationRoute
   WithdrawRoute: typeof WithdrawRoute
   ApiGameRoute: typeof ApiGameRoute
   ApiPublicSiteSettingsRoute: typeof ApiPublicSiteSettingsRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/verification': {
+      id: '/verification'
+      path: '/verification'
+      fullPath: '/verification'
+      preLoaderRoute: typeof VerificationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/withdraw': {
       id: '/withdraw'
       path: '/withdraw'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   PlayRoute: PlayRoute,
   RegisterRoute: RegisterRoute,
+  VerificationRoute: VerificationRoute,
   WithdrawRoute: WithdrawRoute,
   ApiGameRoute: ApiGameRoute,
   ApiPublicSiteSettingsRoute: ApiPublicSiteSettingsRoute,

@@ -1,8 +1,6 @@
 # Current request
-- [ ] Replace registration example with Doe John.
-- [ ] Add audited manual Paid confirmation for pending deposit/verification.
-- [ ] Improve users and individual transaction management.
-- [ ] Add WhatsApp Channel and flight/crash sound settings shared with users.
-- [ ] Deliver repeatable Supabase SQL without deleting existing data.
-- [ ] Check rules, admin interface, game settings, lint and build.
-- External live payment/admin testing requires the owner’s configured Supabase and credentials here.
+- [x] Move verification payment into a dedicated page opened from withdrawal.
+- [x] Remove the separate verification card from the dashboard.
+- [x] Check withdrawal navigation, verification payment states, lint and types (29 relevant tests passed; browser confirmed account gates).
+- Full-suite check also found six existing failures in demo-player display tests, outside this withdrawal request.
+- External live payment testing requires the owner’s configured Supabase and SplashPay credentials here.
