@@ -107,3 +107,55 @@
 @utility field-focus {
   &:focus { border-color: var(--ring); box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 16%, transparent); }
 }
+
+.registration-bar {
+  min-height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--background);
+}
+
+.registration-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  white-space: nowrap;
+  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.registration-brand span:last-child {
+  color: var(--muted-foreground);
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.registration-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  background: var(--primary);
+  padding: 0.5rem 0.7rem;
+  color: var(--primary-foreground);
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.registration-link:hover {
+  filter: brightness(1.1);
+}
+
+.registration-link:focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
