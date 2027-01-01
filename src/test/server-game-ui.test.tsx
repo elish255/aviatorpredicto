@@ -19,6 +19,7 @@ import { ServerGame } from "@/components/game/ServerGame";
 let backend: GameState;
 beforeEach(() => {
   vi.resetAllMocks();
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
   mocks.navigate.mockResolvedValue(undefined);
   mocks.auth.mockReturnValue({ session: { access_token: "test-token-placeholder" }, loading: false });
   backend = {
@@ -30,7 +31,7 @@ beforeEach(() => {
   mocks.read.mockImplementation(async () => structuredClone(backend));
   mocks.settings.mockResolvedValue(null);
 });
-afterEach(cleanup);
+afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 
 function setup() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -56,7 +57,7 @@ describe("Server-backed game screen", () => {
     fireEvent.click(screen.getByLabelText("Expand second bet panel"));
     expect(screen.getByLabelText("Kiasi (TZS) 2")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "PREDICTION" }));
-    expect(screen.getByText(/Matokeo ya round ijayo hayaonyeshwi/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Prediction: hakuna historia ya kutosha" })).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Round history"));
     expect(screen.getByRole("heading", { name: "Round History" })).toBeInTheDocument();
     expect(mocks.act).not.toHaveBeenCalled();

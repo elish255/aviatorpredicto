@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CircleHelp, Eye, History, Menu, RefreshCw, Volume2, VolumeX } from "lucide-react";
+import { CircleHelp, History, Menu, RefreshCw, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Notice } from "@/components/account/Notice";
 import { useAuth } from "@/hooks/use-auth";
@@ -9,6 +9,7 @@ import { actOnServerGame, getServerGame } from "@/lib/server-game.functions";
 import type { GameAction } from "@/lib/server-game";
 import { formatMoney } from "@/lib/format";
 import { getSiteSettings } from "@/lib/site-settings.functions";
+import { PredictionButton } from "./PredictionButton";
 import { ClassicFlight } from "./ClassicFlight";
 import { PlayerBets } from "./PlayerBets";
 import { ServerBetPanel } from "./ServerBetPanel";
@@ -22,7 +23,6 @@ export function ServerGame() {
   const perform = useServerFn(actOnServerGame);
   const fetchSettings = useServerFn(getSiteSettings);
   const [message, setMessage] = useState("");
-  const [predictionOpen, setPredictionOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [betTab, setBetTab] = useState("All Bets");
   const [muted, setMuted] = useState(true);
@@ -109,44 +109,10 @@ export function ServerGame() {
     {retry && <div className="panel flex flex-col gap-3 p-4"><p className="text-sm">Ombi halijathibitishwa. Kagua historia kabla ya kujaribu tena.</p><div className="flex flex-wrap gap-3"><button disabled={mutation.isPending || !token} onClick={() => void send(retry)} className="rounded-lg bg-primary px-4 py-2 font-bold text-primary-foreground">Kagua/rudia ombi lilelile</button><button disabled={mutation.isPending} onClick={() => { setRetry(null); setMessage(""); }} className="text-sm">Nimekagua historia</button></div></div>}
     {state && <>
       {!state.enabled && <Notice message="Dau zimesitishwa kwa sasa. Unaweza kutazama rounds." />}
-      <div className="grid gap-2.5">
+      <div className="grid grid-cols-1 items-stretch gap-2.5 sm:grid-cols-[minmax(0,1fr)_144px]">
         <ClassicFlight round={state.round} />
-        <button
-          type="button"
-          aria-label={predictionOpen ? "Funga Prediction" : "PREDICTION"}
-          aria-expanded={predictionOpen}
-          onClick={() => setPredictionOpen((open) => !open)}
-          className="flex min-h-[4.1rem] items-center justify-center gap-2 rounded-2xl border border-fuchsia-300/50 bg-gradient-to-b from-fuchsia-500 via-purple-600 to-purple-700 px-4 py-3 text-sm font-extrabold tracking-wide text-white shadow-[0_5px_22px_rgba(168,35,255,0.28)] transition active:scale-[0.98]"
-        >
-          <Eye className="size-5" />
-          {predictionOpen ? "FICHA PREDICTION" : "PREDICTION"}
-        </button>
+        <PredictionButton round={state.round} history={state.history} />
       </div>
-      {predictionOpen && (() => {
-        const recent = state.history.slice(0, 10).map((round) => round.multiplier).filter((value) => Number.isFinite(value) && value >= 1);
-        const sorted = [...recent].sort((a, b) => a - b);
-        const middle = Math.floor(sorted.length / 2);
-        const estimate = sorted.length === 0 ? null : sorted.length % 2
-          ? sorted[middle]
-          : (sorted[middle - 1] + sorted[middle]) / 2;
-        return (
-          <section className="rounded-2xl border border-fuchsia-400/30 bg-[#17101f] p-4 shadow-[0_8px_24px_rgba(168,85,247,0.12)]" aria-live="polite">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-fuchsia-300">Historical estimate</p>
-                <p className="mt-1 text-sm text-slate-300">Makadirio kutoka rounds 10 za mwisho</p>
-              </div>
-              <div className="text-right">
-                <p className="text-2xl font-extrabold tabular-nums text-white">{estimate === null ? "—" : `${estimate.toFixed(2)}x`}</p>
-                <p className="text-[11px] text-slate-400">{recent.length} rounds</p>
-              </div>
-            </div>
-            <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-slate-400">
-              Haya ni makadirio ya wastani wa kati wa historia iliyopita tu. Hayatabiri wala kuthibitisha matokeo ya round ijayo; multiplier halisi hutolewa na server.
-            </p>
-          </section>
-        );
-      })()}
       <div className="flex items-center gap-2 rounded-xl border border-border bg-card px-2.5 py-1.5">
         <div className="flex flex-1 gap-1.5 overflow-x-auto" aria-label="Historia ya rounds">{state.history.map((round) => <button type="button" onClick={() => setHistoryOpen(!historyOpen)} key={round.id} className="shrink-0 rounded-full border border-border bg-secondary px-2.5 py-0.5 text-xs font-bold">{round.multiplier.toFixed(2)}x</button>)}</div>
         <button aria-label={muted ? "Washa sauti" : "Zima sauti"} onClick={() => setMuted(!muted)} className="flex size-8 shrink-0 items-center justify-center rounded-full border border-emerald-700/50 bg-emerald-950/60 text-emerald-400">{muted ? <VolumeX className="size-4" /> : <Volume2 className="size-4" />}</button><button aria-label="Round history" onClick={() => setHistoryOpen(!historyOpen)} className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-secondary"><History className="size-4" /></button>
