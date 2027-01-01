@@ -7,7 +7,7 @@ export function ClassicFlight({ round }: { round: GameState["round"] }) {
   const x = 22 + 510 * (0.14 + progress * 0.84);
   const y = 240 - 195 * progress ** 0.8;
   const curve = `M22 240 Q${22 + (x - 22) * 0.54} ${240 - (240 - y) * 0.14} ${x} ${y}`;
-  return <section aria-label="Ndege na multiplier" className="relative h-60 overflow-hidden rounded-2xl border border-border bg-background sm:h-[295px] lg:h-[340px]">
+  return <section aria-label="Ndege na multiplier" className="relative h-60 overflow-hidden rounded-2xl border border-border bg-[repeating-linear-gradient(150deg,#0c0d12_0px,#0c0d12_62px,#101116_63px,#101116_126px)] sm:h-[295px] lg:h-[340px]">
     <svg aria-hidden="true" viewBox="0 0 600 270" preserveAspectRatio="none" className="absolute inset-0 size-full">
       <path d="M22 8 V240 H590" fill="none" stroke="currentColor" strokeOpacity=".12" />
       {Array.from({ length: 13 }, (_, index) => <circle key={`vertical-${index}`} cx="14" cy={20 + index * 17} r="1.8" fill="currentColor" opacity=".35" />)}

@@ -12,8 +12,14 @@ export function PlayerBets({ roundId, top }: { roundId: number; top: boolean; ro
   const visible = top ? live.filter((bet) => bet.status === "cashed_out").toSorted((a, b) => b.payout - a.payout) : live;
   const total = live.reduce((sum, bet) => sum + bet.amount, 0);
 
+  const cashedOut = live.filter((bet) => bet.status === "cashed_out").length;
+
   return <div aria-label="Wachezaji wa round" className="mt-4">
-    <div className="mb-3 flex flex-wrap gap-2 text-xs"><p className="rounded-lg bg-secondary p-2 text-secondary-foreground">Live: {live.length} dau · {formatMoney(total)}</p></div>
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div className="flex items-center gap-2"><span className="font-extrabold tracking-wide">ALL BETS</span><span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-bold text-amber-300">Live Preview</span></div>
+      <span className="rounded-full bg-secondary px-3 py-1.5 text-secondary-foreground">Live: {live.length} dau · {formatMoney(total)}</span>
+    </div>
+    <div className="mb-3 flex items-baseline gap-2"><strong className="text-2xl font-extrabold tabular-nums">{live.length.toLocaleString("en-US")}</strong><span className="text-xs text-muted-foreground">{cashedOut}/{live.length} cashed out</span></div>
     <p className="mb-3 text-xs text-muted-foreground">Round #{roundId}</p>
     {query.isPending && <p role="status" className="mb-3 text-sm text-muted-foreground">Inapakia dau za raundi hii...</p>}
     {query.error && <p role="status" className="mb-3 text-sm text-warning">Dau za umma hazipatikani kwa sasa.</p>}
