@@ -71,3 +71,7 @@ export function folderPrediction(now: number): { roundNumber: number; crashPoint
     crashPoint: sequence[inCountdown ? index : (index + 1) % sequence.length] ?? 1,
   };
 }
+// Display-only previous hand for the supplied folder sequence.
+export function folderCrashPoint(roundId: number): number {
+  return sequence[((Math.max(1, roundId) - 1) % sequence.length)] ?? 1;
+}

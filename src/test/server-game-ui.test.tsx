@@ -24,7 +24,11 @@ function setup() {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(<QueryClientProvider client={client}><ServerGame /></QueryClientProvider>); return client;
 }
-async function firstPanel() { return screen.findByRole("form", { name: "Dau 1" }); }
+async function firstPanel() {
+  const panel = await screen.findByRole("form", { name: "Dau 1" });
+  await waitFor(() => expect(within(panel).getByRole("button", { name: /BET/ })).toBeEnabled());
+  return panel;
+}
 
 describe("One-wallet game interface", () => {
   it("uses the folder prediction without sending a game action", async () => {
@@ -113,7 +117,10 @@ describe("One-wallet game interface", () => {
     const button = screen.getByRole("button", { name: "PREDICTION" });
     fireEvent.click(button);
     expect(button.textContent).toMatch(/^\d+\.\d{2}x$/);
-    expect(screen.queryByRole("form", { name: "Dau 1" })).not.toBeInTheDocument();
+    expect(within(screen.getByRole("form", { name: "Dau 1" })).getByRole("button", { name: /BET/ })).toBeDisabled();
+    expect(screen.getByRole("tab", { name: "All Bets" })).toBeEnabled();
+    fireEvent.click(screen.getByRole("tab", { name: "My Bets" }));
+    expect(screen.getByText("Jisajili", { selector: "#my-bets a" })).toBeInTheDocument();
     expect(mocks.act).not.toHaveBeenCalled();
   });
 });
