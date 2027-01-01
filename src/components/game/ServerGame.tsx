@@ -93,8 +93,9 @@ export function ServerGame() {
       {historyOpen && <section className="panel p-4"><h2 className="mb-3 font-bold">Round History</h2><div className="grid grid-cols-3 gap-2 text-xs">{state.history.map((round) => <p key={round.id}>#{round.id} · {round.multiplier.toFixed(2)}x</p>)}</div>{!state.history.length && <p className="text-sm text-slate-400">Hakuna rounds zilizokwisha bado.</p>}</section>}
       <div className="grid gap-2.5 sm:grid-cols-[1fr_144px]">
         <ClassicFlight round={state.round} />
-        <PredictionButton key={state.round.id} history={state.history} offline={Boolean(query.error)} />
+        <PredictionButton offline={Boolean(query.error)} />
       </div>
+      <p id="prediction-description" className="text-xs leading-relaxed text-muted-foreground">Prediction hutumia sequence ya folder ulilotuma; si utabiri wa matokeo ya mchezo huu wa server. Hakuna ushindi unaohakikishwa.</p>
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">{[1,2].map((slot) => <ServerBetPanel key={slot} slot={slot} state={state} disabled={mutation.isPending || Boolean(query.error) || Boolean(retry) || loading} onAction={act} />)}</div>
       <section id="my-bets" className="panel scroll-mt-4 p-4"><div role="tablist" aria-label="Bet history" className="mb-4 grid grid-cols-3 rounded-full border border-white/5 bg-[#0e0f13] p-1">{["All Bets", "My Bets", "Top"].map((tab) => <button key={tab} role="tab" aria-selected={betTab === tab} onClick={() => setBetTab(tab)} className={`rounded-full py-1 text-xs font-bold ${betTab === tab ? "bg-[#2c2f39] text-white" : "text-slate-400"}`}>{tab}</button>)}</div><h2 className="font-bold">{betTab}</h2>
         {betTab === "My Bets" && !state.account && <p className="mt-4 text-sm"><Link to="/register" className="font-bold text-primary">Jisajili</Link> au <Link to="/login" className="font-bold text-primary">Ingia</Link> kuona dau zako.</p>}

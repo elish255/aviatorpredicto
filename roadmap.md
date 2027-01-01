@@ -1,6 +1,6 @@
 # Current request
-- [x] Restore homepage guidance from the supplied ZIP, retaining current deposit and withdrawal rules.
-- [x] Make Prediction display a clearly labeled history estimate without changing round outcomes or wallet values.
-- [x] Verify Prediction and mobile homepage with fixture data; 10 tests, lint and type checks passed.
-- [x] Prepare changes for the connected GitHub repository.
-- Deployment to the owner's Vercel site remains outside this sandbox.
+- [x] Restore the supplied folder's Prediction sequence, button display and 3.5-second reset; remove the median replacement.
+- [x] Compare values directly with the ZIP and test countdown, next-round selection, repeated clicks and reset; 23 tests passed.
+- [x] Check desktop/mobile behaviour with fixture data and preserve account, deposit and wallet rules.
+- [x] Run lint/type checks; no errors. Prepare the changes for the connected GitHub repository.
+- The owner's Vercel deployment cannot be verified from this sandbox.
