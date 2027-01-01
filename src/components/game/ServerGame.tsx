@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CircleHelp, Eye, History, Menu, RefreshCw, Volume2, VolumeX } from "lucide-react";
+import { CircleHelp, History, Menu, RefreshCw, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useAuth } from "@/hooks/use-auth";
 import { actOnServerGame, getServerGame } from "@/lib/server-game.functions";
@@ -12,6 +12,8 @@ import { Notice } from "@/components/account/Notice";
 import { PlayerBets } from "./PlayerBets";
 import { ClassicFlight } from "./ClassicFlight";
 import { ServerBetPanel } from "./ServerBetPanel";
+import { PredictionButton } from "./PredictionButton";
+import { HomepageInformation } from "./HomepageInformation";
 
 export function ServerGame() {
   const { session, loading } = useAuth();
@@ -22,7 +24,6 @@ export function ServerGame() {
   const perform = useServerFn(actOnServerGame);
   const fetchSettings = useServerFn(getSiteSettings);
   const [message, setMessage] = useState("");
-  const [predictionOpen, setPredictionOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [betTab, setBetTab] = useState("All Bets");
   const [muted, setMuted] = useState(true);
@@ -92,9 +93,8 @@ export function ServerGame() {
       {historyOpen && <section className="panel p-4"><h2 className="mb-3 font-bold">Round History</h2><div className="grid grid-cols-3 gap-2 text-xs">{state.history.map((round) => <p key={round.id}>#{round.id} · {round.multiplier.toFixed(2)}x</p>)}</div>{!state.history.length && <p className="text-sm text-slate-400">Hakuna rounds zilizokwisha bado.</p>}</section>}
       <div className="grid gap-2.5 sm:grid-cols-[1fr_144px]">
         <ClassicFlight round={state.round} />
-        <button aria-label="PREDICTION" onClick={() => setPredictionOpen(!predictionOpen)} className="flex min-h-15 items-center justify-center gap-2 rounded-2xl border border-purple-200/40 bg-gradient-to-b from-[#a855f7] to-[#7e22ce] px-4 py-3 text-sm font-extrabold tracking-wide text-white shadow-[0_0_24px_rgba(168,85,247,0.25)] sm:flex-col"><Eye className="size-5" />PREDICTION</button>
+        <PredictionButton key={state.round.id} history={state.history} offline={Boolean(query.error)} />
       </div>
-      {predictionOpen && <Notice message="Matokeo ya round ijayo hayaonyeshwi wala kutabirika. History inaonyesha rounds zilizokwisha tu; si ahadi ya ushindi." />}
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">{[1,2].map((slot) => <ServerBetPanel key={slot} slot={slot} state={state} disabled={mutation.isPending || Boolean(query.error) || Boolean(retry) || loading} onAction={act} />)}</div>
       <section id="my-bets" className="panel scroll-mt-4 p-4"><div role="tablist" aria-label="Bet history" className="mb-4 grid grid-cols-3 rounded-full border border-white/5 bg-[#0e0f13] p-1">{["All Bets", "My Bets", "Top"].map((tab) => <button key={tab} role="tab" aria-selected={betTab === tab} onClick={() => setBetTab(tab)} className={`rounded-full py-1 text-xs font-bold ${betTab === tab ? "bg-[#2c2f39] text-white" : "text-slate-400"}`}>{tab}</button>)}</div><h2 className="font-bold">{betTab}</h2>
         {betTab === "My Bets" && !state.account && <p className="mt-4 text-sm"><Link to="/register" className="font-bold text-primary">Jisajili</Link> au <Link to="/login" className="font-bold text-primary">Ingia</Link> kuona dau zako.</p>}
@@ -102,6 +102,7 @@ export function ServerGame() {
       </section>
     </>}
     <p id="game-help" className="text-xs leading-relaxed text-muted-foreground">18+ · Cheza kwa uwajibikaji. Hakuna ushindi unaohakikishwa. Dau TZS 500–1,000,000; auto cashout 1.10x–19.99x. Mchezo mpya hutumia matokeo ya server, si sequence ya zamani. Malipo huzungushwa chini kwa desimali mbili.</p>
+    <HomepageInformation />
     {settings.data?.whatsappChannel && <a href={settings.data.whatsappChannel} target="_blank" rel="noopener noreferrer" className="fixed bottom-20 right-3 z-30 rounded-full bg-[#22c55e] px-4 py-4 text-sm font-bold text-white shadow-xl">WhatsApp</a>}
   </main>;
 }

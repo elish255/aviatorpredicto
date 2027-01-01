@@ -27,6 +27,17 @@ function setup() {
 async function firstPanel() { return screen.findByRole("form", { name: "Dau 1" }); }
 
 describe("One-wallet game interface", () => {
+  it("shows a labeled historical prediction without sending a game action", async () => {
+    backend.history = [{ id: 0, multiplier: 1.2 }, { id: -1, multiplier: 2 }, { id: -2, multiplier: 100 }];
+    setup(); await firstPanel();
+    const button = screen.getByRole("button", { name: "PREDICTION" });
+    fireEvent.click(button);
+    expect(button).toHaveTextContent("2.00x");
+    expect(button).toHaveTextContent("MAKADIRIO");
+    expect(screen.getByText(/Makadirio ya historia \(median/)).toBeInTheDocument();
+    expect(mocks.act).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Salio la wallet")).toHaveTextContent("15,000.00");
+  });
   it("restores classic controls without predicting future results or changing the wallet", async () => {
     setup(); const panel = await firstPanel();
     fireEvent.click(within(panel).getByRole("button", { name: "5,000" }));
@@ -40,7 +51,7 @@ describe("One-wallet game interface", () => {
     fireEvent.click(screen.getByLabelText("Expand second bet panel"));
     expect(screen.getByLabelText("Kiasi (TZS) 2")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "PREDICTION" }));
-    expect(screen.getByText(/Matokeo ya round ijayo hayaonyeshwi/)).toBeInTheDocument();
+    expect(screen.getByText(/Subiri angalau rounds 3/)).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Round history"));
     expect(screen.getByRole("heading", { name: "Round History" })).toBeInTheDocument();
     expect(mocks.act).not.toHaveBeenCalled();
