@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { CircleHelp, Eye, History, Menu, RefreshCw, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, CircleHelp, Eye, History, Menu, RefreshCw, Volume2, VolumeX } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Notice } from "@/components/account/Notice";
 import { useAuth } from "@/hooks/use-auth";
@@ -98,11 +98,12 @@ export function ServerGame() {
     void send({ ...action, betId: betId ?? crypto.randomUUID() });
   };
 
-  return <main className="mx-auto flex max-w-5xl flex-col gap-3 px-2.5 py-3 text-foreground sm:px-5">
-    <header className="flex h-14 items-center justify-between gap-2 border-b border-border bg-card px-3">
-      <div className="flex items-center gap-2"><h1 className="font-display text-3xl font-extrabold italic tracking-tight text-primary">Aviator<span className="ml-2 hidden text-[10px] not-italic tracking-widest text-muted-foreground sm:inline">CASH</span></h1><a href="#game-help" aria-label="Help & Rules" className="hidden sm:block"><CircleHelp className="size-4 text-muted-foreground" /></a></div>
-      <div className="flex items-center gap-2 text-[11px]"><Link to="/dashboard" aria-label="Salio la wallet" className="whitespace-nowrap rounded-lg border border-border bg-background px-2 py-1.5 font-bold text-success">{state?.account ? formatMoney(state.account.balance) : "Salio: —"}</Link><Link to="/withdraw" className="rounded-lg border border-border bg-secondary px-2 py-1.5 font-bold text-secondary-foreground">Withdraw</Link><details className="relative"><summary aria-label="Open menu" className="flex size-8 cursor-pointer list-none items-center justify-center rounded-lg border border-border bg-secondary [&::-webkit-details-marker]:hidden"><Menu className="size-4" /></summary><nav aria-label="Game menu" className="absolute right-0 top-10 z-30 w-44 rounded-xl border border-border bg-card p-2 shadow-xl">{[{ to: "/dashboard", label: "Dashboard" }, { to: "/deposit", label: "Deposit" }, { to: "/withdraw", label: "Withdraw" }, { to: "/login", label: "Ingia" }, { to: "/register", label: "Jisajili" }].map((link) => <a key={link.label} href={link.to} className="block rounded-lg p-3 text-sm hover:bg-muted">{link.label}</a>)}</nav></details></div>
+  return <main className="flex min-h-[calc(100dvh-3.5rem)] flex-col text-foreground">
+    <header className="registration-bar px-2.5 sm:px-5">
+      <div className="flex items-center gap-3"><Link to="/" aria-label="AVIATOR CASH home" className="registration-brand"><span>AVIATOR</span><span>CASH</span></Link><a href="#game-help" aria-label="Help & Rules" className="hidden sm:block"><CircleHelp className="size-4 text-muted-foreground" /></a></div>
+      <div className="flex items-center gap-2 text-[11px]"><Link to="/dashboard" aria-label="Salio la wallet" className="whitespace-nowrap rounded-lg border border-border bg-background px-2 py-1.5 font-bold text-success">{state?.account ? formatMoney(state.account.balance) : "Salio: —"}</Link>{state?.account ? <Link to="/withdraw" className="rounded-lg border border-border bg-secondary px-2 py-1.5 font-bold text-secondary-foreground">Withdraw</Link> : <Link to="/register" className="registration-link">Jisajili <ArrowRight size={14} aria-hidden="true" /></Link>}<details className="relative"><summary aria-label="Open menu" className="flex size-8 cursor-pointer list-none items-center justify-center rounded-lg border border-border bg-secondary [&::-webkit-details-marker]:hidden"><Menu className="size-4" /></summary><nav aria-label="Game menu" className="absolute right-0 top-10 z-30 w-44 rounded-xl border border-border bg-card p-2 shadow-xl">{[{ to: "/dashboard", label: "Dashboard" }, { to: "/deposit", label: "Deposit" }, { to: "/withdraw", label: "Withdraw" }, { to: "/login", label: "Ingia" }, { to: "/register", label: "Jisajili" }].map((link) => <a key={link.label} href={link.to} className="block rounded-lg p-3 text-sm hover:bg-muted">{link.label}</a>)}</nav></details></div>
     </header>
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-2.5 py-3 sm:px-5">
     {(loading || query.isPending) && <p role="status" className="py-12 text-center text-muted-foreground">Inapakia mchezo wa server...</p>}
     {query.error && <><Notice message="Mchezo haupatikani kwa sasa. Jaribu tena." /><button onClick={() => void query.refetch()} className="flex gap-2 text-sm text-primary"><RefreshCw className="size-4" /> Jaribu tena</button></>}
     {message && <Notice message={message} />}
@@ -124,5 +125,6 @@ export function ServerGame() {
     </>}
     <p id="game-help" className="text-xs leading-relaxed text-muted-foreground">18+ · Cheza kwa uwajibikaji. Hakuna ushindi unaohakikishwa. Dau TZS 500–1,000,000; auto cashout 1.10x–19.99x. Matokeo ya raundi na malipo huthibitishwa na server; makadirio ya mchoro ni ya kuonyesha tu.</p>
     {settings.data?.whatsappChannel && <a href={settings.data.whatsappChannel} target="_blank" rel="noopener noreferrer" className="fixed bottom-20 right-3 z-30 rounded-full bg-success px-4 py-4 text-sm font-bold text-background shadow-xl">WhatsApp</a>}
+    </div>
   </main>;
 }
