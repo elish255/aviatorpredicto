@@ -12,6 +12,7 @@ vi.mock("@/lib/site-settings.functions", () => ({ getSiteSettings: mocks.setting
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
 vi.mock("@tanstack/react-router", () => ({ Link: ({ to, children, ...props }: { to: string; children: ReactNode }) => <a href={to} {...props}>{children}</a>, useNavigate: () => mocks.navigate }));
 import { ServerGame } from "@/components/game/ServerGame";
+import { DEFAULT_SITE_SETTINGS } from "@/lib/site-settings";
 let backend: GameState;
 beforeEach(() => {
   vi.resetAllMocks(); mocks.navigate.mockResolvedValue(undefined);
@@ -31,6 +32,23 @@ async function firstPanel() {
 }
 
 describe("One-wallet game interface", () => {
+  it("uses the admin WhatsApp channel and updates it without changing the wallet", async () => {
+    mocks.settings.mockResolvedValue({ ...DEFAULT_SITE_SETTINGS, whatsappChannel: "https://whatsapp.com/channel/ABC123" });
+    const client = setup(); await firstPanel();
+    const link = await screen.findByRole("link", { name: "Customer Care on WhatsApp" });
+    expect(link).toHaveAttribute("href", "https://whatsapp.com/channel/ABC123");
+    expect(link).toHaveAttribute("target", "_blank");
+    mocks.settings.mockResolvedValue({ ...DEFAULT_SITE_SETTINGS, whatsappChannel: "https://whatsapp.com/channel/DEF456" });
+    await client.invalidateQueries({ queryKey: ["site-settings"] });
+    await waitFor(() => expect(link).toHaveAttribute("href", "https://whatsapp.com/channel/DEF456"));
+    expect(mocks.act).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Salio la wallet")).toHaveTextContent("15,000.00");
+  });
+  it("hides WhatsApp when the admin has not supplied a channel", async () => {
+    mocks.settings.mockResolvedValue(DEFAULT_SITE_SETTINGS);
+    setup(); await firstPanel();
+    expect(screen.queryByRole("link", { name: "Customer Care on WhatsApp" })).not.toBeInTheDocument();
+  });
   it("uses the folder prediction without sending a game action", async () => {
     backend.history = [{ id: 0, multiplier: 1.2 }, { id: -1, multiplier: 2 }, { id: -2, multiplier: 100 }];
     setup(); await firstPanel();

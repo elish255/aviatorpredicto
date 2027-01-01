@@ -13,6 +13,7 @@ import { BettingActivity } from "./BettingActivity";
 import { FolderFlight } from "./FolderFlight";
 import { ServerBetPanel } from "./ServerBetPanel";
 import { HomepageInformation } from "./HomepageInformation";
+import { WhatsAppButton } from "./WhatsAppButton";
 
 export function ServerGame() {
   const { session, loading } = useAuth();
@@ -91,6 +92,6 @@ export function ServerGame() {
     <BettingActivity {...(state ? { state } : {})} />
     <p id="game-help" className="text-xs leading-relaxed text-muted-foreground">18+ · Cheza kwa uwajibikaji. Hakuna ushindi unaohakikishwa. Dau TZS 500–1,000,000; auto cashout 1.10x–19.99x. Mchezo mpya hutumia matokeo ya server, si sequence ya zamani. Malipo huzungushwa chini kwa desimali mbili.</p>
     <HomepageInformation />
-    {settings.data?.whatsappChannel && <a href={settings.data.whatsappChannel} target="_blank" rel="noopener noreferrer" className="fixed bottom-20 right-3 z-30 rounded-full bg-[#22c55e] px-4 py-4 text-sm font-bold text-white shadow-xl">WhatsApp</a>}
+    <WhatsAppButton channel={settings.data?.whatsappChannel ?? ""} />
   </main>;
 }
