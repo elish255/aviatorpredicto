@@ -57,7 +57,7 @@ describe("Server-backed game screen", () => {
     fireEvent.click(screen.getByLabelText("Expand second bet panel"));
     expect(screen.getByLabelText("Kiasi (TZS) 2")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "PREDICTION" }));
-    expect(screen.getByRole("button", { name: "Server multiplier 2.34x, Round #1" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Predicted multiplier 2.34x" })).toBeInTheDocument();
     fireEvent.click(screen.getByLabelText("Round history"));
     expect(screen.getByRole("heading", { name: "Round History" })).toBeInTheDocument();
     expect(mocks.act).not.toHaveBeenCalled();

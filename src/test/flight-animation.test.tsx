@@ -1,18 +1,19 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { flightFrame } from "@/lib/flight-animation";
+import { flightStart, flightValue } from "@/lib/flight-animation";
 import { useFlightAnimation } from "@/hooks/use-flight-animation";
 import type { GameState } from "@/lib/server-game";
 afterEach(() => { cleanup(); vi.restoreAllMocks(); });
 describe("Continuous server flight", () => {
-  it("moves between polls without reversing on delayed samples", () => {
-    expect(flightFrame(2, 2, 250, 2)).toBeGreaterThan(2);
-    expect(flightFrame(2.2, 2, 100, 2.2)).toBe(2.2);
-    expect(flightFrame(2.2, 2.2, 250, 2.2)).toBeGreaterThan(2.2);
+  it("follows the reference curve e^(0.175 × seconds) from one clock", () => {
+    expect(flightValue(0, 0)).toBe(1);
+    expect(flightValue(0, 4_000)).toBe(2.01);
+    expect(flightValue(0, 10_000)).toBe(5.75);
+    expect(flightValue(flightStart(2, 1_000), 1_000)).toBe(2);
   });
   it("stays within 1x–20x", () => {
-    expect(flightFrame(20, 20, 500, 20)).toBe(20);
-    expect(flightFrame(0, 0, 0, 0)).toBe(1);
+    expect(flightValue(0, 60_000)).toBe(20);
+    expect(flightValue(500, 0)).toBe(1);
   });
   it("keeps one animation loop through polls and resets on crash/new round", () => {
     let draw: FrameRequestCallback | undefined;

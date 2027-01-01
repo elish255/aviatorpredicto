@@ -1,5 +1,13 @@
 # Maboresho ya Aviator Cashout Live Fixed
 
+## Toleo la v4: ndege, Prediction na watu kama folda ya rejea
+- Ndege: inapaa kwa saa moja endelevu ya round (e^(0.175 × sekunde)), kama folda ya rejea, badala ya kusogea kutoka taarifa moja ya server hadi nyingine. Njia ya mchoro imerudi kwenye kipimo cha rejea (inafika juu kwenye 10x). Round ikifungwa, namba ya server ndiyo inaonyeshwa.
+- Prediction: ukibonyeza, namba pekee inaonekana kwa sekunde 3.5, inafifia, kisha button inarudi. Haifutiki tena round ikibadilika hatua. Namba bado ni ile iliyohifadhiwa na server; server isipoitoa, button huonyesha “—”.
+- Watu chini: All Bets inaonyesha wachezaji 26 wa mfano kwa kila round, idadi ya jumla, “cashed out”, na button ya Previous hand, kama folda ya rejea. Wana alama ya “Live Preview” na maelezo chini; dau halisi zina ngao ya kijani. My Bets na Top bado ni rekodi halisi tu.
+- Dau za mfano ni za kuonyesha tu: hazigusi wallet, dau, malipo wala SQL. Hakuna SQL mpya ya kuendesha kwa toleo hili.
+- Vipimo 89 katika faili 21, TypeScript na lint vimepita. Mwonekano kwenye kivinjari na server halisi haujajaribiwa kwa toleo hili.
+- Sehemu za chini zinaeleza toleo lililotangulia; pale zinapotofautiana kuhusu ndege, button ya Prediction au orodha ya watu, sehemu hii ndiyo sahihi.
+
 ## Ndege
 - Mwendo wa ndege hauanzishwi upya kila taarifa ya server inapofika.
 - Multiplier ya kuonyesha inaendelea kati ya taarifa, na taarifa iliyochelewa haisogezi ndege nyuma.

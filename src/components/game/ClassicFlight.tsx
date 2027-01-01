@@ -189,7 +189,7 @@ export function ClassicFlight({ round }: { round: GameState["round"] }) {
         }
         if (te.phase === "COUNTDOWN") N(S + 36, T - 16, -0.04, te.propellerAngle, !1);
         else {
-          const A = Math.min(1, Math.max(0, Math.log(te.multiplier) / Math.log(20))),
+          const A = Math.min(1, Math.max(0, Math.log(te.multiplier) / Math.log(10))),
             P = S + (k - S - 54) * (0.14 + A * 0.84),
             L = T - (T - 46) * Math.pow(A, 0.8),
             H = S + (P - S) * 0.54,
