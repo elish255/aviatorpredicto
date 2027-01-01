@@ -78,7 +78,7 @@ function DashboardView({ data, refreshing, onRefresh }: { data: DashboardData; r
       <section className="panel p-5">
         <div className="flex items-center justify-between gap-3"><div><h2 className="text-sm font-bold">Kufikia withdrawal</h2><p className="mt-1 text-xs text-muted-foreground">Minimum: {formatMoney(MIN_WITHDRAWAL)}</p></div><p className="text-sm font-bold text-primary">{Math.round(progress)}%</p></div>
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-surface"><div className="h-full rounded-full bg-primary transition-all" style={{ width: `${progress}%` }} /></div>
-        {profile.balance >= MIN_WITHDRAWAL && !profile.verifiedAt && <p className="mt-3 text-xs text-warning">Salio limefika. Lipia verification fee kabla ya kuwasilisha withdrawal.</p>}
+        {profile.balance >= MIN_WITHDRAWAL && !profile.verifiedAt && <p className="mt-3 text-xs text-warning">Lipia Verification fee Kuweza kutoa Pesa Zako</p>}
         {profile.verifiedAt && <p className="mt-3 flex items-center gap-1.5 text-xs text-success"><CheckCircle2 className="size-4" /> Uko tayari kuwasilisha withdrawal.</p>}
       </section>
 

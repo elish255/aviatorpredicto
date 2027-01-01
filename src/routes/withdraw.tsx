@@ -95,7 +95,7 @@ function WithdrawContent({ accessToken }: { accessToken: string }) {
 
         {profile && profile.balance >= MIN_WITHDRAWAL && !profile.verifiedAt && (
           <section className="panel border-warning/30 p-5 sm:p-6">
-            <div className="flex items-start gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning"><ShieldCheck className="size-5" /></span><div><h2 className="text-lg font-bold">Thibitisha akaunti yako</h2><p className="mt-1 text-sm text-muted-foreground">Kabla ya withdrawal, lipia verification fee iliyowekwa na admin.</p></div></div>
+            <div className="flex items-start gap-3"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-warning/10 text-warning"><ShieldCheck className="size-5" /></span><div><h2 className="text-lg font-bold">Thibitisha akaunti yako</h2><p className="mt-1 text-sm text-muted-foreground">Lipia Verification fee Kuweza kutoa Pesa Zako</p></div></div>
             <div className="mt-5 rounded-xl bg-surface p-4"><p className="text-xs text-muted-foreground">Verification fee</p><p className="mt-1 font-display text-3xl font-extrabold text-warning">{formatMoney(verificationFee)}</p></div>
             <div className="mt-4"><label htmlFor="verification-phone" className="mb-1.5 block text-xs font-semibold">Namba ya simu</label><div className="relative"><Smartphone className="pointer-events-none absolute left-3 top-3.5 size-4 text-muted-foreground" /><input id="verification-phone" type="tel" required value={phone} onChange={(event) => setPhone(event.target.value)} className="field field-focus pl-10" placeholder="0712 345 678" /></div></div>
             {message && <div className="mt-4"><Notice message={message} /></div>}
